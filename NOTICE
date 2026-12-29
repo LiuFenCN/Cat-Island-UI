@@ -1,3 +1,16 @@
-This project is built upon shadcn/ui (MIT License, https://ui.shadcn.com).
-Copyright (c) 2026 cathi.
-Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+Cat Island UI (cathi-ui)
+========================
+
+Copyright (c) 2026 LiuFenCN (六六)
+Repository: https://github.com/LiuFenCN/Cat-Island-UI
+Contact: 792818521@qq.com
+
+Required Notice: Copyright (c) 2026 LiuFenCN (六六). Repository: https://github.com/LiuFenCN/Cat-Island-UI. Contact: 792818521@qq.com.
+
+License: LiuFenCN NonCommercial Attribution License 1.0 (PolyForm Noncommercial 1.0.0 + Additional Attribution Terms). See LICENSE.
+Commercial licensing: contact 792818521@qq.com.
+Third-party components
+----------------------
+- This project is built upon shadcn/ui (MIT License, https://ui.shadcn.com); the React adapter is a rewrite based on its component design ideas.
+- The bundled Nunito font is licensed under the SIL Open Font License (see assets/fonts/).
+- Subdirectories flarum-theme-endfield/ and flarum-theme-liquidglass/ contain their own MIT-licensed files; those files remain under MIT.

@@ -254,7 +254,14 @@ function AppInner() {
         <Tabs items={[
           { value: 'a', label: '概览', content: <p className="cathi-muted">这里是概览内容。</p> },
           { value: 'b', label: '设置', content: <p className="cathi-muted">这里是设置内容。</p> },
-          { value: 'c', label: '关于', content: <p className="cathi-muted">这里是关于内容。</p> },
+          { value: 'c', label: '关于', content: (
+        <div className="cathi-muted" style={{ lineHeight: 1.8 }}>
+          <p style={{ margin: '0 0 8px' }}><strong>Cat Island UI (cathi-ui)</strong> · 作者 LiuFenCN（六六）</p>
+          <p style={{ margin: '0 0 4px' }}>仓库：<a href="https://github.com/LiuFenCN/Cat-Island-UI" target="_blank" rel="noreferrer">github.com/LiuFenCN/Cat-Island-UI</a></p>
+          <p style={{ margin: '0 0 4px' }}>联系：<a href="mailto:792818521@qq.com">792818521@qq.com</a></p>
+          <p style={{ margin: '8px 0 0', fontSize: 12 }}>许可：LiuFenCN NonCommercial Attribution License 1.0（非商业免费；商业使用需取得书面授权）</p>
+        </div>
+      ) },
         ]} />
       </Section>
 

@@ -1,7 +1,7 @@
 # Cat Island UI
 
-自研治愈系 CSS 组件库。**AGPL-3.0-or-later 许可，零外部依赖。**
-A self-built cozy CSS component library. **AGPL-3.0-or-later, zero external dependencies.**
+自研治愈系 CSS 组件库。**LiuFenCN NonCommercial Attribution 1.0 许可，零外部依赖。**
+A self-built cozy CSS component library. **LiuFenCN NonCommercial Attribution 1.0, zero external dependencies.**
 
 引入一个 CSS 文件即可使用全部组件。
 One CSS file is all it takes to use every component.
@@ -228,9 +228,17 @@ See [`formisle/README.md`](./formisle/README.md).
 
 ## License
 
-AGPL-3.0-or-later（GNU Affero 通用公共许可证 v3.0 或更高版本）。可自由使用、修改与商用；但若你修改后对外提供服务（网络服务），必须以相同许可开源你的改动。完整条款见仓库 `LICENSE` 文件。
+**LiuFenCN NonCommercial Attribution License 1.0**（基于 PolyForm Noncommercial 1.0.0 + Additional Attribution Terms）：非商业用途免费；分发副本及产品界面 / 关于页必须展示仓库、作者和联系方式；商业用途需事先取得作者书面授权。完整条款见 [`LICENSE`](./LICENSE)，版权声明见 [`NOTICE`](./NOTICE)，商业授权见 [`COMMERCIAL.md`](./COMMERCIAL.md)。
 
-AGPL-3.0-or-later (GNU Affero General Public License v3.0 or later). Free to use, modify and commercialize; however, if you modify it and offer it to others as a (network) service, your changes must be released under the same license. Full terms in the repository's `LICENSE` file.
+**LiuFenCN NonCommercial Attribution License 1.0** (PolyForm Noncommercial 1.0.0 + Additional Attribution Terms): free for noncommercial use, provided the repository, author, and contact are displayed in copies and in the product UI / About page; commercial use requires prior written authorization. Full terms in [`LICENSE`](./LICENSE), notices in [`NOTICE`](./NOTICE), commercial licensing in [`COMMERCIAL.md`](./COMMERCIAL.md).
+
+- Repository: <https://github.com/LiuFenCN/Cat-Island-UI>
+- Author: LiuFenCN（六六）
+- Contact: 792818521@qq.com
+
+Versions released before 2026-12-30 remain under GNU AGPL-3.0-or-later; see [`LICENSE-CHANGE.md`](./LICENSE-CHANGE.md).
+
+The files under `flarum-theme-endfield/` and `flarum-theme-liquidglass/` remain under their own MIT license.
 
 > React 适配层基于 [shadcn/ui](https://ui.shadcn.com)（MIT）的组件设计思路重写，见 `NOTICE`。
 > The React adapter is a rewrite based on the component design ideas of [shadcn/ui](https://ui.shadcn.com) (MIT); see `NOTICE`.
