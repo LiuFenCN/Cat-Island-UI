@@ -1,0 +1,70 @@
+{
+  "schema": "cathi-primitives/1",
+  "space": {
+    "3xs": "2px",
+    "2xs": "4px",
+    "xs": "8px",
+    "sm": "12px",
+    "md": "16px",
+    "lg": "20px",
+    "xl": "24px",
+    "2xl": "32px",
+    "3xl": "48px",
+    "4xl": "64px"
+  },
+  "text": {
+    "caption": { "size": "12px", "line": "16px", "weight": 500 },
+    "label": { "size": "14px", "line": "20px", "weight": 600 },
+    "body": { "size": "14px", "line": "22px", "weight": 400 },
+    "body-lg": { "size": "16px", "line": "26px", "weight": 400 },
+    "title-sm": { "size": "16px", "line": "24px", "weight": 600 },
+    "title": { "size": "20px", "line": "28px", "weight": 700 },
+    "heading": { "size": "24px", "line": "32px", "weight": 700 },
+    "display": { "size": "36px", "line": "44px", "weight": 800 }
+  },
+  "textRoleOrder": ["caption", "label", "body", "body-lg", "title-sm", "title", "heading", "display"],
+  "border": {
+    "hairline": "1px",
+    "emphasis": "2px"
+  },
+  "focus": {
+    "width": "2px",
+    "offset": "2px"
+  },
+  "layers": {
+    "base": 0,
+    "sticky": 100,
+    "dropdown": 1000,
+    "overlay": 1100,
+    "modal": 1200,
+    "toast": 1300,
+    "tooltip": 1400
+  },
+  "breakpoints": {
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "radiusInvariants": {
+    "none": "0px",
+    "pill": "9999px"
+  },
+  "control": {
+    "fontRole": { "xs": "caption", "sm": "label", "md": "label", "lg": "body-lg" },
+    "icon": { "xs": "16px", "sm": "16px", "md": "20px", "lg": "24px" },
+    "gap": "8px",
+    "borderWidth": "1px"
+  },
+  "surfaceInvariants": {
+    "blurFallback": "0px"
+  },
+  "defaults": {
+    "typography": {
+      "weights": {},
+      "tracking": {},
+      "case": {}
+    }
+  }
+}

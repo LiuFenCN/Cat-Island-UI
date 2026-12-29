@@ -1,0 +1,19 @@
+{
+  "schema": "cathi-theme/1",
+  "id": "cozy",
+  "name": "奶油手账",
+  "description": "默认主题。奶油纸张底色、薄荷主色与软糖式圆角，温暖、松弛、有手账感；亮/暗两套。",
+  "version": "1.0.0",
+  "standard": "^1",
+  "axes": {
+    "color": "warm cream / mint / amber accents",
+    "shape": "soft",
+    "elevation": "tactile",
+    "density": "comfortable",
+    "typography": "round",
+    "motion": "playful",
+    "surface": "paper"
+  },
+  "slots": {},
+  "modes": ["light", "dark"]
+}

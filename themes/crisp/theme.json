@@ -1,0 +1,19 @@
+{
+  "schema": "cathi-theme/1",
+  "id": "crisp",
+  "name": "利落",
+  "description": "参考 Fluent 2 的利落气质：灰阶底、清晰描边、紧凑控件与较快的动效节奏；亮/暗两套。",
+  "version": "1.0.0",
+  "standard": "^1",
+  "axes": {
+    "color": "neutral grays / Fluent blue",
+    "shape": "crisp",
+    "elevation": "flat+stroke",
+    "density": "compact",
+    "typography": "neutral",
+    "motion": "brisk",
+    "surface": "solid"
+  },
+  "slots": {},
+  "modes": ["light", "dark"]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "cathi-theme/1",
+  "id": "lumen",
+  "name": "明快",
+  "description": "参考 Material 3 的明快气质：紫调主色与柔色容器、大圆角、清晰的层级与强调字重；亮/暗两套。",
+  "version": "1.0.0",
+  "standard": "^1",
+  "axes": {
+    "color": "violet primary / tonal containers",
+    "shape": "round",
+    "elevation": "tonal",
+    "density": "comfortable",
+    "typography": "strong",
+    "motion": "expressive",
+    "surface": "solid"
+  },
+  "slots": {},
+  "modes": ["light", "dark"]
+}

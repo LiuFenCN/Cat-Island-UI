@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>发布流程 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：主题包发布流程（版本信息、质量门禁、确认弹窗、进度、失败重试与发布记录）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">发布流程</h1>
+            <p class="cathi-body cathi-muted">
+              把主题包发布拆成一条可检查的路径：填写版本与范围、确认质量门禁、在弹窗里二次确认，
+              再进入进度、失败重试与成功记录。门禁结果与历史为演示数据，发布动作在本页内完成。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="brand">发布门禁</wa-badge>
+            <wa-badge variant="success">版本 v4.0.0-alpha.0</wa-badge>
+            <wa-badge>AGPL-3.0-only</wa-badge>
+          </div>
+        </div>
+
+        <div class="pg-release-layout">
+          <div class="pg-release-main">
+            <!-- 1. 发布信息 -->
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">1. 发布信息</h2>
+                  <div class="cathi-caption cathi-muted">版本号、发布通道、主题包范围与发布说明</div>
+                </div>
+                <wa-badge variant="brand">必填 3 项</wa-badge>
+              </div>
+              <form id="releaseForm" class="pg-form" novalidate>
+                <div class="pg-form-row">
+                  <wa-input
+                    id="releaseVersion"
+                    label="版本号"
+                    value="4.0.0-alpha.1"
+                    required
+                    hint="语义化版本，例如 4.0.0 或 4.1.0-beta.1"
+                  ></wa-input>
+                  <wa-select id="releaseChannel" label="发布通道" value="beta">
+                    <wa-option value="alpha">alpha · 内部验证</wa-option>
+                    <wa-option value="beta">beta · 候选版本</wa-option>
+                    <wa-option value="stable">stable · 正式版本</wa-option>
+                  </wa-select>
+                </div>
+
+                <wa-checkbox-group id="releaseThemes" label="包含主题包" orientation="horizontal">
+                  <wa-checkbox value="cozy" checked>奶油手账 cozy</wa-checkbox>
+                  <wa-checkbox value="aqua" checked>清透 aqua</wa-checkbox>
+                  <wa-checkbox value="lumen" checked>明快 lumen</wa-checkbox>
+                  <wa-checkbox value="crisp" checked>利落 crisp</wa-checkbox>
+                  <wa-checkbox value="rhine" checked>莱茵 rhine</wa-checkbox>
+                </wa-checkbox-group>
+
+                <wa-textarea
+                  id="releaseNotes"
+                  label="发布说明"
+                  rows="3"
+                  required
+                  minlength="6"
+                  value="增补组件人格签名令牌，完善发布流程页面与无障碍门禁。"
+                  hint="至少 6 个字，会写入发布记录"
+                ></wa-textarea>
+              </form>
+            </wa-card>
+
+            <!-- 2. 质量门禁 -->
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">2. 质量门禁</h2>
+                  <div class="cathi-caption cathi-muted">发布前必须全部通过的自动检查</div>
+                </div>
+                <wa-badge variant="success">6 项通过</wa-badge>
+              </div>
+              <ul class="pg-release-gate-list">
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">构建产物</strong>
+                    <span class="cathi-caption cathi-muted">5 套主题 CSS、41 个 WA 组件、字体与 Lucide 图标精灵</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">对比度矩阵</strong>
+                    <span class="cathi-caption cathi-muted">5 主题 × 亮/暗 × 50 项 = 500 项断言</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">令牌 lint</strong>
+                    <span class="cathi-caption cathi-muted">禁止写死颜色、标尺外 px、!important 与按主题名覆盖</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">页面回归</strong>
+                    <span class="cathi-caption cathi-muted">9 个真实页面交互、焦点恢复、主题切换与 390px 布局</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">axe 无障碍</strong>
+                    <span class="cathi-caption cathi-muted">9 个页面 × 5 主题 × 亮/暗，严重与关键违规为 0</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+                <li class="pg-release-gate">
+                  <span class="pg-release-gate-icon" aria-hidden="true">
+                    <svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>
+                  </span>
+                  <span class="pg-release-gate-copy">
+                    <strong class="cathi-label">视觉基线</strong>
+                    <span class="cathi-caption cathi-muted">回归截图与 tests/visual-baseline/ 像素比对一致</span>
+                  </span>
+                  <wa-badge variant="success">通过</wa-badge>
+                </li>
+              </ul>
+            </wa-card>
+
+            <!-- 3. 发布记录 -->
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">3. 发布记录</h2>
+                  <div class="cathi-caption cathi-muted">新发布成功后会插入到列表第一行</div>
+                </div>
+                <wa-badge>只追加</wa-badge>
+              </div>
+              <div class="cathi-table-wrap">
+                <table class="cathi-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">版本</th>
+                      <th scope="col">通道</th>
+                      <th scope="col">状态</th>
+                      <th scope="col">时间</th>
+                      <th scope="col">说明</th>
+                    </tr>
+                  </thead>
+                  <tbody id="releaseHistory">
+                    <tr>
+                      <td><strong class="cathi-tabular">v4.0.0-alpha.0</strong></td>
+                      <td><wa-badge>alpha</wa-badge></td>
+                      <td><wa-badge variant="success">已发布</wa-badge></td>
+                      <td class="cathi-tabular cathi-muted">2026-12-29 10:20</td>
+                      <td>五套主题与组件人格签名</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="cathi-tabular">v3.9.0</strong></td>
+                      <td><wa-badge>stable</wa-badge></td>
+                      <td><wa-badge variant="success">已发布</wa-badge></td>
+                      <td class="cathi-tabular cathi-muted">2026-12-26 18:05</td>
+                      <td>Phase 2 真实页面验收完成</td>
+                    </tr>
+                    <tr>
+                      <td><strong class="cathi-tabular">v3.8.0</strong></td>
+                      <td><wa-badge>stable</wa-badge></td>
+                      <td><wa-badge variant="success">已发布</wa-badge></td>
+                      <td class="cathi-tabular cathi-muted">2026-12-22 09:40</td>
+                      <td>图标与字体资源自托管</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </wa-card>
+          </div>
+
+          <!-- 右侧：发布进度 -->
+          <aside class="pg-release-aside" aria-label="发布进度">
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">发布进度</h2>
+                  <div class="cathi-caption cathi-muted">确认后逐步运行</div>
+                </div>
+                <wa-badge id="releaseBadge">草稿</wa-badge>
+              </div>
+              <div class="pg-release-aside-body">
+                <ol class="pg-release-steps" id="releaseSteps">
+                  <li class="pg-release-step" data-step="1" data-state="current">
+                    <span class="pg-release-step-dot" aria-hidden="true">
+                      <svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg>
+                    </span>
+                    <span class="pg-release-step-meta">
+                      <strong>填写发布信息</strong>
+                      <small>版本、通道与主题包范围</small>
+                    </span>
+                  </li>
+                  <li class="pg-release-step" data-step="2" data-state="todo">
+                    <span class="pg-release-step-dot" aria-hidden="true">
+                      <svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg>
+                    </span>
+                    <span class="pg-release-step-meta">
+                      <strong>校验质量门禁</strong>
+                      <small>构建、对比度、lint 与回归</small>
+                    </span>
+                  </li>
+                  <li class="pg-release-step" data-step="3" data-state="todo">
+                    <span class="pg-release-step-dot" aria-hidden="true">
+                      <svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg>
+                    </span>
+                    <span class="pg-release-step-meta">
+                      <strong>生成发布包</strong>
+                      <small>汇总令牌、主题与文档</small>
+                    </span>
+                  </li>
+                  <li class="pg-release-step" data-step="4" data-state="todo">
+                    <span class="pg-release-step-dot" aria-hidden="true">
+                      <svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg>
+                    </span>
+                    <span class="pg-release-step-meta">
+                      <strong>上传发布</strong>
+                      <small>写入发布通道</small>
+                    </span>
+                  </li>
+                  <li class="pg-release-step" data-step="5" data-state="todo">
+                    <span class="pg-release-step-dot" aria-hidden="true">
+                      <svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg>
+                    </span>
+                    <span class="pg-release-step-meta">
+                      <strong>完成发布</strong>
+                      <small>写入发布记录</small>
+                    </span>
+                  </li>
+                </ol>
+
+                <div class="pg-stack-sm">
+                  <div class="pg-progress-row">
+                    <span class="cathi-label" id="releaseStepText" role="status" aria-live="polite">等待开始</span>
+                    <span class="cathi-caption cathi-muted cathi-tabular" id="releasePercent">0%</span>
+                  </div>
+                  <wa-progress-bar id="releaseProgress" value="0"></wa-progress-bar>
+                </div>
+
+                <wa-callout id="releaseCallout" variant="brand">填写发布信息并确认门禁后，即可开始发布。</wa-callout>
+
+                <wa-switch id="releaseFail">模拟上传失败</wa-switch>
+
+                <div class="pg-release-actions">
+                  <wa-button variant="brand" id="releaseSubmit">开始发布</wa-button>
+                  <wa-button appearance="plain" id="releaseReset">重置流程</wa-button>
+                </div>
+              </div>
+            </wa-card>
+          </aside>
+        </div>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 发布流程页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <!-- 发布确认弹窗 -->
+    <wa-dialog id="releaseConfirm" label="确认发布主题包" light-dismiss>
+      <div class="pg-dialog-body">
+        <wa-callout variant="warning">确认后会把以下版本写入发布通道，请核对范围与说明。</wa-callout>
+        <ul class="pg-review-list cathi-body">
+          <li><span>版本号</span><strong id="confirmVersion" class="cathi-tabular">v4.0.0-alpha.1</strong></li>
+          <li><span>发布通道</span><strong id="confirmChannel">beta</strong></li>
+          <li><span>包含主题</span><strong id="confirmThemes">5 套</strong></li>
+          <li><span>发布说明</span><strong id="confirmNotes">—</strong></li>
+        </ul>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="releaseConfirmGo">确认发布</wa-button>
+        <wa-button appearance="plain" id="releaseConfirmCancel">取消</wa-button>
+      </div>
+    </wa-dialog>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        var form = document.getElementById('releaseForm');
+        var versionEl = document.getElementById('releaseVersion');
+        var channelEl = document.getElementById('releaseChannel');
+        var themesEl = document.getElementById('releaseThemes');
+        var notesEl = document.getElementById('releaseNotes');
+        var badge = document.getElementById('releaseBadge');
+        var stepsEl = document.getElementById('releaseSteps');
+        var stepText = document.getElementById('releaseStepText');
+        var percentEl = document.getElementById('releasePercent');
+        var progressEl = document.getElementById('releaseProgress');
+        var calloutEl = document.getElementById('releaseCallout');
+        var failEl = document.getElementById('releaseFail');
+        var submitBtn = document.getElementById('releaseSubmit');
+        var resetBtn = document.getElementById('releaseReset');
+        var confirmDialog = document.getElementById('releaseConfirm');
+        var confirmGo = document.getElementById('releaseConfirmGo');
+        var confirmCancel = document.getElementById('releaseConfirmCancel');
+        var confirmVersion = document.getElementById('confirmVersion');
+        var confirmChannel = document.getElementById('confirmChannel');
+        var confirmThemes = document.getElementById('confirmThemes');
+        var confirmNotes = document.getElementById('confirmNotes');
+        var historyBody = document.getElementById('releaseHistory');
+        var running = false;
+        var runToken = 0;
+
+        var CHANNEL_LABEL = { alpha: 'alpha · 内部验证', beta: 'beta · 候选版本', stable: 'stable · 正式版本' };
+
+        function val(el) {
+          return el && el.value != null ? String(el.value) : '';
+        }
+
+        function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function selectedThemes() {
+          if (!themesEl) return [];
+          return Array.prototype.slice
+            .call(themesEl.querySelectorAll('wa-checkbox'))
+            .filter(function (cb) { return cb.checked; })
+            .map(function (cb) { return cb.getAttribute('value'); });
+        }
+
+        function setCallout(variant, text) {
+          if (!calloutEl) return;
+          calloutEl.hidden = false;
+          calloutEl.setAttribute('variant', variant);
+          calloutEl.textContent = text;
+        }
+
+        function setStepState(step, state) {
+          if (!stepsEl) return;
+          var li = stepsEl.querySelector('[data-step="' + step + '"]');
+          if (li) li.setAttribute('data-state', state);
+        }
+
+        function resetSteps() {
+          for (var i = 1; i <= 5; i++) setStepState(i, i === 1 ? 'current' : 'todo');
+        }
+
+        function setProgress(pct, text) {
+          if (progressEl) progressEl.value = pct;
+          if (percentEl) percentEl.textContent = pct + '%';
+          if (stepText) stepText.textContent = text;
+        }
+
+        function setBadge(text, variant) {
+          if (!badge) return;
+          badge.textContent = text;
+          if (variant) badge.setAttribute('variant', variant);
+          else badge.removeAttribute('variant');
+        }
+
+        function validateForm() {
+          var version = val(versionEl).trim();
+          var notes = val(notesEl).trim();
+          var themes = selectedThemes();
+          var ok = true;
+
+          if (versionEl) {
+            if (version && !/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(version)) {
+              versionEl.setCustomValidity('请填写语义化版本号，例如 4.0.0 或 4.1.0-beta.1');
+            } else {
+              versionEl.setCustomValidity('');
+            }
+          }
+          [versionEl, notesEl].forEach(function (el) {
+            if (el && !el.reportValidity()) ok = false;
+          });
+          if (!themes.length) {
+            setCallout('danger', '至少选择一套要发布的主题包。');
+            notify('请至少选择一套主题', 'warning');
+            ok = false;
+          } else if (!ok) {
+            setCallout('danger', '发布信息还没有填完整：请检查版本号与发布说明。');
+            notify('请先补全发布信息', 'warning');
+          } else if (notes.length < 6) {
+            setCallout('danger', '发布说明至少需要 6 个字。');
+            notify('发布说明过短', 'warning');
+            ok = false;
+          }
+          return ok && themes.length > 0;
+        }
+
+        function openConfirm() {
+          var version = val(versionEl).trim();
+          var channel = val(channelEl) || 'beta';
+          var themes = selectedThemes();
+          if (confirmVersion) confirmVersion.textContent = 'v' + version;
+          if (confirmChannel) confirmChannel.textContent = CHANNEL_LABEL[channel] || channel;
+          if (confirmThemes) confirmThemes.textContent = themes.length + ' 套（' + themes.join(' / ') + '）';
+          if (confirmNotes) confirmNotes.textContent = val(notesEl).trim();
+          if (confirmDialog) confirmDialog.open = true;
+        }
+
+        function appendHistory(version, channel, notes) {
+          if (!historyBody) return;
+          var tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td><strong class="cathi-tabular">v' + esc(version) + '</strong></td>' +
+            '<td><wa-badge>' + esc(channel) + '</wa-badge></td>' +
+            '<td><wa-badge variant="success">已发布</wa-badge></td>' +
+            '<td class="cathi-tabular cathi-muted">刚刚</td>' +
+            '<td>' + esc(notes) + '</td>';
+          historyBody.insertBefore(tr, historyBody.firstChild);
+        }
+
+        function finishFailure() {
+          running = false;
+          setBadge('失败', 'danger');
+          setStepState(4, 'error');
+          setProgress(80, '上传失败');
+          setCallout('danger', '发布失败：上传阶段网络中断，产物未写入发布记录。可重试或关闭弹窗。');
+          if (submitBtn) {
+            submitBtn.loading = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = '重新发布';
+          }
+          notify('发布失败，请重试', 'danger');
+        }
+
+        function startRelease() {
+          if (running) return;
+          var version = val(versionEl).trim();
+          var channel = val(channelEl) || 'beta';
+          var notes = val(notesEl).trim();
+          var shouldFail = !!(failEl && failEl.checked);
+          running = true;
+          runToken += 1;
+          var token = runToken;
+          resetSteps();
+          setBadge('发布中', 'warning');
+          setProgress(0, '准备发布…');
+          setCallout('brand', '正在运行发布流程，请保持页面打开。');
+          if (submitBtn) {
+            submitBtn.loading = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = '发布中';
+          }
+          var steps = [
+            { p: 20, text: '校验发布信息…', step: 1, done: 1 },
+            { p: 40, text: '运行质量门禁…', step: 2, done: 2 },
+            { p: 60, text: '生成发布包…', step: 3, done: 3 },
+            { p: 80, text: '上传发布…', step: 4, done: null }
+          ];
+          var i = 0;
+          function tick() {
+            if (token !== runToken) return;
+            if (i >= steps.length) {
+              if (shouldFail) {
+                finishFailure();
+              } else {
+                running = false;
+                setStepState(4, 'done');
+                setStepState(5, 'done');
+                setProgress(100, '发布完成');
+                setBadge('已发布', 'success');
+                setCallout('success', '发布成功：v' + version + ' 已写入 ' + channel + ' 通道，并追加到发布记录。');
+                if (submitBtn) {
+                  submitBtn.loading = false;
+                  submitBtn.textContent = '已发布';
+                  submitBtn.disabled = true;
+                }
+                appendHistory(version, channel, notes);
+                notify('主题包发布成功', 'success');
+              }
+              return;
+            }
+            var s = steps[i++];
+            setStepState(s.step, 'current');
+            if (s.step > 1) setStepState(s.step - 1, 'done');
+            setProgress(s.p, s.text);
+            setTimeout(tick, 400);
+          }
+          tick();
+        }
+
+        function resetFlow() {
+          runToken += 1;
+          running = false;
+          if (versionEl) versionEl.value = '4.0.0-alpha.1';
+          if (channelEl) channelEl.value = 'beta';
+          if (themesEl) {
+            Array.prototype.forEach.call(themesEl.querySelectorAll('wa-checkbox'), function (cb) { cb.checked = true; });
+          }
+          if (notesEl) notesEl.value = '增补组件人格签名令牌，完善发布流程页面与无障碍门禁。';
+          if (versionEl) versionEl.setCustomValidity('');
+          if (failEl) failEl.checked = false;
+          resetSteps();
+          setProgress(0, '等待开始');
+          setBadge('草稿');
+          setCallout('brand', '填写发布信息并确认门禁后，即可开始发布。');
+          if (submitBtn) {
+            submitBtn.loading = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = '开始发布';
+          }
+        }
+
+        if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+        if (submitBtn) {
+          submitBtn.addEventListener('click', function () {
+            if (running || submitBtn.disabled) return;
+            if (!validateForm()) {
+              resetSteps();
+              return;
+            }
+            openConfirm();
+          });
+        }
+
+        if (confirmCancel) {
+          confirmCancel.addEventListener('click', function () {
+            if (confirmDialog) confirmDialog.open = false;
+          });
+        }
+
+        if (confirmGo) {
+          confirmGo.addEventListener('click', function () {
+            if (confirmDialog) confirmDialog.open = false;
+            startRelease();
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            resetFlow();
+            notify('发布流程已重置', 'neutral');
+          });
+        }
+
+        if (versionEl) {
+          versionEl.addEventListener('input', function () { versionEl.setCustomValidity(''); });
+        }
+      })();
+    </script>
+  </body>
+</html>

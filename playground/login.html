@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：登录页（表单校验、密码可见切换、加载态与错误态）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-auth-wrap">
+          <div class="pg-auth-head">
+            <div class="pg-auth-logo" aria-hidden="true">CI</div>
+            <h1 class="cathi-title">欢迎回来</h1>
+            <p class="cathi-body cathi-muted">登录 Cat Island 工作台，继续构建你的设计系统。</p>
+          </div>
+
+          <wa-card>
+            <form id="loginForm" class="pg-auth-form" novalidate>
+              <wa-callout id="loginError" variant="danger" hidden>邮箱或密码不正确，请重试。</wa-callout>
+              <wa-callout id="loginOk" variant="success" hidden>登录成功，正在进入工作台（演示）。</wa-callout>
+
+              <wa-input id="loginEmail" label="邮箱" type="email" value="lin@example.com" required hint="使用注册邮箱登录"></wa-input>
+              <wa-input id="loginPassword" label="密码" type="password" value="cathi-demo-2026" required minlength="8" password-toggle hint="至少 8 位"></wa-input>
+
+              <div class="pg-auth-row">
+                <wa-checkbox checked>记住这台设备</wa-checkbox>
+                <a href="#" id="forgotLink">忘记密码？</a>
+              </div>
+
+              <wa-button id="loginSubmit" variant="brand" type="submit">登录</wa-button>
+            </form>
+
+            <div class="pg-divider-text" role="separator" aria-label="其他登录方式">或</div>
+
+            <div class="pg-auth-form">
+              <wa-button id="ssoBtn" appearance="outlined">使用企业 SSO 登录</wa-button>
+              <wa-button id="passkeyBtn" appearance="plain">使用通行密钥登录</wa-button>
+            </div>
+          </wa-card>
+
+          <p class="pg-auth-foot cathi-caption cathi-muted">
+            还没有账号？<a href="#" id="signupLink">创建账号</a> · 登录即表示同意服务条款与隐私政策
+          </p>
+        </div>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 登录页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        var form = document.getElementById('loginForm');
+        var email = document.getElementById('loginEmail');
+        var password = document.getElementById('loginPassword');
+        var submit = document.getElementById('loginSubmit');
+        var errorBox = document.getElementById('loginError');
+        var okBox = document.getElementById('loginOk');
+
+        function clearState() {
+          if (errorBox) errorBox.hidden = true;
+          if (okBox) okBox.hidden = true;
+        }
+
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            clearState();
+            var okEmail = email.reportValidity();
+            var okPassword = password.reportValidity();
+            if (!okEmail || !okPassword) {
+              errorBox.hidden = true;
+              return;
+            }
+            // 演示错误态：邮箱含 blocked 时模拟服务端拒绝
+            if (email.value.indexOf('blocked') !== -1) {
+              errorBox.hidden = false;
+              notify('登录失败：账号已被锁定', 'danger');
+              return;
+            }
+            submit.loading = true;
+            submit.disabled = true;
+            setTimeout(function () {
+              submit.loading = false;
+              submit.disabled = false;
+              okBox.hidden = false;
+              notify('登录成功', 'success');
+            }, 900);
+          });
+
+          form.addEventListener('reset', function () { clearState(); });
+        }
+
+        function bindDemo(id, message, variant) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', function (e) {
+            if (e) e.preventDefault();
+            notify(message, variant || 'neutral');
+          });
+        }
+        bindDemo('ssoBtn', '正在跳转企业 SSO（演示）', 'brand');
+        bindDemo('passkeyBtn', '请在此设备上验证通行密钥（演示）', 'brand');
+        bindDemo('forgotLink', '重置密码链接已发送到你的邮箱（演示）', 'success');
+        bindDemo('signupLink', '注册入口为演示占位', 'neutral');
+      })();
+    </script>
+  </body>
+</html>

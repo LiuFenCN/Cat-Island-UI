@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>数据概览 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：仪表盘（统计卡、趋势图、任务进度、最近活动、时间范围切换、刷新加载态）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">数据概览</h1>
+            <p class="cathi-body cathi-muted">
+              典型仪表盘场景：统计卡、纯令牌柱状趋势图、任务进度、最近活动表格与快捷操作。
+              图标来自 <code>dist/cathi-icons.svg</code>（Lucide ISC），字体为自托管子集，全部切换主题不破版。
+            </p>
+          </div>
+          <div class="pg-head-actions">
+            <wa-select id="periodSelect" label="时间范围" value="7d">
+              <wa-option value="7d">近 7 天</wa-option>
+              <wa-option value="30d">近 30 天</wa-option>
+              <wa-option value="90d">近 90 天</wa-option>
+            </wa-select>
+            <wa-button id="refreshDash" appearance="outlined">
+              <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#refresh-cw"></use></svg>
+              刷新
+            </wa-button>
+          </div>
+        </div>
+
+        <div class="pg-dash" id="dashRoot">
+          <div class="pg-stat-grid" id="statGrid">
+            <div class="pg-stat-card">
+              <div class="pg-stat-head">
+                <span class="pg-stat-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#users"></use></svg></span>
+                <span>活跃成员</span>
+              </div>
+              <div class="pg-stat-value cathi-tabular" id="statMembers">1,284</div>
+              <div class="pg-stat-foot">
+                <wa-badge variant="success" id="statMembersDelta">+8.2%</wa-badge>
+                <span class="cathi-caption cathi-muted">较上一周期</span>
+              </div>
+            </div>
+            <div class="pg-stat-card">
+              <div class="pg-stat-head">
+                <span class="pg-stat-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#layout-dashboard"></use></svg></span>
+                <span>页面访问</span>
+              </div>
+              <div class="pg-stat-value cathi-tabular" id="statVisits">8,640</div>
+              <div class="pg-stat-foot">
+                <wa-badge variant="success" id="statVisitsDelta">+12.4%</wa-badge>
+                <span class="cathi-caption cathi-muted">较上一周期</span>
+              </div>
+            </div>
+            <div class="pg-stat-card">
+              <div class="pg-stat-head">
+                <span class="pg-stat-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#rocket"></use></svg></span>
+                <span>主题发布</span>
+              </div>
+              <div class="pg-stat-value cathi-tabular" id="statReleases">36</div>
+              <div class="pg-stat-foot">
+                <wa-badge variant="brand" id="statReleasesDelta">+4 本次</wa-badge>
+                <span class="cathi-caption cathi-muted">含预览环境</span>
+              </div>
+            </div>
+            <div class="pg-stat-card">
+              <div class="pg-stat-head">
+                <span class="pg-stat-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#circle-check"></use></svg></span>
+                <span>对比度断言</span>
+              </div>
+              <div class="pg-stat-value cathi-tabular" id="statChecks">500</div>
+              <div class="pg-stat-foot">
+                <wa-badge variant="success" id="statChecksDelta">100% 通过</wa-badge>
+                <span class="cathi-caption cathi-muted">5 主题 × 亮/暗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-dash-grid">
+            <div class="pg-dash-col">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 class="cathi-title-sm">访问趋势</h2>
+                    <div class="cathi-caption cathi-muted" id="chartCaption">近 7 天每日访问量</div>
+                  </div>
+                  <wa-badge variant="brand" id="chartBadge">近 7 天</wa-badge>
+                </div>
+                <div class="pg-chart" id="visitChart" role="img" aria-label="近 7 天每日访问量柱状图"></div>
+              </wa-card>
+
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 class="cathi-title-sm">最近活动</h2>
+                    <div class="cathi-caption cathi-muted">团队最近的主题与组件变更</div>
+                  </div>
+                  <wa-button size="s" appearance="plain">查看全部</wa-button>
+                </div>
+                <div class="cathi-table-wrap">
+                  <table class="cathi-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">成员</th>
+                        <th scope="col">动作</th>
+                        <th scope="col">对象</th>
+                        <th scope="col">时间</th>
+                        <th scope="col">状态</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><div class="pg-user-cell"><wa-avatar class="pg-avatar-sm" initials="林" label="林晚"></wa-avatar><span class="cathi-label">林晚</span></div></td>
+                        <td>更新令牌</td>
+                        <td><code>cozy</code> 圆角与阴影</td>
+                        <td class="cathi-muted cathi-tabular">2 分钟前</td>
+                        <td><wa-badge variant="success">已通过</wa-badge></td>
+                      </tr>
+                      <tr>
+                        <td><div class="pg-user-cell"><wa-avatar class="pg-avatar-sm" initials="周" label="周行"></wa-avatar><span class="cathi-label">周行</span></div></td>
+                        <td>发布主题</td>
+                        <td>lumen v4.2</td>
+                        <td class="cathi-muted cathi-tabular">18 分钟前</td>
+                        <td><wa-badge variant="brand">进行中</wa-badge></td>
+                      </tr>
+                      <tr>
+                        <td><div class="pg-user-cell"><wa-avatar class="pg-avatar-sm" initials="陈" label="陈墨"></wa-avatar><span class="cathi-label">陈墨</span></div></td>
+                        <td>新增组件</td>
+                        <td>成员列表 · 批量操作</td>
+                        <td class="cathi-muted cathi-tabular">1 小时前</td>
+                        <td><wa-badge variant="success">已通过</wa-badge></td>
+                      </tr>
+                      <tr>
+                        <td><div class="pg-user-cell"><wa-avatar class="pg-avatar-sm" initials="顾" label="顾南"></wa-avatar><span class="cathi-label">顾南</span></div></td>
+                        <td>修复对比度</td>
+                        <td>crisp 暗色主按钮</td>
+                        <td class="cathi-muted cathi-tabular">昨天</td>
+                        <td><wa-badge variant="warning">待复核</wa-badge></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </wa-card>
+            </div>
+
+            <div class="pg-dash-col">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <h2 class="cathi-title-sm">任务进度</h2>
+                  <wa-badge>本周</wa-badge>
+                </div>
+                <div class="pg-task-list">
+                  <div class="pg-task-row">
+                    <div class="pg-task-head"><span class="cathi-label">补齐 Phase 3 图标</span><span class="cathi-caption cathi-muted cathi-tabular">100%</span></div>
+                    <wa-progress-bar value="100"></wa-progress-bar>
+                  </div>
+                  <div class="pg-task-row">
+                    <div class="pg-task-head"><span class="cathi-label">字体自托管</span><span class="cathi-caption cathi-muted cathi-tabular">100%</span></div>
+                    <wa-progress-bar value="100"></wa-progress-bar>
+                  </div>
+                  <div class="pg-task-row">
+                    <div class="pg-task-head"><span class="cathi-label">业务页面回归</span><span class="cathi-caption cathi-muted cathi-tabular">72%</span></div>
+                    <wa-progress-bar value="72"></wa-progress-bar>
+                  </div>
+                  <div class="pg-task-row">
+                    <div class="pg-task-head"><span class="cathi-label">发布门禁自动化</span><span class="cathi-caption cathi-muted cathi-tabular">35%</span></div>
+                    <wa-progress-bar value="35"></wa-progress-bar>
+                  </div>
+                </div>
+              </wa-card>
+
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <h2 class="cathi-title-sm">快捷操作</h2>
+                </div>
+                <div class="pg-quick-actions">
+                  <wa-button appearance="outlined">
+                    <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#folder"></use></svg>
+                    新建项目
+                  </wa-button>
+                  <wa-button appearance="outlined">
+                    <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#users"></use></svg>
+                    邀请成员
+                  </wa-button>
+                  <wa-button appearance="outlined">
+                    <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#rocket"></use></svg>
+                    发布主题
+                  </wa-button>
+                  <wa-button appearance="outlined">
+                    <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#book-open"></use></svg>
+                    查看文档
+                  </wa-button>
+                </div>
+              </wa-card>
+
+              <wa-callout variant="brand">
+                当前展示的是演示数据；接口接入后只需替换数据源，图表与统计卡仍由令牌驱动。
+              </wa-callout>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 仪表盘页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        var DATASETS = {
+          '7d': {
+            label: '近 7 天',
+            caption: '近 7 天每日访问量',
+            members: ['1,284', '+8.2%'],
+            visits: ['8,640', '+12.4%'],
+            bars: [
+              { day: '周一', value: 1240, h: 52 },
+              { day: '周二', value: 1620, h: 68 },
+              { day: '周三', value: 1480, h: 62 },
+              { day: '周四', value: 1960, h: 82 },
+              { day: '周五', value: 2380, h: 100 },
+              { day: '周六', value: 1520, h: 64 },
+              { day: '周日', value: 1180, h: 49 }
+            ]
+          },
+          '30d': {
+            label: '近 30 天',
+            caption: '近 30 天每周访问量',
+            members: ['3,956', '+15.8%'],
+            visits: ['36,420', '+21.3%'],
+            bars: [
+              { day: '第 1 周', value: 6120, h: 48 },
+              { day: '第 2 周', value: 7480, h: 59 },
+              { day: '第 3 周', value: 9240, h: 73 },
+              { day: '第 4 周', value: 11680, h: 92 },
+              { day: '本周', value: 12680, h: 100 }
+            ]
+          },
+          '90d': {
+            label: '近 90 天',
+            caption: '近 90 天每月访问量',
+            members: ['9,482', '+22.1%'],
+            visits: ['102,860', '+28.6%'],
+            bars: [
+              { day: '第 1 月', value: 24800, h: 46 },
+              { day: '第 2 月', value: 33640, h: 63 },
+              { day: '第 3 月', value: 38720, h: 72 },
+              { day: '本月', value: 53600, h: 100 }
+            ]
+          }
+        };
+
+        var periodSelect = document.getElementById('periodSelect');
+        var chart = document.getElementById('visitChart');
+        var chartCaption = document.getElementById('chartCaption');
+        var chartBadge = document.getElementById('chartBadge');
+        var statMembers = document.getElementById('statMembers');
+        var statVisits = document.getElementById('statVisits');
+        var membersDelta = document.getElementById('statMembersDelta');
+        var visitsDelta = document.getElementById('statVisitsDelta');
+
+        function renderChart(key) {
+          var d = DATASETS[key] || DATASETS['7d'];
+          if (chartCaption) chartCaption.textContent = d.caption;
+          if (chartBadge) chartBadge.textContent = d.label;
+          if (statMembers) statMembers.textContent = d.members[0];
+          if (statVisits) statVisits.textContent = d.visits[0];
+          if (membersDelta) membersDelta.textContent = d.members[1];
+          if (visitsDelta) visitsDelta.textContent = d.visits[1];
+          if (!chart) return;
+          chart.innerHTML = d.bars.map(function (b) {
+            return '<div class="pg-chart-col">' +
+              '<div class="pg-chart-track"><div class="pg-chart-bar" style="--h:' + b.h + '%"></div></div>' +
+              '<span class="pg-chart-label">' + b.day + '</span>' +
+              '</div>';
+          }).join('');
+          chart.setAttribute('aria-label', d.label + '访问量柱状图：' + d.bars.map(function (b) { return b.day + ' ' + b.value; }).join('，'));
+        }
+
+        renderChart('7d');
+        if (periodSelect) periodSelect.addEventListener('change', function () { renderChart(periodSelect.value); });
+
+        var refreshBtn = document.getElementById('refreshDash');
+        var dashRoot = document.getElementById('dashRoot');
+        if (refreshBtn) refreshBtn.addEventListener('click', function () {
+          if (refreshBtn.loading) return;
+          refreshBtn.loading = true;
+          refreshBtn.disabled = true;
+          if (dashRoot) dashRoot.setAttribute('aria-busy', 'true');
+          setTimeout(function () {
+            refreshBtn.loading = false;
+            refreshBtn.disabled = false;
+            if (dashRoot) dashRoot.removeAttribute('aria-busy');
+            renderChart(periodSelect ? periodSelect.value : '7d');
+            notify('数据已刷新', 'success');
+          }, 700);
+        });
+      })();
+    </script>
+  </body>
+</html>

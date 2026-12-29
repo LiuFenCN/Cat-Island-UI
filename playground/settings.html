@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>设置 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：设置页（外观、账户、通知、偏好、危险区）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">设置</h1>
+            <p class="cathi-body cathi-muted">
+              真实设置场景：主题与模式绑定 <code>CathiTheme</code>，表单用 WA 组件，改动只发生在业务层。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="success">自动保存已开启</wa-badge>
+          </div>
+        </div>
+
+        <div class="pg-settings-layout">
+          <nav class="pg-side-nav" aria-label="设置分区">
+            <a href="#appearance">外观</a>
+            <a href="#account">账户</a>
+            <a href="#notifications">通知</a>
+            <a href="#preferences">偏好</a>
+            <a href="#danger">危险区</a>
+          </nav>
+
+          <div class="pg-stack">
+            <!-- 外观 -->
+            <section id="appearance" class="pg-settings-section" aria-labelledby="appearance-title">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 id="appearance-title" class="cathi-title-sm">外观</h2>
+                    <div class="cathi-caption cathi-muted">主题与明暗模式只改根属性，不刷新页面</div>
+                  </div>
+                  <span class="cathi-caption cathi-muted" id="settingsThemeState">当前：奶油手账 · 亮色</span>
+                </div>
+                <div class="pg-stack-sm">
+                  <wa-select id="themeSelect" label="界面主题" value="cozy" hint="五套主题均为完整设计语言，各含亮/暗令牌">
+                    <wa-option value="cozy">cozy · 奶油手账（默认）</wa-option>
+                    <wa-option value="aqua">aqua · 清透</wa-option>
+                    <wa-option value="lumen">lumen · 明快</wa-option>
+                    <wa-option value="crisp">crisp · 利落</wa-option>
+                    <wa-option value="rhine">rhine · 莱茵</wa-option>
+                  </wa-select>
+
+                  <wa-radio-group id="modeGroup" label="明暗模式" value="light" orientation="horizontal">
+                    <wa-radio value="light">亮色</wa-radio>
+                    <wa-radio value="dark">暗色</wa-radio>
+                    <wa-radio value="system">跟随系统</wa-radio>
+                  </wa-radio-group>
+
+                  <wa-callout variant="brand">
+                    切换后整个页面（表单、弹窗、表格、Toast）会同步换成对应主题，无需刷新。
+                  </wa-callout>
+                </div>
+              </wa-card>
+            </section>
+
+            <!-- 账户 -->
+            <section id="account" class="pg-settings-section" aria-labelledby="account-title">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 id="account-title" class="cathi-title-sm">账户</h2>
+                    <div class="cathi-caption cathi-muted">头像、显示名称与联系邮箱</div>
+                  </div>
+                </div>
+                <div class="pg-form">
+                  <div class="pg-avatar-row">
+                    <wa-avatar initials="林" label="林晚"></wa-avatar>
+                    <div class="pg-stack-sm">
+                      <div class="cathi-label">个人头像</div>
+                      <div class="cathi-cluster">
+                        <wa-button size="s" appearance="outlined">更换头像</wa-button>
+                        <wa-button size="s" appearance="plain">移除</wa-button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pg-form-row">
+                    <wa-input label="显示名称" value="林晚" required minlength="2"></wa-input>
+                    <wa-input label="联系邮箱" type="email" value="lin@example.com" hint="用于登录与安全通知"></wa-input>
+                  </div>
+                  <div class="pg-form-row">
+                    <wa-select label="时区" value="asia-shanghai">
+                      <wa-option value="asia-shanghai">(UTC+8) 北京 / 上海</wa-option>
+                      <wa-option value="asia-tokyo">(UTC+9) 东京</wa-option>
+                      <wa-option value="europe-london">(UTC+0) 伦敦</wa-option>
+                      <wa-option value="america-los-angeles">(UTC−8) 洛杉矶</wa-option>
+                    </wa-select>
+                    <wa-select label="语言" value="zh-CN">
+                      <wa-option value="zh-CN">简体中文</wa-option>
+                      <wa-option value="zh-TW">繁體中文</wa-option>
+                      <wa-option value="en">English</wa-option>
+                    </wa-select>
+                  </div>
+                  <wa-textarea label="个人简介" rows="3" value="喜欢把界面做得安静一点。"></wa-textarea>
+                </div>
+              </wa-card>
+            </section>
+
+            <!-- 通知 -->
+            <section id="notifications" class="pg-settings-section" aria-labelledby="notifications-title">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 id="notifications-title" class="cathi-title-sm">通知</h2>
+                    <div class="cathi-caption cathi-muted">选择接收哪些提醒以及发送频率</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="pg-setting-row">
+                    <div class="pg-setting-meta">
+                      <span class="cathi-label">邮件摘要</span>
+                      <span class="cathi-caption cathi-muted">每天汇总评论、提及与任务变更</span>
+                    </div>
+                    <wa-switch id="notifyDigest" checked>开启邮件摘要</wa-switch>
+                  </div>
+                  <div class="pg-setting-row">
+                    <div class="pg-setting-meta">
+                      <span class="cathi-label">安全提醒</span>
+                      <span class="cathi-caption cathi-muted">新设备登录与密码修改时立即通知</span>
+                    </div>
+                    <wa-switch checked disabled>强制开启（不可关闭）</wa-switch>
+                  </div>
+                  <div class="pg-setting-row">
+                    <div class="pg-setting-meta">
+                      <span class="cathi-label">产品动态</span>
+                      <span class="cathi-caption cathi-muted">新主题与组件更新</span>
+                    </div>
+                    <wa-switch>开启产品动态</wa-switch>
+                  </div>
+                  <div class="pg-setting-row">
+                    <div class="pg-setting-meta">
+                      <span class="cathi-label">邮件摘要</span>
+                      <span class="cathi-caption cathi-muted">邮件摘要的发送节奏</span>
+                    </div>
+                    <div class="pg-setting-control">
+                      <wa-select label="摘要频率" value="daily">
+                        <wa-option value="instant">即时</wa-option>
+                        <wa-option value="daily">每日一次</wa-option>
+                        <wa-option value="weekly">每周一次</wa-option>
+                      </wa-select>
+                    </div>
+                  </div>
+                </div>
+              </wa-card>
+            </section>
+
+            <!-- 偏好 -->
+            <section id="preferences" class="pg-settings-section" aria-labelledby="preferences-title">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <div>
+                    <h2 id="preferences-title" class="cathi-title-sm">偏好</h2>
+                    <div class="cathi-caption cathi-muted">静默时段与关注标签</div>
+                  </div>
+                </div>
+                <div class="pg-form">
+                  <div class="pg-form-row">
+                    <wa-time-input label="静默时段开始" value="22:00" with-clear></wa-time-input>
+                    <wa-time-input label="静默时段结束" value="07:00" with-clear></wa-time-input>
+                  </div>
+                  <wa-tag-input label="关注标签" placeholder="输入后按回车添加" hint="用于个性化推荐，最多 8 个" max-tags="8"></wa-tag-input>
+                  <wa-slider label="列表信息密度" min-value="1" max-value="3" step="1" value="2" with-tooltip hint="1 紧凑 · 2 标准 · 3 宽松"></wa-slider>
+                </div>
+              </wa-card>
+            </section>
+
+            <!-- 危险区 -->
+            <section id="danger" class="pg-settings-section" aria-labelledby="danger-title">
+              <wa-card>
+                <div slot="header" class="pg-card-head">
+                  <h2 id="danger-title" class="cathi-title-sm">危险区</h2>
+                  <wa-badge variant="danger">不可撤销</wa-badge>
+                </div>
+                <div class="pg-setting-row">
+                  <div class="pg-setting-meta">
+                    <span class="cathi-label">删除账号</span>
+                    <span class="cathi-caption cathi-muted">删除后所有项目、主题与个人数据将无法恢复。</span>
+                  </div>
+                  <wa-button variant="danger" appearance="outlined" id="openDelete">删除账号…</wa-button>
+                </div>
+              </wa-card>
+            </section>
+
+            <div class="cathi-cluster">
+              <wa-button variant="brand" id="saveSettings">保存设置</wa-button>
+              <wa-button appearance="plain" id="resetSettings">恢复默认</wa-button>
+              <span class="cathi-caption cathi-muted">改动会立即应用到当前设备</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 设置页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <wa-dialog id="deleteDialog" label="删除账号" light-dismiss>
+      <div class="pg-dialog-body">
+        <wa-callout variant="danger">
+          此操作不可撤销。删除后，你的项目、主题与邀请记录会一并清除。
+        </wa-callout>
+        <wa-input id="deleteConfirm" label="输入“删除”以确认" placeholder="删除" hint="区分大小写，仅用于确认"></wa-input>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="danger" id="deleteConfirmBtn" disabled>永久删除</wa-button>
+        <wa-button appearance="plain" id="deleteCancelBtn">取消</wa-button>
+      </div>
+    </wa-dialog>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        var THEME_NAMES = { cozy: '奶油手账', aqua: '清透', lumen: '明快', crisp: '利落', rhine: '莱茵' };
+        var themeSelect = document.getElementById('themeSelect');
+        var modeGroup = document.getElementById('modeGroup');
+        var stateText = document.getElementById('settingsThemeState');
+
+        function sync(ui) {
+          if (!ui) return;
+          if (themeSelect && themeSelect.value !== ui.theme) themeSelect.value = ui.theme;
+          if (modeGroup && modeGroup.value !== ui.mode) modeGroup.value = ui.mode;
+          if (stateText) {
+            var resolved = ui.resolvedMode === 'dark' ? '暗色' : '亮色';
+            var modeLabel = ui.mode === 'system' ? '跟随系统（' + resolved + '）' : resolved;
+            stateText.textContent = '当前：' + (THEME_NAMES[ui.theme] || ui.theme) + ' · ' + modeLabel;
+          }
+        }
+
+        if (themeSelect) {
+          themeSelect.addEventListener('change', function () {
+            if (window.CathiTheme && themeSelect.value) window.CathiTheme.set({ theme: themeSelect.value });
+          });
+        }
+        if (modeGroup) {
+          modeGroup.addEventListener('change', function () {
+            if (window.CathiTheme && modeGroup.value) window.CathiTheme.set({ mode: modeGroup.value });
+          });
+        }
+        document.addEventListener('cathi:themechange', function (e) { sync(e.detail); });
+        if (window.CathiTheme) window.CathiTheme.init().then(sync);
+
+        // 保存 / 重置反馈
+        var saveBtn = document.getElementById('saveSettings');
+        var resetBtn = document.getElementById('resetSettings');
+        if (saveBtn) saveBtn.addEventListener('click', function () { notify('设置已保存', 'success'); });
+        if (resetBtn) resetBtn.addEventListener('click', function () {
+          notify('已恢复默认设置', 'neutral');
+          if (window.CathiTheme) window.CathiTheme.set({ theme: 'cozy', mode: 'light' });
+        });
+
+        // 删除账号确认
+        var dialog = document.getElementById('deleteDialog');
+        var openBtn = document.getElementById('openDelete');
+        var cancelBtn = document.getElementById('deleteCancelBtn');
+        var confirmBtn = document.getElementById('deleteConfirmBtn');
+        var confirmInput = document.getElementById('deleteConfirm');
+        function syncConfirm() {
+          if (confirmBtn && confirmInput) confirmBtn.disabled = confirmInput.value.trim() !== '删除';
+        }
+        if (openBtn && dialog) openBtn.addEventListener('click', function () {
+          if (confirmInput) confirmInput.value = '';
+          syncConfirm();
+          dialog.open = true;
+        });
+        if (confirmInput) {
+          confirmInput.addEventListener('input', syncConfirm);
+          confirmInput.addEventListener('change', syncConfirm);
+        }
+        if (cancelBtn && dialog) cancelBtn.addEventListener('click', function () { dialog.open = false; });
+        if (confirmBtn && dialog) confirmBtn.addEventListener('click', function () {
+          dialog.open = false;
+          notify('演示：账号删除请求已提交', 'warning');
+        });
+      })();
+    </script>
+  </body>
+</html>

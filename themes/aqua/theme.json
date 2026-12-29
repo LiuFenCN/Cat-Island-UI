@@ -1,0 +1,19 @@
+{
+  "schema": "cathi-theme/1",
+  "id": "aqua",
+  "name": "清透",
+  "description": "参考 Apple HIG 的清透气质：中性冷灰底、系统字体、克制的蓝色强调与轻材质；亮/暗两套。",
+  "version": "1.0.0",
+  "standard": "^1",
+  "axes": {
+    "color": "cool neutral / system blue",
+    "shape": "soft",
+    "elevation": "soft",
+    "density": "comfortable",
+    "typography": "neutral",
+    "motion": "standard",
+    "surface": "translucent"
+  },
+  "slots": {},
+  "modes": ["light", "dark"]
+}

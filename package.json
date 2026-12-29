@@ -1,0 +1,29 @@
+{
+  "name": "cat-island-ui",
+  "version": "4.0.0-alpha.0",
+  "private": true,
+  "description": "Cat Island UI 设计系统 v4：设计标准 + 语义令牌 + 可切换设计语言主题 + Web Awesome 组件底座",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node build/build-tokens.mjs && node build/build-vendor.mjs && node build/build-assets.mjs",
+    "vendor": "node build/build-vendor.mjs",
+    "assets": "node build/build-assets.mjs",
+    "check": "node build/check-contrast.mjs && node build/lint-tokens.mjs",
+    "verify": "node build/verify-pages.mjs",
+    "verify:update-baseline": "node build/verify-pages.mjs --update-baseline",
+    "axe": "node build/axe-scan.mjs",
+    "docs:check": "node build/doc-gate.mjs",
+    "release:check": "node build/release-check.mjs",
+    "serve": "node build/serve.mjs"
+  },
+  "dependencies": {
+    "@awesome.me/webawesome": "^3.16.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

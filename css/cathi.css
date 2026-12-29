@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Cat Island UI v4 · 基础样式与 Web Awesome 精修
+   --------------------------------------------------------------------------
+   规则：本文件只允许引用 --cathi-* 语义令牌（由 dist/cathi-tokens.css 与
+   dist/themes/<id>.css 提供），不得出现写死颜色 / 标尺外 px / 写死圆角、
+   阴影、动效时长、z-index，不得按主题名写覆盖。
+   组件本体来自 @awesome.me/webawesome（<wa-*>），这里只做：
+   1) 文档级基础排版；2) 文字角色工具类；3) WA 组件的令牌级精修；
+   4) WA 尚未提供的少量基础元素（如 .cathi-table）。
+   ========================================================================== */
+
+/* ---------- 1. 文档基础 ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cathi-color-bg-canvas);
+  background-image: var(--cathi-surface-texture);
+  color: var(--cathi-color-text-primary);
+  font-family: var(--cathi-font-sans);
+  font-size: var(--cathi-text-body-size);
+  line-height: var(--cathi-text-body-line);
+  font-weight: var(--cathi-text-body-weight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: var(--cathi-focus-width) solid var(--cathi-color-focus-ring);
+  outline-offset: var(--cathi-focus-offset);
+}
+
+a {
+  color: var(--cathi-color-text-link);
+  text-decoration-thickness: var(--cathi-border-hairline);
+  text-underline-offset: var(--cathi-space-3xs);
+}
+
+a:hover {
+  text-decoration-thickness: var(--cathi-border-emphasis);
+}
+
+::selection {
+  background-color: var(--cathi-color-state-selected-bg);
+  color: var(--cathi-color-state-selected-fg);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--cathi-font-mono);
+  font-size: var(--cathi-text-caption-size);
+}
+
+pre {
+  margin: 0;
+  padding: var(--cathi-space-md);
+  background-color: var(--cathi-color-bg-sunken);
+  border: var(--cathi-border-hairline) solid var(--cathi-color-border-subtle);
+  border-radius: var(--cathi-radius-container);
+  overflow: auto;
+  line-height: var(--cathi-text-body-line);
+}
+
+hr {
+  border: 0;
+  border-top: var(--cathi-border-hairline) solid var(--cathi-color-border-subtle);
+  margin: var(--cathi-density-gap-stack) 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ---------- 2. 文字角色 ---------- */
+.cathi-caption,
+.cathi-label,
+.cathi-body,
+.cathi-body-lg,
+.cathi-title-sm,
+.cathi-title,
+.cathi-heading,
+.cathi-display {
+  margin: 0;
+}
+
+.cathi-caption {
+  font-family: var(--cathi-font-meta);
+  font-size: var(--cathi-text-caption-size);
+  line-height: var(--cathi-text-caption-line);
+  font-weight: var(--cathi-text-caption-weight);
+  letter-spacing: var(--cathi-text-caption-tracking);
+  text-transform: var(--cathi-text-caption-case);
+}
+
+.cathi-label {
+  font-family: var(--cathi-font-sans);
+  font-size: var(--cathi-text-label-size);
+  line-height: var(--cathi-text-label-line);
+  font-weight: var(--cathi-text-label-weight);
+  letter-spacing: var(--cathi-text-label-tracking);
+  text-transform: var(--cathi-text-label-case);
+}
+
+.cathi-body {
+  font-family: var(--cathi-font-sans);
+  font-size: var(--cathi-text-body-size);
+  line-height: var(--cathi-text-body-line);
+  font-weight: var(--cathi-text-body-weight);
+  letter-spacing: var(--cathi-text-body-tracking);
+  text-transform: var(--cathi-text-body-case);
+}
+
+.cathi-body-lg {
+  font-family: var(--cathi-font-sans);
+  font-size: var(--cathi-text-body-lg-size);
+  line-height: var(--cathi-text-body-lg-line);
+  font-weight: var(--cathi-text-body-lg-weight);
+  letter-spacing: var(--cathi-text-body-lg-tracking);
+  text-transform: var(--cathi-text-body-lg-case);
+}
+
+.cathi-title-sm {
+  font-family: var(--cathi-font-display);
+  font-size: var(--cathi-text-title-sm-size);
+  line-height: var(--cathi-text-title-sm-line);
+  font-weight: var(--cathi-text-title-sm-weight);
+  letter-spacing: var(--cathi-text-title-sm-tracking);
+  text-transform: var(--cathi-text-title-sm-case);
+}
+
+.cathi-title {
+  font-family: var(--cathi-font-display);
+  font-size: var(--cathi-text-title-size);
+  line-height: var(--cathi-text-title-line);
+  font-weight: var(--cathi-text-title-weight);
+  letter-spacing: var(--cathi-text-title-tracking);
+  text-transform: var(--cathi-text-title-case);
+}
+
+.cathi-heading {
+  font-family: var(--cathi-font-display);
+  font-size: var(--cathi-text-heading-size);
+  line-height: var(--cathi-text-heading-line);
+  font-weight: var(--cathi-text-heading-weight);
+  letter-spacing: var(--cathi-text-heading-tracking);
+  text-transform: var(--cathi-text-heading-case);
+  border-inline-start: var(--cathi-signature-heading-rule) solid var(--cathi-signature-heading-color);
+  padding-inline-start: var(--cathi-signature-heading-pad);
+}
+
+.cathi-display {
+  font-family: var(--cathi-font-display);
+  font-size: var(--cathi-text-display-size);
+  line-height: var(--cathi-text-display-line);
+  font-weight: var(--cathi-text-display-weight);
+  letter-spacing: var(--cathi-text-display-tracking);
+  text-transform: var(--cathi-text-display-case);
+  border-inline-start: var(--cathi-signature-heading-rule) solid var(--cathi-signature-heading-color);
+  padding-inline-start: var(--cathi-signature-heading-pad);
+}
+
+.cathi-muted {
+  color: var(--cathi-color-text-secondary);
+}
+
+.cathi-subtle {
+  color: var(--cathi-color-text-tertiary);
+}
+
+.cathi-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. 布局工具（最小集，业务布局仍写项目自己的 app-*） ---------- */
+.cathi-stack > * + * {
+  margin-top: var(--cathi-density-gap-stack);
+}
+
+.cathi-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cathi-space-xs);
+}
+
+.cathi-section {
+  display: grid;
+  gap: var(--cathi-density-gap-section);
+}
+
+/* ---------- 4. Web Awesome 组件精修（只设变量 / 已登记 ::part()，不写组件内部样式） ---------- */
+/* 面板类圆角按角色区分：容器 = radius-container，浮层 = radius-overlay */
+wa-card {
+  --wa-panel-border-radius: var(--cathi-radius-container);
+  --wa-panel-border-width: var(--cathi-signature-panel-border-width);
+  --wa-panel-border-style: solid;
+}
+
+/* WA 默认把 appearance 反射为 outlined；plain 卡片保持透明，不加面板签名 */
+wa-card[appearance='outlined'],
+wa-card:not([appearance]) {
+  background: var(--cathi-signature-panel-mark), var(--cathi-signature-panel-fill);
+  clip-path: var(--cathi-signature-panel-clip);
+  filter: var(--cathi-signature-panel-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  wa-card[appearance='outlined'],
+  wa-card:not([appearance]) {
+    backdrop-filter: blur(var(--cathi-surface-blur));
+  }
+}
+
+wa-dialog,
+wa-drawer,
+wa-popover,
+wa-dropdown,
+wa-tooltip {
+  --wa-panel-border-radius: var(--cathi-radius-overlay);
+}
+
+/* 按钮尺寸映射：WA xs/s/m/l ↔ 我们 xs/sm/md/lg；默认 md */
+wa-button {
+  font-size: var(--cathi-control-font-md);
+  text-transform: var(--cathi-signature-button-case);
+  letter-spacing: var(--cathi-signature-button-tracking);
+}
+
+/* 按钮人格：非 plain 按钮才叠加信号纹理 / 内描边；按压位移走 --wa-button-transform-* */
+wa-button:not([appearance='plain'])::part(base) {
+  background-image: var(--cathi-signature-button-mark);
+  box-shadow: var(--cathi-signature-button-shadow);
+}
+
+wa-button:not([appearance='plain']):hover::part(base) {
+  box-shadow: var(--cathi-signature-button-shadow-hover);
+}
+
+wa-button:not([appearance='plain']):active::part(base) {
+  box-shadow: var(--cathi-signature-button-shadow-active);
+}
+
+wa-button[size='xs'] {
+  --wa-form-control-height: var(--cathi-control-h-xs);
+  --wa-form-control-padding-inline: var(--cathi-control-px-xs);
+  font-size: var(--cathi-control-font-xs);
+}
+
+wa-button[size='s'],
+wa-button[size='sm'] {
+  --wa-form-control-height: var(--cathi-control-h-sm);
+  --wa-form-control-padding-inline: var(--cathi-control-px-sm);
+  font-size: var(--cathi-control-font-sm);
+}
+
+wa-button[size='m'],
+wa-button[size='md'],
+wa-button:not([size]) {
+  --wa-form-control-height: var(--cathi-control-h-md);
+  --wa-form-control-padding-inline: var(--cathi-control-px-md);
+  font-size: var(--cathi-control-font-md);
+}
+
+wa-button[size='l'],
+wa-button[size='lg'] {
+  --wa-form-control-height: var(--cathi-control-h-lg);
+  --wa-form-control-padding-inline: var(--cathi-control-px-lg);
+  font-size: var(--cathi-control-font-lg);
+}
+
+/* 图标：WA 默认 1em，按控件尺寸令牌对齐 */
+wa-button wa-icon,
+wa-button svg {
+  font-size: var(--cathi-control-icon-md);
+}
+
+wa-button[size='xs'] wa-icon,
+wa-button[size='xs'] svg {
+  font-size: var(--cathi-control-icon-xs);
+}
+
+wa-button[size='s'] wa-icon,
+wa-button[size='s'] svg,
+wa-button[size='sm'] wa-icon,
+wa-button[size='sm'] svg {
+  font-size: var(--cathi-control-icon-sm);
+}
+
+wa-button[size='l'] wa-icon,
+wa-button[size='l'] svg,
+wa-button[size='lg'] wa-icon,
+wa-button[size='lg'] svg {
+  font-size: var(--cathi-control-icon-lg);
+}
+
+/* 触屏点击区：小控件在粗略指针下保证 ≥ 44px（通过外扩命中区，不改视觉高度） */
+@media (pointer: coarse) {
+  wa-button::part(base) {
+    min-height: var(--cathi-control-h-lg);
+  }
+}
+
+/* 徽章 / 标签：文字取 caption 角色，字族/大小写/字距走签名令牌 */
+wa-badge,
+wa-tag {
+  font-family: var(--cathi-font-meta);
+  letter-spacing: var(--cathi-signature-badge-tracking);
+  text-transform: var(--cathi-signature-badge-case);
+}
+
+wa-badge {
+  font-size: var(--cathi-text-caption-size);
+  line-height: var(--cathi-text-caption-line);
+  font-weight: var(--cathi-text-caption-weight);
+}
+
+wa-tag {
+  font-size: var(--cathi-text-label-size);
+  line-height: var(--cathi-text-label-line);
+  font-weight: var(--cathi-text-label-weight);
+}
+
+/* 表单控件人格：左侧强调条 / 边框宽度 / 标签字族与大小写（已登记 ::part()） */
+wa-input,
+wa-select,
+wa-textarea,
+wa-number-input,
+wa-time-input {
+  --wa-form-control-border-width: var(--cathi-signature-field-border-width);
+}
+
+wa-input::part(base),
+wa-select::part(combobox),
+wa-textarea::part(base) {
+  box-shadow: var(--cathi-signature-field-accent);
+}
+
+wa-input::part(label),
+wa-select::part(label),
+wa-textarea::part(label) {
+  font-family: var(--cathi-font-meta);
+  text-transform: var(--cathi-text-caption-case);
+  letter-spacing: var(--cathi-text-caption-tracking);
+}
+
+/* 卡片内边距用密度令牌 */
+wa-card {
+  --spacing: var(--cathi-density-pad-card);
+}
+
+/* ---------- 5. 玻璃表面（aqua 等主题的 surface-blur 令牌载体） ---------- */
+.cathi-glass {
+  background-color: var(--cathi-color-bg-surface);
+  border: var(--cathi-border-hairline) solid var(--cathi-color-border-subtle);
+  border-radius: var(--cathi-radius-container);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .cathi-glass {
+    background-color: color-mix(in srgb, var(--cathi-color-bg-surface) 78%, transparent);
+    backdrop-filter: blur(var(--cathi-surface-blur));
+  }
+}
+
+/* ---------- 6. WA 未覆盖的基础元素：数据表格 ---------- */
+.cathi-table-wrap {
+  overflow-x: auto;
+  border: var(--cathi-signature-panel-border-width) solid var(--cathi-color-border-subtle);
+  border-radius: var(--cathi-radius-container);
+  background-color: var(--cathi-signature-panel-fill);
+  clip-path: var(--cathi-signature-panel-clip);
+  filter: var(--cathi-signature-panel-shadow);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .cathi-table-wrap {
+    backdrop-filter: blur(var(--cathi-surface-blur));
+  }
+}
+
+.cathi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cathi-text-body-size);
+  line-height: var(--cathi-text-body-line);
+  color: var(--cathi-color-text-primary);
+}
+
+.cathi-table th {
+  text-align: left;
+  font-family: var(--cathi-font-meta);
+  font-size: var(--cathi-text-caption-size);
+  line-height: var(--cathi-text-caption-line);
+  font-weight: var(--cathi-text-caption-weight);
+  letter-spacing: var(--cathi-text-caption-tracking);
+  text-transform: var(--cathi-text-caption-case);
+  color: var(--cathi-color-text-secondary);
+  padding: var(--cathi-space-sm) var(--cathi-space-md);
+  border-bottom: var(--cathi-border-hairline) solid var(--cathi-color-border-default);
+  background-color: var(--cathi-color-bg-sunken);
+  white-space: nowrap;
+}
+
+.cathi-table td {
+  padding: var(--cathi-space-sm) var(--cathi-space-md);
+  border-bottom: var(--cathi-border-hairline) solid var(--cathi-color-border-subtle);
+  vertical-align: middle;
+}
+
+.cathi-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.cathi-table tbody tr:hover td {
+  background-color: var(--cathi-color-state-hover-bg);
+}
+
+.cathi-table tbody tr[aria-selected='true'] td {
+  background-color: var(--cathi-color-state-selected-bg);
+  color: var(--cathi-color-state-selected-fg);
+}
+
+/* 表格增强：粘性表头、选择列、可排序表头按钮 */
+.cathi-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--cathi-layer-sticky);
+}
+
+.cathi-table .cathi-cell-check {
+  width: var(--cathi-control-h-md);
+  padding-inline: var(--cathi-space-sm);
+}
+
+.cathi-sort {
+  appearance: none;
+  /* 重置 WA native 层对原生 button 的固定高度 / nowrap */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cathi-space-3xs);
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cathi-radius-badge);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cathi-sort:hover {
+  color: var(--cathi-color-text-primary);
+}
+
+.cathi-sort:focus-visible {
+  outline: var(--cathi-focus-width) solid var(--cathi-color-focus-ring);
+  outline-offset: var(--cathi-focus-offset);
+}
+
+.cathi-sort[data-dir='none']::after {
+  content: '↕';
+  color: var(--cathi-color-text-tertiary);
+}
+
+.cathi-sort[data-dir='asc']::after {
+  content: '↑';
+}
+
+.cathi-sort[data-dir='desc']::after {
+  content: '↓';
+}
+
+/* ---------- 7. 空态（WA 无 EmptyState，公版组合模式） ---------- */
+.cathi-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cathi-space-xs);
+  padding: var(--cathi-space-3xl) var(--cathi-space-lg);
+  text-align: center;
+  color: var(--cathi-color-text-secondary);
+}
+
+/* 作者样式的 display:flex 优先级高于浏览器默认的 [hidden]，需要显式让位 */
+.cathi-empty[hidden] {
+  display: none;
+}
+
+.cathi-empty__icon {
+  display: grid;
+  place-items: center;
+  width: var(--cathi-space-4xl);
+  height: var(--cathi-space-4xl);
+  border-radius: var(--cathi-radius-pill);
+  background-color: var(--cathi-color-bg-sunken);
+  border: var(--cathi-border-hairline) solid var(--cathi-color-border-subtle);
+  color: var(--cathi-color-text-tertiary);
+}
+
+.cathi-empty__title {
+  color: var(--cathi-color-text-primary);
+}
+
+.cathi-empty__desc {
+  max-width: 42ch;
+}
+
+.cathi-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cathi-space-xs);
+  margin-top: var(--cathi-space-2xs);
+}
+
+/* ---------- 8. 可访问性工具 ---------- */
+.cathi-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 9. 图标（配套 dist/cathi-icons.svg · Lucide ISC） ---------- */
+.cathi-icon {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  vertical-align: -0.125em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cathi-icon--xs {
+  inline-size: var(--cathi-control-icon-xs);
+  block-size: var(--cathi-control-icon-xs);
+}
+
+.cathi-icon--sm {
+  inline-size: var(--cathi-control-icon-sm);
+  block-size: var(--cathi-control-icon-sm);
+}
+
+.cathi-icon--md {
+  inline-size: var(--cathi-control-icon-md);
+  block-size: var(--cathi-control-icon-md);
+}
+
+.cathi-icon--lg {
+  inline-size: var(--cathi-control-icon-lg);
+  block-size: var(--cathi-control-icon-lg);
+}
+
+/* 说明：WA 组件自带 prefers-reduced-motion 降级；业务代码使用令牌写动效时，
+   必须同样在 prefers-reduced-motion: reduce 下把时长降为 0ms（见《标准》3.1 不变量）。 */

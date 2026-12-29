@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: 构建 / 对比度 / 文档门禁
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: 重建 dist
+        run: npm run build
+      - name: dist 与仓库一致（已跟踪时）
+        shell: bash
+        run: |
+          if git ls-files --error-unmatch dist/cathi-tokens.css >/dev/null 2>&1; then
+            git diff --exit-code -- dist
+          else
+            echo "dist/ 尚未纳入版本管理，跳过 git diff 校验"
+          fi
+      - name: 对比度与令牌 lint
+        run: npm run check
+      - name: 文档门禁
+        run: npm run docs:check
+
+  browser:
+    name: 真实页面回归 / 视觉基线 / axe
+    needs: quality
+    # 视觉基线在 Windows + Microsoft Edge 下生成（Bahnschrift / Cascadia Mono / 微软雅黑字体栈与抗锯齿），
+    # 因此在 windows-latest 上比对，避免跨系统字体回退造成像素差异。
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: 重建 dist
+        run: npm run build
+      - name: 检查本机 Edge/Chrome
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+            "${env:ProgramFiles}\Microsoft\Edge\Application\msedge.exe",
+            "${env:ProgramFiles}\Google\Chrome\Application\chrome.exe"
+          )
+          $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $browser) { throw "未找到 Edge/Chrome，请设置 EDGE_PATH" }
+          Write-Host "使用浏览器：$browser"
+          "EDGE_PATH=$browser" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: 页面回归（72 项 + 22 张视觉基线）
+        run: npm run verify
+      - name: axe 无障碍扫描（90 次）
+        run: npm run axe
+      - name: 上传失败诊断
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-diagnostics
+          path: .trash_tmp/
+          if-no-files-found: ignore

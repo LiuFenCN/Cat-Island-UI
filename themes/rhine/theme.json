@@ -1,0 +1,19 @@
+{
+  "schema": "cathi-theme/1",
+  "id": "rhine",
+  "name": "莱茵",
+  "description": "参考莱茵生命工业档案与实验终端气质：暖纸/深墨绿底、酸橙绿与信号橙高能点色、硬边切角、2px 墨线与硬投影、点阵颗粒与紧凑技术排版；白昼暖纸/深夜墨绿两套。",
+  "version": "1.1.0",
+  "standard": "^1",
+  "axes": {
+    "color": "warm paper / deep ink green / acid lime + signal orange",
+    "shape": "hard-edge chamfer",
+    "elevation": "hard-offset-shadow",
+    "density": "compact",
+    "typography": "industrial-condensed + mono meta",
+    "motion": "brisk",
+    "surface": "dot-grain archive"
+  },
+  "slots": {},
+  "modes": ["light", "dark"]
+}

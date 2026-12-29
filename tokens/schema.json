@@ -1,0 +1,133 @@
+{
+  "$schema": "cathi-token-schema/1",
+  "description": "合法令牌清单。build/lint-tokens.mjs 以本文件 + 构建脚本常量作为校验依据，禁止在此清单外自创令牌名。",
+  "colorRoles": [
+    "bg-canvas",
+    "bg-surface",
+    "bg-sunken",
+    "bg-muted",
+    "bg-inverse",
+    "overlay",
+
+    "text-primary",
+    "text-secondary",
+    "text-tertiary",
+    "text-inverse",
+    "text-link",
+
+    "border-subtle",
+    "border-default",
+    "border-control",
+    "border-strong",
+    "border-invalid",
+    "border-focus",
+
+    "action-primary-bg",
+    "action-primary-bg-hover",
+    "action-primary-bg-active",
+    "action-primary-fg",
+    "action-primary-soft-bg",
+    "action-primary-soft-fg",
+
+    "action-neutral-bg",
+    "action-neutral-bg-hover",
+    "action-neutral-bg-active",
+    "action-neutral-fg",
+    "action-neutral-border",
+
+    "action-danger-bg",
+    "action-danger-bg-hover",
+    "action-danger-bg-active",
+    "action-danger-fg",
+    "action-danger-soft-bg",
+    "action-danger-soft-fg",
+
+    "status-success-fg",
+    "status-success-soft-bg",
+    "status-success-border",
+    "status-warning-fg",
+    "status-warning-soft-bg",
+    "status-warning-border",
+    "status-info-fg",
+    "status-info-soft-bg",
+    "status-info-border",
+    "status-danger-fg",
+    "status-danger-soft-bg",
+    "status-danger-border",
+
+    "state-hover-bg",
+    "state-press-bg",
+    "state-selected-bg",
+    "state-selected-fg",
+
+    "disabled-bg",
+    "disabled-fg",
+    "disabled-border",
+
+    "focus-ring"
+  ],
+  "base": {
+    "radius": ["control", "container", "overlay", "badge"],
+    "control": {
+      "h": ["xs", "sm", "md", "lg"],
+      "px": ["xs", "sm", "md", "lg"]
+    },
+    "density": ["pad-card", "gap-stack", "gap-section"],
+    "typography": {
+      "required": ["font-sans", "font-display", "font-mono"],
+      "optional": ["weights", "tracking", "case", "font-meta"]
+    },
+    "motion": [
+      "duration-fast",
+      "duration-normal",
+      "duration-slow",
+      "duration-slower",
+      "ease-standard",
+      "ease-enter",
+      "ease-exit"
+    ],
+    "surface": {
+      "required": ["blur"],
+      "optional": ["texture"]
+    },
+    "signature": {
+      "optional": [
+        "panel-fill",
+        "panel-clip",
+        "panel-mark",
+        "panel-border-width",
+        "panel-shadow",
+        "button-mark",
+        "button-shadow",
+        "button-shadow-hover",
+        "button-shadow-active",
+        "button-hover",
+        "button-active",
+        "button-case",
+        "button-tracking",
+        "field-accent",
+        "field-border-width",
+        "badge-case",
+        "badge-tracking",
+        "heading-rule",
+        "heading-pad",
+        "heading-color"
+      ]
+    }
+  },
+  "mode": {
+    "color": "见 colorRoles（全部必填）",
+    "shadow": ["flat", "raised", "overlay", "modal", "press"],
+    "surface": {
+      "optional": ["texture"]
+    }
+  },
+  "neverInComponents": [
+    "#hex",
+    "rgb()",
+    " hsl()",
+    "颜色关键字（red/white 等）",
+    "标尺外 px（除 1px 发丝线与 0）",
+    "手写圆角 / 阴影 / 动效时长 / z-index"
+  ]
+}

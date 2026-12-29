@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cozy",
+    "name": "奶油手账",
+    "description": "默认主题。奶油纸张底色、薄荷主色与软糖式圆角，温暖、松弛、有手账感；亮/暗两套。",
+    "version": "1.0.0",
+    "axes": {
+      "color": "warm cream / mint / amber accents",
+      "shape": "soft",
+      "elevation": "tactile",
+      "density": "comfortable",
+      "typography": "round",
+      "motion": "playful",
+      "surface": "paper"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": true
+  },
+  {
+    "id": "aqua",
+    "name": "清透",
+    "description": "参考 Apple HIG 的清透气质：中性冷灰底、系统字体、克制的蓝色强调与轻材质；亮/暗两套。",
+    "version": "1.0.0",
+    "axes": {
+      "color": "cool neutral / system blue",
+      "shape": "soft",
+      "elevation": "soft",
+      "density": "comfortable",
+      "typography": "neutral",
+      "motion": "standard",
+      "surface": "translucent"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": false
+  },
+  {
+    "id": "lumen",
+    "name": "明快",
+    "description": "参考 Material 3 的明快气质：紫调主色与柔色容器、大圆角、清晰的层级与强调字重；亮/暗两套。",
+    "version": "1.0.0",
+    "axes": {
+      "color": "violet primary / tonal containers",
+      "shape": "round",
+      "elevation": "tonal",
+      "density": "comfortable",
+      "typography": "strong",
+      "motion": "expressive",
+      "surface": "solid"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": false
+  },
+  {
+    "id": "crisp",
+    "name": "利落",
+    "description": "参考 Fluent 2 的利落气质：灰阶底、清晰描边、紧凑控件与较快的动效节奏；亮/暗两套。",
+    "version": "1.0.0",
+    "axes": {
+      "color": "neutral grays / Fluent blue",
+      "shape": "crisp",
+      "elevation": "flat+stroke",
+      "density": "compact",
+      "typography": "neutral",
+      "motion": "brisk",
+      "surface": "solid"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": false
+  },
+  {
+    "id": "rhine",
+    "name": "莱茵",
+    "description": "参考莱茵生命工业档案与实验终端气质：暖纸/深墨绿底、酸橙绿与信号橙高能点色、硬边切角、2px 墨线与硬投影、点阵颗粒与紧凑技术排版；白昼暖纸/深夜墨绿两套。",
+    "version": "1.1.0",
+    "axes": {
+      "color": "warm paper / deep ink green / acid lime + signal orange",
+      "shape": "hard-edge chamfer",
+      "elevation": "hard-offset-shadow",
+      "density": "compact",
+      "typography": "industrial-condensed + mono meta",
+      "motion": "brisk",
+      "surface": "dot-grain archive"
+    },
+    "modes": [
+      "light",
+      "dark"
+    ],
+    "default": false
+  }
+]

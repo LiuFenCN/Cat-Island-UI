@@ -1,0 +1,81 @@
+/* 由 build/build-tokens.mjs 生成，勿手改。 */
+/* Cat Island UI v4 · 基础令牌（不随主题变） */
+:root {
+  --cathi-space-3xs: 2px;
+  --cathi-space-2xs: 4px;
+  --cathi-space-xs: 8px;
+  --cathi-space-sm: 12px;
+  --cathi-space-md: 16px;
+  --cathi-space-lg: 20px;
+  --cathi-space-xl: 24px;
+  --cathi-space-2xl: 32px;
+  --cathi-space-3xl: 48px;
+  --cathi-space-4xl: 64px;
+
+  --cathi-text-caption-size: 12px;
+  --cathi-text-caption-line: 16px;
+  --cathi-text-caption-weight: 500;
+  --cathi-text-caption-tracking: 0;
+  --cathi-text-caption-case: none;
+  --cathi-text-label-size: 14px;
+  --cathi-text-label-line: 20px;
+  --cathi-text-label-weight: 600;
+  --cathi-text-label-tracking: 0;
+  --cathi-text-label-case: none;
+  --cathi-text-body-size: 14px;
+  --cathi-text-body-line: 22px;
+  --cathi-text-body-weight: 400;
+  --cathi-text-body-tracking: 0;
+  --cathi-text-body-case: none;
+  --cathi-text-body-lg-size: 16px;
+  --cathi-text-body-lg-line: 26px;
+  --cathi-text-body-lg-weight: 400;
+  --cathi-text-body-lg-tracking: 0;
+  --cathi-text-body-lg-case: none;
+  --cathi-text-title-sm-size: 16px;
+  --cathi-text-title-sm-line: 24px;
+  --cathi-text-title-sm-weight: 600;
+  --cathi-text-title-sm-tracking: 0;
+  --cathi-text-title-sm-case: none;
+  --cathi-text-title-size: 20px;
+  --cathi-text-title-line: 28px;
+  --cathi-text-title-weight: 700;
+  --cathi-text-title-tracking: 0;
+  --cathi-text-title-case: none;
+  --cathi-text-heading-size: 24px;
+  --cathi-text-heading-line: 32px;
+  --cathi-text-heading-weight: 700;
+  --cathi-text-heading-tracking: 0;
+  --cathi-text-heading-case: none;
+  --cathi-text-display-size: 36px;
+  --cathi-text-display-line: 44px;
+  --cathi-text-display-weight: 800;
+  --cathi-text-display-tracking: 0;
+  --cathi-text-display-case: none;
+
+  --cathi-border-hairline: 1px;
+  --cathi-border-emphasis: 2px;
+  --cathi-focus-width: 2px;
+  --cathi-focus-offset: 2px;
+
+  --cathi-layer-base: 0;
+  --cathi-layer-sticky: 100;
+  --cathi-layer-dropdown: 1000;
+  --cathi-layer-overlay: 1100;
+  --cathi-layer-modal: 1200;
+  --cathi-layer-toast: 1300;
+  --cathi-layer-tooltip: 1400;
+
+  --cathi-radius-none: 0px;
+  --cathi-radius-pill: 9999px;
+
+  --cathi-control-font-xs: var(--cathi-text-caption-size);
+  --cathi-control-icon-xs: 16px;
+  --cathi-control-font-sm: var(--cathi-text-label-size);
+  --cathi-control-icon-sm: 16px;
+  --cathi-control-font-md: var(--cathi-text-label-size);
+  --cathi-control-icon-md: 20px;
+  --cathi-control-font-lg: var(--cathi-text-body-lg-size);
+  --cathi-control-icon-lg: 24px;
+  --cathi-control-gap: 8px;
+}

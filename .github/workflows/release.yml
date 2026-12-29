@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    name: 复用 CI 全量门禁
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: 发布校验与 GitHub Release
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 安装依赖
+        run: npm ci
+      - name: 重建发布产物
+        run: npm run build
+      - name: 发布预检（版本 / tag / CHANGELOG / 产物 / 许可）
+        run: node build/release-check.mjs --tag "$GITHUB_REF_NAME"
+      - name: 生成 Release Notes
+        run: node build/release-check.mjs --tag "$GITHUB_REF_NAME" --notes > release-notes.md
+      - name: 打包发布归档与校验和
+        shell: bash
+        run: |
+          V="$GITHUB_REF_NAME"
+          tar -czf "cat-island-ui-${V}.tar.gz" \
+            dist tokens themes css js docs \
+            README.md AGENTS.md CHANGELOG.md LICENSE NOTICE
+          sha256sum "cat-island-ui-${V}.tar.gz" > "cat-island-ui-${V}.sha256"
+          cat "cat-island-ui-${V}.sha256"
+      - name: 创建或更新 GitHub Release（可重跑）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          ASSETS=("cat-island-ui-${GITHUB_REF_NAME}.tar.gz" "cat-island-ui-${GITHUB_REF_NAME}.sha256")
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${ASSETS[@]}" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "Cat Island UI ${GITHUB_REF_NAME}" --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" "${ASSETS[@]}" \
+              --title "Cat Island UI ${GITHUB_REF_NAME}" \
+              --notes-file release-notes.md \
+              --verify-tag
+          fi

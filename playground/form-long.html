@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>项目立项 · 长表单 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：长表单（分区字段、实时完成度、必填校验、提交 loading、保存草稿与清空）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">项目立项申请</h1>
+            <p class="cathi-body cathi-muted">
+              长表单场景：四个分区的混合字段（输入、下拉、单选组、数字、标签、日期、时间、文本域、复选与开关），
+              右侧实时显示填写进度，提交时统一校验并进入 loading。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="brand">长表单</wa-badge>
+            <wa-badge variant="success">实时完成度</wa-badge>
+          </div>
+        </div>
+
+        <form id="longForm" class="pg-form-layout" novalidate>
+          <div class="pg-form-main">
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">1. 基本信息</h2>
+                  <div class="cathi-caption cathi-muted">项目名称、代号与类型</div>
+                </div>
+                <wa-badge>必填 1 项</wa-badge>
+              </div>
+              <div class="pg-form-stack">
+                <div class="pg-form-row">
+                  <wa-input id="fName" label="项目名称" required minlength="2" with-clear placeholder="例如：Cat Island 主题商店" hint="至少 2 个字"></wa-input>
+                  <wa-input id="fCode" label="项目代号" placeholder="CAT-2026" hint="选填，用于工单与分支命名"></wa-input>
+                </div>
+                <wa-radio-group id="fType" label="项目类型" value="design" orientation="horizontal">
+                  <wa-radio value="design">设计系统</wa-radio>
+                  <wa-radio value="product">产品功能</wa-radio>
+                  <wa-radio value="campaign">市场活动</wa-radio>
+                  <wa-radio value="internal">内部工具</wa-radio>
+                </wa-radio-group>
+              </div>
+            </wa-card>
+
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">2. 团队与预算</h2>
+                  <div class="cathi-caption cathi-muted">负责人、优先级、预算与标签</div>
+                </div>
+                <wa-badge>必填 1 项</wa-badge>
+              </div>
+              <div class="pg-form-stack">
+                <div class="pg-form-row">
+                  <wa-select id="fOwner" label="负责人" required placeholder="请选择负责人">
+                    <wa-option value="lin">林晚</wa-option>
+                    <wa-option value="zhou">周行</wa-option>
+                    <wa-option value="chen">陈墨</wa-option>
+                    <wa-option value="gu">顾南</wa-option>
+                  </wa-select>
+                  <wa-select id="fPriority" label="优先级" value="medium">
+                    <wa-option value="low">低</wa-option>
+                    <wa-option value="medium">中</wa-option>
+                    <wa-option value="high">高</wa-option>
+                  </wa-select>
+                </div>
+                <div class="pg-form-row">
+                  <wa-number-input id="fBudget" label="预算（元）" value="20000" min="0" max="500000" step="1000" hint="范围 0–500,000，步进 1,000"></wa-number-input>
+                  <wa-tag-input id="fTags" label="项目标签" max-tags="5" placeholder="输入后回车添加" hint="最多 5 个标签（选填）"></wa-tag-input>
+                </div>
+              </div>
+            </wa-card>
+
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">3. 排期与交付</h2>
+                  <div class="cathi-caption cathi-muted">开始日期、站会时间、预计周期与项目说明</div>
+                </div>
+                <wa-badge>必填 2 项</wa-badge>
+              </div>
+              <div class="pg-form-stack">
+                <div class="pg-form-row">
+                  <wa-input id="fStart" label="开始日期" type="date" required></wa-input>
+                  <wa-time-input id="fStandup" label="每日站会时间" value="09:30" with-clear></wa-time-input>
+                </div>
+                <div class="pg-form-row">
+                  <wa-select id="fDuration" label="预计周期" value="4">
+                    <wa-option value="2">2 周</wa-option>
+                    <wa-option value="4">4 周</wa-option>
+                    <wa-option value="8">8 周</wa-option>
+                    <wa-option value="12">12 周</wa-option>
+                  </wa-select>
+                  <div class="pg-form-static">
+                    <span class="cathi-label">交付物</span>
+                    <div class="pg-tag-list">
+                      <wa-tag size="s" variant="brand">设计稿</wa-tag>
+                      <wa-tag size="s">代码</wa-tag>
+                      <wa-tag size="s">验收清单</wa-tag>
+                    </div>
+                  </div>
+                </div>
+                <wa-textarea id="fDesc" label="项目说明" required minlength="10" rows="4" hint="至少 10 个字，说明目标、范围与验收标准" placeholder="例如：建立主题商店的浏览、预览与安装流程，覆盖五套主题。"></wa-textarea>
+              </div>
+            </wa-card>
+
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <div>
+                  <h2 class="cathi-title-sm">4. 通知与确认</h2>
+                  <div class="cathi-caption cathi-muted">同步方式与提交前确认</div>
+                </div>
+                <wa-badge>必填 1 项</wa-badge>
+              </div>
+              <div class="pg-form-stack">
+                <div class="pg-setting-row">
+                  <div class="pg-setting-meta">
+                    <span class="cathi-label">进度邮件同步</span>
+                    <span class="cathi-caption cathi-muted">每周一自动发送项目进展摘要给负责人</span>
+                  </div>
+                  <div class="pg-setting-control">
+                    <wa-switch id="fSync">开启邮件同步</wa-switch>
+                  </div>
+                </div>
+                <wa-checkbox id="fAgree" required>我已确认预算与排期信息无误，并同意按团队流程提交审批</wa-checkbox>
+              </div>
+            </wa-card>
+          </div>
+
+          <aside class="pg-form-aside" aria-label="填写进度与操作">
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <h2 class="cathi-title-sm">填写进度</h2>
+                <span class="cathi-caption cathi-muted cathi-tabular" id="progressPercent">0%</span>
+              </div>
+              <div class="pg-form-aside-body">
+                <wa-progress-bar id="formProgress" value="0"></wa-progress-bar>
+                <ul class="pg-form-checklist" id="formChecklist">
+                  <li data-check="name"><span class="pg-check-dot" aria-hidden="true"><svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg></span>项目名称</li>
+                  <li data-check="owner"><span class="pg-check-dot" aria-hidden="true"><svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg></span>负责人</li>
+                  <li data-check="start"><span class="pg-check-dot" aria-hidden="true"><svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg></span>开始日期</li>
+                  <li data-check="desc"><span class="pg-check-dot" aria-hidden="true"><svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg></span>项目说明（≥10 字）</li>
+                  <li data-check="agree"><span class="pg-check-dot" aria-hidden="true"><svg class="cathi-icon cathi-icon--xs"><use href="/dist/cathi-icons.svg#check"></use></svg></span>确认信息</li>
+                </ul>
+                <div id="formCallout" hidden></div>
+                <div class="pg-form-actions">
+                  <wa-button type="button" variant="brand" id="submitForm">提交立项</wa-button>
+                  <wa-button type="button" appearance="outlined" id="saveDraft">保存草稿</wa-button>
+                  <wa-button type="button" appearance="plain" id="clearForm">清空表单</wa-button>
+                </div>
+                <p class="cathi-caption cathi-muted">草稿仅保存在当前页面，刷新后失效（演示）。</p>
+              </div>
+            </wa-card>
+          </aside>
+        </form>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 长表单页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3200 });
+        }
+
+        var form = document.getElementById('longForm');
+        var fName = document.getElementById('fName');
+        var fOwner = document.getElementById('fOwner');
+        var fStart = document.getElementById('fStart');
+        var fDesc = document.getElementById('fDesc');
+        var fAgree = document.getElementById('fAgree');
+        var fType = document.getElementById('fType');
+        var fPriority = document.getElementById('fPriority');
+        var fBudget = document.getElementById('fBudget');
+        var fTags = document.getElementById('fTags');
+        var fStandup = document.getElementById('fStandup');
+        var fDuration = document.getElementById('fDuration');
+        var fSync = document.getElementById('fSync');
+        var callout = document.getElementById('formCallout');
+        var progress = document.getElementById('formProgress');
+        var percent = document.getElementById('progressPercent');
+        var checklist = document.getElementById('formChecklist');
+
+        function val(el) {
+          return el && el.value != null ? String(el.value) : '';
+        }
+
+        function stateOf() {
+          return {
+            name: val(fName).trim().length >= 2,
+            owner: !!val(fOwner),
+            start: !!val(fStart),
+            desc: val(fDesc).trim().length >= 10,
+            agree: !!fAgree.checked
+          };
+        }
+
+        function updateProgress() {
+          var s = stateOf();
+          var done = 0;
+          Object.keys(s).forEach(function (k) {
+            if (checklist) {
+              var li = checklist.querySelector('[data-check="' + k + '"]');
+              if (li) li.setAttribute('data-done', s[k] ? 'true' : 'false');
+            }
+            if (s[k]) done++;
+          });
+          var pct = Math.round((done / 5) * 100);
+          if (progress) progress.value = pct;
+          if (percent) percent.textContent = pct + '%';
+        }
+
+        function showCallout(variant, text) {
+          if (!callout) return;
+          callout.hidden = false;
+          callout.innerHTML = '';
+          var c = document.createElement('wa-callout');
+          c.setAttribute('variant', variant);
+          c.textContent = text;
+          callout.appendChild(c);
+        }
+
+        function hideCallout() {
+          if (!callout) return;
+          callout.hidden = true;
+          callout.innerHTML = '';
+        }
+
+        if (form) {
+          form.addEventListener('input', updateProgress);
+          form.addEventListener('change', updateProgress);
+          form.addEventListener('submit', function (e) { e.preventDefault(); });
+        }
+
+        // 提交校验
+        var submitBtn = document.getElementById('submitForm');
+        if (submitBtn) submitBtn.addEventListener('click', function () {
+          if (submitBtn.loading) return;
+          var checks = [
+            [fName, '项目名称'],
+            [fOwner, '负责人'],
+            [fStart, '开始日期'],
+            [fDesc, '项目说明'],
+            [fAgree, '确认信息']
+          ];
+          var missing = [];
+          checks.forEach(function (pair) {
+            var valid = pair[0].reportValidity();
+            if (!valid) missing.push(pair[1]);
+          });
+          updateProgress();
+          if (missing.length) {
+            showCallout('danger', '还有必填项未完成：' + missing.join('、') + '。');
+            notify('请先补全必填项', 'warning');
+            return;
+          }
+          hideCallout();
+          submitBtn.loading = true;
+          submitBtn.disabled = true;
+          setTimeout(function () {
+            submitBtn.loading = false;
+            submitBtn.disabled = false;
+            showCallout('success', '立项申请已提交，等待管理员审批（演示）。');
+            notify('立项申请已提交', 'success');
+          }, 750);
+        });
+
+        var draftBtn = document.getElementById('saveDraft');
+        if (draftBtn) draftBtn.addEventListener('click', function () {
+          notify('草稿已保存（本地演示）', 'success');
+        });
+
+        var clearBtn = document.getElementById('clearForm');
+        if (clearBtn) clearBtn.addEventListener('click', function () {
+          [fName, fStart, fDesc].forEach(function (el) { if (el) el.value = ''; });
+          if (fOwner) fOwner.value = '';
+          if (fAgree) fAgree.checked = false;
+          if (fType) fType.value = 'design';
+          if (fPriority) fPriority.value = 'medium';
+          if (fBudget) fBudget.value = 20000;
+          if (fTags) fTags.value = [];
+          if (fStandup) fStandup.value = '09:30';
+          if (fDuration) fDuration.value = '4';
+          if (fSync) fSync.checked = false;
+          hideCallout();
+          updateProgress();
+          notify('表单已清空', 'neutral');
+        });
+
+        updateProgress();
+      })();
+    </script>
+  </body>
+</html>

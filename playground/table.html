@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>成员列表 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：成员列表（搜索、筛选、排序、选择、分页、空态、加载态）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">团队成员</h1>
+            <p class="cathi-body cathi-muted">
+              真实列表页：搜索、状态筛选、排序、多选、分页、空态与加载态。表格基于 <code>.cathi-table</code>，
+              其余交互全部来自 WA 组件与 <code>--cathi-*</code> 令牌。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="brand">12 位成员</wa-badge>
+            <wa-badge variant="success">每页 5 行</wa-badge>
+          </div>
+        </div>
+
+        <wa-card>
+          <div slot="header" class="pg-card-head">
+            <div>
+              <h2 class="cathi-title-sm">成员列表</h2>
+              <div class="cathi-caption cathi-muted">排序、筛选与分页都在本地完成，用于验收交互与状态</div>
+            </div>
+            <div class="pg-table-actions">
+              <wa-button size="s" appearance="outlined" id="refreshBtn">刷新</wa-button>
+              <wa-button size="s" variant="brand" id="addMemberBtn">添加成员</wa-button>
+            </div>
+          </div>
+
+          <div class="pg-table-toolbar">
+            <div class="pg-table-filters">
+              <wa-input id="tableSearch" class="pg-table-search" label="搜索成员" placeholder="姓名或邮箱" with-clear></wa-input>
+              <wa-select id="statusFilter" label="状态" value="all">
+                <wa-option value="all">全部状态</wa-option>
+                <wa-option value="online">在线</wa-option>
+                <wa-option value="editing">编辑中</wa-option>
+                <wa-option value="offline">离线</wa-option>
+                <wa-option value="pending">待邀请</wa-option>
+              </wa-select>
+            </div>
+            <div class="pg-table-actions">
+              <wa-button size="s" appearance="outlined" id="clearFilters">清除筛选</wa-button>
+            </div>
+          </div>
+
+          <wa-callout id="bulkBar" variant="brand" hidden>
+            <div class="cathi-cluster">
+              <span class="cathi-label" id="bulkCount">已选 0 项</span>
+              <wa-button size="xs" appearance="plain" id="bulkClear">清除选择</wa-button>
+              <wa-button size="xs" variant="danger" appearance="outlined" id="bulkRemove">移出团队</wa-button>
+            </div>
+          </wa-callout>
+
+          <div id="tableRegion" aria-live="polite">
+            <div class="cathi-table-wrap pg-table-scroll">
+              <table class="cathi-table cathi-table--sticky" id="memberTable">
+                <thead>
+                  <tr>
+                    <th scope="col" class="cathi-cell-check">
+                      <wa-checkbox id="selectAll"><span class="cathi-visually-hidden">选择当前页全部成员</span></wa-checkbox>
+                      <span class="cathi-visually-hidden">选择成员</span>
+                    </th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="cathi-sort" data-sort="name">成员</button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="cathi-sort" data-sort="role">角色</button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" class="cathi-sort" data-sort="status">状态</button>
+                    </th>
+                    <th scope="col">标签</th>
+                    <th scope="col" aria-sort="none">
+                      <button type="button" class="cathi-sort" data-sort="active">最近活跃</button>
+                    </th>
+                    <th scope="col">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="memberBody"></tbody>
+              </table>
+            </div>
+            <div class="cathi-empty" id="emptyState" hidden>
+              <div class="cathi-empty__icon" aria-hidden="true">
+                <svg class="cathi-icon cathi-icon--lg" aria-hidden="true"><use href="/dist/cathi-icons.svg#search"></use></svg>
+              </div>
+              <h3 class="cathi-title-sm cathi-empty__title">没有匹配的成员</h3>
+              <p class="cathi-body cathi-empty__desc cathi-muted">试试更换关键词或状态筛选，或者清除全部筛选条件。</p>
+              <div class="cathi-empty__actions">
+                <wa-button size="s" variant="brand" id="emptyClear">清除筛选</wa-button>
+                <wa-button size="s" appearance="plain" id="emptyAdd">添加成员</wa-button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-table-foot">
+            <span class="cathi-caption cathi-muted" id="tableSummary">第 1–5 条，共 12 条</span>
+            <wa-pagination id="pager" total="12" page-size="5" page="1" with-summary></wa-pagination>
+          </div>
+        </wa-card>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 列表页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <!-- 添加成员抽屉 -->
+    <wa-drawer id="addDrawer" label="添加成员" placement="end" light-dismiss>
+      <form id="addForm" class="pg-form" novalidate>
+        <wa-input id="addName" label="姓名" required minlength="2" placeholder="例如：许澄"></wa-input>
+        <wa-input id="addEmail" label="邮箱" type="email" required placeholder="name@example.com"></wa-input>
+        <wa-select id="addRole" label="角色" value="designer">
+          <wa-option value="admin">管理员</wa-option>
+          <wa-option value="designer">设计师</wa-option>
+          <wa-option value="developer">开发者</wa-option>
+          <wa-option value="product">产品</wa-option>
+        </wa-select>
+      </form>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="addSubmit">发送邀请</wa-button>
+        <wa-button appearance="plain" id="addCancel">取消</wa-button>
+      </div>
+    </wa-drawer>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        var ROLE_NAMES = { admin: '管理员', designer: '设计师', developer: '开发者', product: '产品' };
+        var STATUS_META = {
+          online: { label: '在线', variant: 'success' },
+          editing: { label: '编辑中', variant: 'brand' },
+          offline: { label: '离线', variant: 'neutral' },
+          pending: { label: '待邀请', variant: 'warning' }
+        };
+        var AVATAR_COLORS = ['brand', 'neutral', 'success', 'warning'];
+
+        var members = [
+          { id: 'm1', name: '林晚', email: 'lin@example.com', role: 'admin', status: 'online', tags: ['设计系统', '主题'], active: 2, activeLabel: '2 分钟前' },
+          { id: 'm2', name: '周行', email: 'zhou@example.com', role: 'designer', status: 'editing', tags: ['组件'], active: 15, activeLabel: '15 分钟前' },
+          { id: 'm3', name: '陈墨', email: 'chen@example.com', role: 'developer', status: 'offline', tags: ['前端'], active: 1440, activeLabel: '昨天' },
+          { id: 'm4', name: '沈栖', email: 'shen@example.com', role: 'product', status: 'pending', tags: ['需求'], active: 99999, activeLabel: '—' },
+          { id: 'm5', name: '顾南', email: 'gu@example.com', role: 'developer', status: 'online', tags: ['前端', '表格'], active: 5, activeLabel: '5 分钟前' },
+          { id: 'm6', name: '宋岚', email: 'song@example.com', role: 'designer', status: 'offline', tags: ['品牌'], active: 2880, activeLabel: '2 天前' },
+          { id: 'm7', name: '陆野', email: 'lu@example.com', role: 'designer', status: 'online', tags: ['插画'], active: 9, activeLabel: '9 分钟前' },
+          { id: 'm8', name: '许澄', email: 'xu@example.com', role: 'product', status: 'editing', tags: ['需求', '增长'], active: 25, activeLabel: '25 分钟前' },
+          { id: 'm9', name: '唐梨', email: 'tang@example.com', role: 'developer', status: 'offline', tags: ['后端'], active: 4320, activeLabel: '3 天前' },
+          { id: 'm10', name: '白榆', email: 'bai@example.com', role: 'admin', status: 'online', tags: ['运营'], active: 1, activeLabel: '1 分钟前' },
+          { id: 'm11', name: '叶舟', email: 'ye@example.com', role: 'designer', status: 'pending', tags: ['动效'], active: 99999, activeLabel: '—' },
+          { id: 'm12', name: '温言', email: 'wen@example.com', role: 'developer', status: 'offline', tags: ['测试'], active: 8640, activeLabel: '6 天前' }
+        ];
+
+        var state = {
+          query: '',
+          status: 'all',
+          sort: null,
+          dir: 'none',
+          page: 1,
+          pageSize: 5,
+          loading: false,
+          selected: {}
+        };
+
+        var tbody = document.getElementById('memberBody');
+        var tableWrap = document.querySelector('#tableRegion .cathi-table-wrap');
+        var emptyState = document.getElementById('emptyState');
+        var selectAll = document.getElementById('selectAll');
+        var pager = document.getElementById('pager');
+        var summary = document.getElementById('tableSummary');
+        var bulkBar = document.getElementById('bulkBar');
+        var bulkCount = document.getElementById('bulkCount');
+        var searchInput = document.getElementById('tableSearch');
+        var statusFilter = document.getElementById('statusFilter');
+
+        function esc(v) {
+          return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+
+        function filtered() {
+          var q = state.query.trim().toLowerCase();
+          var list = members.filter(function (m) {
+            if (state.status !== 'all' && m.status !== state.status) return false;
+            if (!q) return true;
+            return m.name.toLowerCase().indexOf(q) !== -1 || m.email.toLowerCase().indexOf(q) !== -1 || m.tags.join(' ').toLowerCase().indexOf(q) !== -1;
+          });
+          if (state.sort && state.dir !== 'none') {
+            var dir = state.dir === 'asc' ? 1 : -1;
+            var key = state.sort;
+            list = list.slice().sort(function (a, b) {
+              var av = key === 'role' ? ROLE_NAMES[a.role] : key === 'status' ? STATUS_META[a.status].label : a[key];
+              var bv = key === 'role' ? ROLE_NAMES[b.role] : key === 'status' ? STATUS_META[b.status].label : b[key];
+              if (key === 'active') return (av - bv) * dir;
+              return String(av).localeCompare(String(bv), 'zh-CN') * dir;
+            });
+          }
+          return list;
+        }
+
+        function selectedIds() {
+          return Object.keys(state.selected).filter(function (k) { return state.selected[k]; });
+        }
+
+        function syncBulk() {
+          var ids = selectedIds();
+          if (bulkBar) bulkBar.hidden = ids.length === 0;
+          if (bulkCount) bulkCount.textContent = '已选 ' + ids.length + ' 项';
+        }
+
+        function rowTemplate(m) {
+          var sm = STATUS_META[m.status];
+          var checked = !!state.selected[m.id];
+          var initials = m.name.charAt(0);
+          return (
+            '<tr data-id="' + m.id + '" aria-selected="' + (checked ? 'true' : 'false') + '">' +
+              '<td class="cathi-cell-check"><wa-checkbox data-id="' + m.id + '"' + (checked ? ' checked' : '') + '><span class="cathi-visually-hidden">选择 ' + esc(m.name) + '</span></wa-checkbox></td>' +
+              '<td><div class="pg-user-cell"><wa-avatar class="pg-avatar-sm" initials="' + esc(initials) + '" label="' + esc(m.name) + '"></wa-avatar><div class="pg-user-cell-meta"><strong class="cathi-label">' + esc(m.name) + '</strong><span class="cathi-caption cathi-muted">' + esc(m.email) + '</span></div></div></td>' +
+              '<td>' + esc(ROLE_NAMES[m.role] || m.role) + '</td>' +
+              '<td><wa-badge variant="' + sm.variant + '">' + sm.label + '</wa-badge></td>' +
+              '<td><div class="pg-tag-list">' + m.tags.map(function (t) { return '<wa-tag size="s">' + esc(t) + '</wa-tag>'; }).join('') + '</div></td>' +
+              '<td class="cathi-tabular cathi-muted">' + esc(m.activeLabel) + '</td>' +
+              '<td><wa-dropdown><wa-button slot="trigger" size="s" appearance="plain" aria-label="管理 ' + esc(m.name) + '">管理</wa-button><wa-dropdown-item data-action="view" data-id="' + m.id + '">查看资料</wa-dropdown-item><wa-dropdown-item data-action="promote" data-id="' + m.id + '">设为管理员</wa-dropdown-item><wa-dropdown-item data-action="remove" data-id="' + m.id + '" variant="danger">移出团队</wa-dropdown-item></wa-dropdown></td>' +
+            '</tr>'
+          );
+        }
+
+        function skeletonRow() {
+          return (
+            '<tr aria-hidden="true">' +
+              '<td class="cathi-cell-check"><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+              '<td><wa-skeleton class="pg-skeleton-cell" effect="sheen"></wa-skeleton></td>' +
+            '</tr>'
+          );
+        }
+
+        function render() {
+          var list = filtered();
+          var total = list.length;
+          var pages = Math.max(1, Math.ceil(total / state.pageSize));
+          if (state.page > pages) state.page = pages;
+          var start = (state.page - 1) * state.pageSize;
+          var pageItems = list.slice(start, start + state.pageSize);
+
+          if (state.loading) {
+            tableWrap.hidden = false;
+            emptyState.hidden = true;
+            tbody.innerHTML = skeletonRow() + skeletonRow() + skeletonRow() + skeletonRow() + skeletonRow();
+            if (summary) summary.textContent = '正在加载成员…';
+            syncBulk();
+            return;
+          }
+
+          if (total === 0) {
+            tableWrap.hidden = true;
+            emptyState.hidden = false;
+            tbody.innerHTML = '';
+            if (summary) summary.textContent = '共 0 条';
+          } else {
+            tableWrap.hidden = false;
+            emptyState.hidden = true;
+            tbody.innerHTML = pageItems.map(rowTemplate).join('');
+            if (summary) summary.textContent = '第 ' + (start + 1) + '–' + Math.min(start + state.pageSize, total) + ' 条，共 ' + total + ' 条';
+          }
+
+          // 行选择
+          Array.prototype.forEach.call(tbody.querySelectorAll('wa-checkbox[data-id]'), function (cb) {
+            cb.addEventListener('change', function () {
+              var id = cb.getAttribute('data-id');
+              state.selected[id] = cb.checked;
+              var tr = cb.closest('tr');
+              if (tr) tr.setAttribute('aria-selected', cb.checked ? 'true' : 'false');
+              syncSelectAll(pageItems);
+              syncBulk();
+            });
+          });
+
+          // 全选
+          syncSelectAll(pageItems);
+
+          // 分页
+          if (pager) {
+            pager.total = total;
+            pager.pageSize = state.pageSize;
+            pager.page = state.page;
+            pager.hidden = total === 0;
+          }
+
+          // 表头排序状态
+          Array.prototype.forEach.call(document.querySelectorAll('.cathi-sort'), function (btn) {
+            var key = btn.getAttribute('data-sort');
+            var dir = state.sort === key ? state.dir : 'none';
+            btn.setAttribute('data-dir', dir);
+            var th = btn.closest('th');
+            if (th) {
+              if (dir === 'none') th.setAttribute('aria-sort', 'none');
+              else th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+            }
+          });
+
+          syncBulk();
+        }
+
+        function syncSelectAll(pageItems) {
+          if (!selectAll) return;
+          var ids = pageItems.map(function (m) { return m.id; });
+          var count = ids.filter(function (id) { return state.selected[id]; }).length;
+          selectAll.checked = ids.length > 0 && count === ids.length;
+          selectAll.indeterminate = count > 0 && count < ids.length;
+          selectAll.disabled = ids.length === 0;
+        }
+
+        // 搜索与筛选
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            state.query = searchInput.value || '';
+            state.page = 1;
+            render();
+          });
+        }
+        if (statusFilter) {
+          statusFilter.addEventListener('change', function () {
+            state.status = statusFilter.value || 'all';
+            state.page = 1;
+            render();
+          });
+        }
+        function clearFilters() {
+          state.query = '';
+          state.status = 'all';
+          state.page = 1;
+          if (searchInput) searchInput.value = '';
+          if (statusFilter) statusFilter.value = 'all';
+          render();
+        }
+        ['clearFilters', 'emptyClear'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', clearFilters);
+        });
+
+        // 排序
+        Array.prototype.forEach.call(document.querySelectorAll('.cathi-sort'), function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-sort');
+            if (state.sort !== key) {
+              state.sort = key;
+              state.dir = 'asc';
+            } else {
+              state.dir = state.dir === 'asc' ? 'desc' : state.dir === 'desc' ? 'none' : 'asc';
+              if (state.dir === 'none') state.sort = null;
+            }
+            render();
+          });
+        });
+
+        // 全选
+        if (selectAll) {
+          selectAll.addEventListener('change', function () {
+            var list = filtered();
+            var start = (state.page - 1) * state.pageSize;
+            list.slice(start, start + state.pageSize).forEach(function (m) { state.selected[m.id] = selectAll.checked; });
+            render();
+          });
+        }
+
+        // 行内操作菜单：监听 WA 下拉的语义事件 wa-select（冒泡且穿透 Shadow DOM）
+        if (tbody) {
+          tbody.addEventListener('wa-select', function (e) {
+            var item = e.detail && e.detail.item;
+            if (!item || !item.getAttribute) return;
+            var action = item.getAttribute('data-action');
+            var id = item.getAttribute('data-id');
+            var m = members.filter(function (x) { return x.id === id; })[0];
+            if (!m) return;
+            if (action === 'view') {
+              notify(m.name + '（' + ROLE_NAMES[m.role] + '）· ' + m.email, 'neutral');
+            } else if (action === 'promote') {
+              m.role = 'admin';
+              render();
+              notify('已将 ' + m.name + ' 设为管理员', 'success');
+            } else if (action === 'remove') {
+              members = members.filter(function (x) { return x.id !== id; });
+              delete state.selected[id];
+              render();
+              notify('已移出团队：' + m.name, 'warning');
+            }
+          });
+        }
+
+        // 分页
+        if (pager) {
+          pager.addEventListener('wa-page-change', function (e) {
+            if (e.detail && e.detail.page) {
+              state.page = e.detail.page;
+              render();
+            }
+          });
+        }
+
+        // 批量操作
+        var bulkClear = document.getElementById('bulkClear');
+        var bulkRemove = document.getElementById('bulkRemove');
+        if (bulkClear) bulkClear.addEventListener('click', function () {
+          state.selected = {};
+          render();
+        });
+        if (bulkRemove) bulkRemove.addEventListener('click', function () {
+          var ids = selectedIds();
+          members = members.filter(function (m) { return ids.indexOf(m.id) === -1; });
+          state.selected = {};
+          render();
+          notify('已移出 ' + ids.length + ' 位成员', 'warning');
+        });
+
+        // 刷新（加载态）
+        var refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) refreshBtn.addEventListener('click', function () {
+          state.loading = true;
+          render();
+          setTimeout(function () {
+            state.loading = false;
+            render();
+            notify('成员列表已刷新', 'success');
+          }, 700);
+        });
+
+        // 添加成员抽屉
+        var addDrawer = document.getElementById('addDrawer');
+        var addName = document.getElementById('addName');
+        var addEmail = document.getElementById('addEmail');
+        var addRole = document.getElementById('addRole');
+        function openAdd() {
+          if (addName) addName.value = '';
+          if (addEmail) addEmail.value = '';
+          if (addRole) addRole.value = 'designer';
+          if (addDrawer) addDrawer.open = true;
+        }
+        ['addMemberBtn', 'emptyAdd'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', openAdd);
+        });
+        var addCancel = document.getElementById('addCancel');
+        if (addCancel && addDrawer) addCancel.addEventListener('click', function () { addDrawer.open = false; });
+        var addSubmit = document.getElementById('addSubmit');
+        if (addSubmit && addDrawer) addSubmit.addEventListener('click', function () {
+          var ok1 = addName.reportValidity();
+          var ok2 = addEmail.reportValidity();
+          if (!ok1 || !ok2) return;
+          var id = 'm' + (Date.now() % 1000000);
+          members.unshift({
+            id: id,
+            name: addName.value.trim(),
+            email: addEmail.value.trim(),
+            role: addRole ? addRole.value : 'designer',
+            status: 'pending',
+            tags: ['新成员'],
+            active: 99999,
+            activeLabel: '—'
+          });
+          addDrawer.open = false;
+          state.page = 1;
+          render();
+          notify('邀请已发送至 ' + addEmail.value.trim(), 'success');
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

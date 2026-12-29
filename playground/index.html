@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cat Island UI · 设计系统预览</title>
+    <meta name="description" content="Cat Island UI v4 主题预览：Web Awesome Core + Cat Island 语义令牌与五套设计语言主题。" />
+
+    <!-- Web Awesome 官方样式 + 组件子集（由 build/build-vendor.mjs 从 @awesome.me/webawesome 打包） -->
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <!-- Cat Island 基础令牌、主题与精修 -->
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <!-- 预览页样式 -->
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+
+    <!--
+      预览页用单文件子集注册组件，避免零构建环境逐个加载上百个 chunk。
+      用 Vite/Webpack 等打包工具的项目直接从 npm 包按需导入即可，例如：
+        import '@awesome.me/webawesome/dist/components/button/button.js'
+      纯浏览器无构建时也可以使用官方 dist-cdn 的 loader（组件较多时首屏会更慢）。
+    -->
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <!-- 顶栏（品牌 / 页面导航 / 主题切换 / 明暗模式）由 shell.js 注入 -->
+      <main class="pg-main">
+        <!-- Hero -->
+        <section class="pg-hero" aria-labelledby="hero-title">
+          <div class="pg-hero-copy">
+            <div class="cathi-caption cathi-subtle">设计系统预览 · playground</div>
+            <h1 id="hero-title" class="cathi-display pg-hero-title">一套标准，五种气质。</h1>
+            <p class="cathi-body-lg cathi-muted pg-hero-desc">
+              组件来自 <strong>Web Awesome Core</strong>，外观由 <code>--cathi-*</code> 语义令牌与主题包决定。
+              切换主题只改根属性，不重挂载组件、不刷新页面。
+            </p>
+            <div class="cathi-cluster">
+              <wa-button variant="brand">开始使用</wa-button>
+              <wa-button appearance="outlined">查看标准</wa-button>
+              <wa-button appearance="plain">API 文档</wa-button>
+            </div>
+          </div>
+          <div class="pg-hero-meta" aria-hidden="true">
+            <div class="pg-hero-meta-row"><span class="cathi-caption">主题</span><strong class="cathi-label" id="heroThemeName">奶油手账</strong></div>
+            <div class="pg-hero-meta-row"><span class="cathi-caption">模式</span><strong class="cathi-label" id="heroModeName">亮色</strong></div>
+            <div class="pg-hero-meta-row"><span class="cathi-caption">底座</span><strong class="cathi-label">Web Awesome 3</strong></div>
+          </div>
+        </section>
+
+        <!-- 主题切换 -->
+        <section aria-labelledby="theme-heading">
+          <div class="pg-section-head">
+            <h2 id="theme-heading" class="cathi-title">主题</h2>
+            <span class="cathi-caption cathi-muted" id="themeState">当前：奶油手账 · 亮色</span>
+          </div>
+          <div class="pg-theme-grid" id="themeGrid">
+            <button type="button" class="pg-theme-card" data-theme="cozy" aria-pressed="true">
+              <span class="pg-theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pg-theme-name cathi-title-sm">奶油手账</span>
+              <span class="pg-theme-desc cathi-caption cathi-muted">默认。奶油纸感、薄荷主色、软糖圆角与轻按压反馈。</span>
+              <span class="pg-theme-tags"><wa-badge variant="brand">cozy</wa-badge><wa-badge>comfortable</wa-badge></span>
+            </button>
+            <button type="button" class="pg-theme-card" data-theme="aqua" aria-pressed="false">
+              <span class="pg-theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pg-theme-name cathi-title-sm">清透</span>
+              <span class="pg-theme-desc cathi-caption cathi-muted">参考 Apple HIG：冷灰底、系统字体、克制蓝与轻材质。</span>
+              <span class="pg-theme-tags"><wa-badge variant="brand">aqua</wa-badge><wa-badge>soft</wa-badge></span>
+            </button>
+            <button type="button" class="pg-theme-card" data-theme="lumen" aria-pressed="false">
+              <span class="pg-theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pg-theme-name cathi-title-sm">明快</span>
+              <span class="pg-theme-desc cathi-caption cathi-muted">参考 Material 3：紫调主色、柔色容器、大圆角与强调字重。</span>
+              <span class="pg-theme-tags"><wa-badge variant="brand">lumen</wa-badge><wa-badge>tonal</wa-badge></span>
+            </button>
+            <button type="button" class="pg-theme-card" data-theme="crisp" aria-pressed="false">
+              <span class="pg-theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pg-theme-name cathi-title-sm">利落</span>
+              <span class="pg-theme-desc cathi-caption cathi-muted">参考 Fluent 2：灰阶底、清晰描边、紧凑控件与快节奏动效。</span>
+              <span class="pg-theme-tags"><wa-badge variant="brand">crisp</wa-badge><wa-badge>compact</wa-badge></span>
+            </button>
+            <button type="button" class="pg-theme-card" data-theme="rhine" aria-pressed="false">
+              <span class="pg-theme-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pg-theme-name cathi-title-sm">莱茵</span>
+              <span class="pg-theme-desc cathi-caption cathi-muted">工业档案气质：暖白/暖炭黑、信号橙、小切角圆角、档案网格与紧凑技术排版。</span>
+              <span class="pg-theme-tags"><wa-badge variant="brand">rhine</wa-badge><wa-badge>editorial</wa-badge></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 数据卡片 -->
+        <section class="pg-grid-4" aria-label="概览数据">
+          <wa-card class="pg-stat">
+            <div class="pg-stat-label cathi-label cathi-muted">本月活跃</div>
+            <div class="pg-stat-value cathi-tabular">12,480</div>
+            <div class="pg-stat-delta cathi-caption"><wa-badge variant="success">+12.4%</wa-badge><span class="cathi-muted">较上月</span></div>
+          </wa-card>
+          <wa-card class="pg-stat">
+            <div class="pg-stat-label cathi-label cathi-muted">主题切换</div>
+            <div class="pg-stat-value cathi-tabular">5 × 2</div>
+            <div class="pg-stat-delta cathi-caption"><wa-badge variant="brand">亮 / 暗</wa-badge><span class="cathi-muted">完整令牌</span></div>
+          </wa-card>
+          <wa-card class="pg-stat">
+            <div class="pg-stat-label cathi-label cathi-muted">对比度断言</div>
+            <div class="pg-stat-value cathi-tabular">500 / 500</div>
+            <div class="pg-stat-delta cathi-caption"><wa-badge variant="success">全部通过</wa-badge><span class="cathi-muted">WCAG 2.2 AA</span></div>
+          </wa-card>
+          <wa-card class="pg-stat">
+            <div class="pg-stat-label cathi-label cathi-muted">待处理工单</div>
+            <div class="pg-stat-value cathi-tabular">7</div>
+            <div class="pg-stat-delta cathi-caption"><wa-badge variant="warning">2 项紧急</wa-badge><span class="cathi-muted">需要跟进</span></div>
+          </wa-card>
+        </section>
+
+        <!-- 表单 + 组件 -->
+        <section class="pg-grid-2">
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <div>
+                <h3 class="cathi-title-sm">编辑资料</h3>
+                <div class="cathi-caption cathi-muted">表单控件全部来自 &lt;wa-input&gt; 等组件</div>
+              </div>
+              <wa-badge variant="success">已保存</wa-badge>
+            </div>
+
+            <div class="pg-form">
+              <wa-input label="昵称" value="林晚" hint="显示在主页与评论区" with-clear></wa-input>
+              <wa-input label="邮箱" type="email" value="lin@example.com" hint="用于接收登录与安全通知"></wa-input>
+              <div class="pg-form-row">
+                <wa-select label="界面语言" value="zh-CN" hint="保存后立即生效">
+                  <wa-option value="zh-CN">简体中文</wa-option>
+                  <wa-option value="en">English</wa-option>
+                  <wa-option value="ja">日本語</wa-option>
+                </wa-select>
+                <wa-select label="时区" value="asia-shanghai">
+                  <wa-option value="asia-shanghai">(UTC+8) 北京 / 上海</wa-option>
+                  <wa-option value="asia-tokyo">(UTC+9) 东京</wa-option>
+                  <wa-option value="europe-london">(UTC+0) 伦敦</wa-option>
+                </wa-select>
+              </div>
+              <wa-textarea label="个人简介" rows="3" value="喜欢把界面做得安静一点。"></wa-textarea>
+              <div class="pg-switch-row">
+                <wa-switch checked>自动同步主题</wa-switch>
+                <wa-switch>减少动效</wa-switch>
+              </div>
+              <wa-checkbox checked>接收产品更新邮件</wa-checkbox>
+              <div class="cathi-cluster">
+                <wa-button variant="brand">保存更改</wa-button>
+                <wa-button appearance="plain">重置</wa-button>
+                <wa-button variant="danger" appearance="outlined">删除账号</wa-button>
+              </div>
+            </div>
+          </wa-card>
+
+          <div class="pg-stack">
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <h3 class="cathi-title-sm">按钮</h3>
+                <span class="cathi-caption cathi-muted">variant × appearance × state</span>
+              </div>
+              <div class="pg-stack-sm">
+                <div class="pg-demo-block">
+                  <span class="cathi-caption cathi-subtle">强调（默认 appearance="accent"）</span>
+                  <div class="pg-btn-row">
+                    <wa-button variant="brand">主操作</wa-button>
+                    <wa-button>中性</wa-button>
+                    <wa-button variant="success">成功</wa-button>
+                    <wa-button variant="warning">警告</wa-button>
+                    <wa-button variant="danger">危险</wa-button>
+                  </div>
+                </div>
+                <div class="pg-demo-block">
+                  <span class="cathi-caption cathi-subtle">外观</span>
+                  <div class="pg-btn-row">
+                    <wa-button variant="brand" appearance="filled">柔色填充</wa-button>
+                    <wa-button variant="brand" appearance="outlined">描边</wa-button>
+                    <wa-button variant="brand" appearance="plain">幽灵</wa-button>
+                    <wa-button appearance="outlined">中性描边</wa-button>
+                  </div>
+                </div>
+                <div class="pg-demo-block">
+                  <span class="cathi-caption cathi-subtle">尺寸（xs / s / m / l）</span>
+                  <div class="pg-btn-row">
+                    <wa-button variant="brand" size="xs">超小</wa-button>
+                    <wa-button variant="brand" size="s">小</wa-button>
+                    <wa-button variant="brand" size="m">默认</wa-button>
+                    <wa-button variant="brand" size="l">大</wa-button>
+                  </div>
+                </div>
+                <div class="pg-demo-block">
+                  <span class="cathi-caption cathi-subtle">状态</span>
+                  <div class="pg-btn-row">
+                    <wa-button variant="brand" loading>保存中</wa-button>
+                    <wa-button disabled>已禁用</wa-button>
+                    <wa-button variant="brand" disabled>主操作禁用</wa-button>
+                  </div>
+                </div>
+              </div>
+            </wa-card>
+
+            <wa-card>
+              <div slot="header" class="pg-card-head">
+                <h3 class="cathi-title-sm">状态与标签</h3>
+                <span class="cathi-caption cathi-muted">callout / badge / tag</span>
+              </div>
+              <div class="pg-stack-sm">
+                <wa-callout variant="success">保存成功。新主题已经应用到当前页面。</wa-callout>
+                <wa-callout variant="warning">该主题仍在打磨中，部分组件可能还会调整。</wa-callout>
+                <wa-callout variant="danger">令牌校验失败：缺少必需的颜色角色。</wa-callout>
+                <wa-callout variant="brand">提示：主题只通过根属性与令牌切换，不写组件覆盖。</wa-callout>
+                <div class="pg-btn-row">
+                  <wa-badge variant="brand">新</wa-badge>
+                  <wa-badge variant="success">已通过</wa-badge>
+                  <wa-badge variant="warning">待审</wa-badge>
+                  <wa-badge variant="danger">失败</wa-badge>
+                  <wa-tag>设计系统</wa-tag>
+                  <wa-tag>Web Awesome</wa-tag>
+                  <wa-tag>Tokens</wa-tag>
+                </div>
+              </div>
+            </wa-card>
+          </div>
+        </section>
+
+        <!-- 表格 -->
+        <wa-card>
+          <div slot="header" class="pg-card-head">
+            <div>
+              <h3 class="cathi-title-sm">团队成员</h3>
+              <div class="cathi-caption cathi-muted">WA 暂无独立 Table，使用核心基础样式 .cathi-table</div>
+            </div>
+            <div class="pg-btn-row">
+              <wa-dropdown>
+                <wa-button slot="trigger" appearance="outlined" size="s">筛选</wa-button>
+                <wa-dropdown-item>全部成员</wa-dropdown-item>
+                <wa-dropdown-item>管理员</wa-dropdown-item>
+                <wa-dropdown-item>待邀请</wa-dropdown-item>
+              </wa-dropdown>
+              <wa-button variant="brand" size="s" id="openInvite">邀请成员</wa-button>
+            </div>
+          </div>
+          <div class="cathi-table-wrap pg-table-wrap">
+            <table class="cathi-table">
+              <thead>
+                <tr>
+                  <th>成员</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>最近活跃</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>林晚</strong></td>
+                  <td>管理员</td>
+                  <td><wa-badge variant="success">在线</wa-badge></td>
+                  <td class="cathi-tabular">2 分钟前</td>
+                  <td><wa-button appearance="plain" size="s">查看</wa-button></td>
+                </tr>
+                <tr>
+                  <td><strong>周行</strong></td>
+                  <td>设计师</td>
+                  <td><wa-badge variant="brand">编辑中</wa-badge></td>
+                  <td class="cathi-tabular">15 分钟前</td>
+                  <td><wa-button appearance="plain" size="s">查看</wa-button></td>
+                </tr>
+                <tr>
+                  <td><strong>陈墨</strong></td>
+                  <td>开发者</td>
+                  <td><wa-badge>离线</wa-badge></td>
+                  <td class="cathi-tabular">昨天</td>
+                  <td><wa-button appearance="plain" size="s">查看</wa-button></td>
+                </tr>
+                <tr>
+                  <td><strong>沈栖</strong></td>
+                  <td>产品</td>
+                  <td><wa-badge variant="warning">待邀请</wa-badge></td>
+                  <td class="cathi-tabular">—</td>
+                  <td><wa-button appearance="plain" size="s">发送邀请</wa-button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </wa-card>
+
+        <!-- 标签页 -->
+        <wa-card>
+          <div slot="header" class="pg-card-head">
+            <h3 class="cathi-title-sm">通知偏好</h3>
+            <span class="cathi-caption cathi-muted">Tabs 来自 &lt;wa-tab-group&gt;</span>
+          </div>
+          <wa-tab-group>
+            <wa-tab slot="nav" panel="all">全部</wa-tab>
+            <wa-tab slot="nav" panel="mentions">提及我的</wa-tab>
+            <wa-tab slot="nav" panel="system">系统</wa-tab>
+            <wa-tab-panel name="all">
+              <div class="pg-list">
+                <div class="pg-list-row">
+                  <div>
+                    <div class="cathi-label">周行 在「主题规范」中评论了你</div>
+                    <div class="cathi-caption cathi-muted">“暗色模式下 soft-fg 的对比度再校一下。”</div>
+                  </div>
+                  <span class="cathi-caption cathi-subtle cathi-tabular">10 分钟前</span>
+                </div>
+                <div class="pg-list-row">
+                  <div>
+                    <div class="cathi-label">邀请已发送至 shen@example.com</div>
+                    <div class="cathi-caption cathi-muted">对方加入后会收到 5 条模板消息的权限。</div>
+                  </div>
+                  <span class="cathi-caption cathi-subtle cathi-tabular">1 小时前</span>
+                </div>
+                <div class="pg-list-row">
+                  <div>
+                    <div class="cathi-label">主题构建完成</div>
+                    <div class="cathi-caption cathi-muted">5 套主题已写入 dist/themes/，对比度断言全部通过。</div>
+                  </div>
+                  <span class="cathi-caption cathi-subtle cathi-tabular">今天 09:24</span>
+                </div>
+              </div>
+            </wa-tab-panel>
+            <wa-tab-panel name="mentions">
+              <p class="cathi-body">这里只显示提及你的评论与任务。</p>
+            </wa-tab-panel>
+            <wa-tab-panel name="system">
+              <div class="pg-stack-sm">
+                <div class="pg-progress-row">
+                  <span class="cathi-label">本周构建进度</span>
+                  <span class="cathi-caption cathi-muted cathi-tabular">72%</span>
+                </div>
+                <wa-progress-bar value="72"></wa-progress-bar>
+                <p class="cathi-caption cathi-muted">系统通知会在主题切换、构建完成或校验失败时出现。</p>
+              </div>
+            </wa-tab-panel>
+          </wa-tab-group>
+        </wa-card>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 主题 = 完整设计语言 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <!-- 邀请弹窗 -->
+    <wa-dialog id="inviteDialog" label="邀请成员" light-dismiss>
+      <div class="pg-dialog-body">
+        <p class="cathi-body">
+          输入对方邮箱并选择角色，我们将发送带有效期的邀请链接。
+        </p>
+        <wa-input label="邮箱地址" type="email" placeholder="name@example.com" hint="同一邮箱 24 小时内只会收到一次邀请"></wa-input>
+        <wa-select label="角色" value="designer">
+          <wa-option value="admin">管理员</wa-option>
+          <wa-option value="designer">设计师</wa-option>
+          <wa-option value="developer">开发者</wa-option>
+        </wa-select>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="confirmInvite">发送邀请</wa-button>
+        <wa-button appearance="plain" id="cancelInvite">取消</wa-button>
+      </div>
+    </wa-dialog>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+  </body>
+</html>

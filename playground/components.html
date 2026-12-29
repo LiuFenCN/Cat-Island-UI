@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>组件 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 组件验收：Web Awesome Core 扩展组件在五套主题下的表现。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 组件</div>
+            <h1 class="cathi-heading">组件库</h1>
+            <p class="cathi-body cathi-muted">
+              Phase 2 扩展的 Web Awesome 组件：表单组、数字/时间/标签输入、手风琴、骨架屏、Toast、Tooltip、
+              Popover、Drawer、Pagination、Breadcrumb、Avatar 等，全部由 <code>--cathi-*</code> 令牌驱动外观。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="brand">41 个 WA 组件子集</wa-badge>
+            <wa-badge variant="success">5 主题 × 亮/暗</wa-badge>
+          </div>
+        </div>
+
+        <section class="pg-grid-2">
+          <!-- 表单扩展 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <div>
+                <h2 class="cathi-title-sm">表单控件（扩展）</h2>
+                <div class="cathi-caption cathi-muted">checkbox-group / radio-group / number / time / tag / slider</div>
+              </div>
+            </div>
+            <div class="pg-form">
+              <wa-checkbox-group label="通知渠道" hint="至少保留一种渠道" required>
+                <wa-checkbox value="email" checked>邮件</wa-checkbox>
+                <wa-checkbox value="sms">短信</wa-checkbox>
+                <wa-checkbox value="push">站内推送</wa-checkbox>
+              </wa-checkbox-group>
+
+              <wa-radio-group label="审批策略" value="any" orientation="vertical">
+                <wa-radio value="any">任一管理员通过即可</wa-radio>
+                <wa-radio value="all">全部管理员通过</wa-radio>
+                <wa-radio value="owner">仅空间所有者可审批</wa-radio>
+              </wa-radio-group>
+
+              <div class="pg-form-row">
+                <wa-number-input label="席位数" value="12" min="1" max="50" hint="含管理员"></wa-number-input>
+                <wa-time-input label="每日摘要时间" value="09:00" with-clear></wa-time-input>
+              </div>
+
+              <wa-tag-input label="关注标签" placeholder="输入标签后按回车" hint="最多 8 个标签" max-tags="8"></wa-tag-input>
+              <wa-slider label="界面缩放" min-value="80" max-value="140" value="100" step="5" with-tooltip></wa-slider>
+            </div>
+          </wa-card>
+
+          <!-- 反馈与加载 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <div>
+                <h2 class="cathi-title-sm">反馈与加载</h2>
+                <div class="cathi-caption cathi-muted">details / accordion / skeleton / spinner / progress / toast</div>
+              </div>
+            </div>
+            <div class="pg-stack-sm">
+              <wa-details summary="什么是设计令牌？" open>
+                <p class="cathi-body cathi-muted">
+                  令牌是命名后的设计决策，主题包只改令牌值，组件与业务代码保持不变。
+                </p>
+              </wa-details>
+
+              <wa-accordion mode="single">
+                <wa-accordion-item label="主题切换为什么不刷新页面？" expanded>
+                  切换时只更新根元素属性并注入对应主题 CSS，组件实例保持不动。
+                </wa-accordion-item>
+                <wa-accordion-item label="为什么不自研基础组件？">
+                  交互、键盘与无障碍由 Web Awesome Core 提供，我们专注标准、令牌与主题。
+                </wa-accordion-item>
+              </wa-accordion>
+
+              <div class="pg-demo-panel" aria-label="骨架屏示例">
+                <span class="cathi-caption cathi-muted">骨架屏</span>
+                <wa-skeleton class="pg-skel-line" effect="sheen"></wa-skeleton>
+                <wa-skeleton class="pg-skel-line pg-skel-line--short" effect="pulse"></wa-skeleton>
+                <wa-skeleton class="pg-skel-line pg-skel-line--mid" effect="sheen"></wa-skeleton>
+              </div>
+
+              <div class="cathi-cluster">
+                <wa-spinner></wa-spinner>
+                <span class="cathi-caption cathi-muted">正在同步主题令牌…</span>
+                <wa-button size="s" variant="brand" id="toastBtn">显示 Toast</wa-button>
+              </div>
+
+              <div class="pg-stack-sm">
+                <div class="pg-progress-row">
+                  <span class="cathi-label">已迁移页面</span>
+                  <span class="cathi-caption cathi-muted cathi-tabular">6 / 6</span>
+                </div>
+                <wa-progress-bar value="100"></wa-progress-bar>
+              </div>
+            </div>
+          </wa-card>
+        </section>
+
+        <section class="pg-grid-2">
+          <!-- 导航与数据 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <div>
+                <h2 class="cathi-title-sm">导航与数据</h2>
+                <div class="cathi-caption cathi-muted">breadcrumb / button-group / pagination / avatar / divider</div>
+              </div>
+            </div>
+            <div class="pg-stack-sm">
+              <wa-breadcrumb>
+                <wa-breadcrumb-item href="./">预览</wa-breadcrumb-item>
+                <wa-breadcrumb-item href="./components.html">组件</wa-breadcrumb-item>
+                <wa-breadcrumb-item>导航与数据</wa-breadcrumb-item>
+              </wa-breadcrumb>
+
+              <wa-divider with-label>视图</wa-divider>
+              <wa-button-group label="视图切换">
+                <wa-button size="s" variant="brand" appearance="outlined">列表</wa-button>
+                <wa-button size="s" appearance="outlined">卡片</wa-button>
+                <wa-button size="s" appearance="outlined">看板</wa-button>
+              </wa-button-group>
+
+              <div class="cathi-cluster">
+                <wa-avatar initials="林" label="林晚"></wa-avatar>
+                <wa-avatar initials="周" label="周行" shape="rounded"></wa-avatar>
+                <wa-avatar initials="陈" label="陈墨" shape="square"></wa-avatar>
+                <span class="cathi-caption cathi-muted">头像：圆形 / 圆角 / 方形，无图时用首字母回退</span>
+              </div>
+
+              <wa-pagination total="128" page-size="10" page="3" with-summary></wa-pagination>
+            </div>
+          </wa-card>
+
+          <!-- 浮层触发 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <div>
+                <h2 class="cathi-title-sm">浮层与提示</h2>
+                <div class="cathi-caption cathi-muted">tooltip / popover / drawer</div>
+              </div>
+            </div>
+            <div class="pg-stack-sm">
+              <div class="pg-btn-row">
+                <wa-button id="tooltipTrigger" size="s" appearance="outlined" aria-label="复制链接">
+                  <svg slot="start" class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#copy"></use></svg>
+                  悬停或聚焦查看 Tooltip
+                </wa-button>
+                <wa-tooltip for="tooltipTrigger" placement="top">复制当前页面链接</wa-tooltip>
+
+                <wa-button id="popoverTrigger" size="s" appearance="outlined">打开 Popover</wa-button>
+                <wa-popover for="popoverTrigger" placement="bottom-start">
+                  <div class="pg-stack-sm">
+                    <strong class="cathi-label">筛选条件</strong>
+                    <p class="cathi-caption cathi-muted">非模态浮层，适合轻量筛选与说明；点击外部关闭。</p>
+                    <wa-button id="popoverClose" size="xs" variant="brand">知道了</wa-button>
+                  </div>
+                </wa-popover>
+
+                <wa-button id="drawerTrigger" size="s" variant="brand">打开 Drawer</wa-button>
+              </div>
+              <wa-callout variant="brand">
+                Tooltip 只放简短说明，不放交互元素；需要按钮或表单时用 Popover 或 Drawer。
+              </wa-callout>
+            </div>
+          </wa-card>
+        </section>
+
+        <!-- 校验演示 -->
+        <wa-card>
+          <div slot="header" class="pg-card-head">
+            <div>
+              <h2 class="cathi-title-sm">表单校验</h2>
+              <div class="cathi-caption cathi-muted">原生约束 required / type=email 触发 WA invalid 状态</div>
+            </div>
+          </div>
+          <form id="validatedForm" class="pg-form" novalidate>
+            <div class="pg-form-row">
+              <wa-input id="vName" label="显示名称" required minlength="2" hint="至少 2 个字符"></wa-input>
+              <wa-input id="vEmail" label="工作邮箱" type="email" required hint="用于接收登录通知"></wa-input>
+            </div>
+            <div class="cathi-cluster">
+              <wa-button variant="brand" type="submit">提交表单</wa-button>
+              <wa-button appearance="plain" type="reset">清空</wa-button>
+            </div>
+            <wa-callout id="validatedCallout" variant="success" hidden>表单校验通过，可以提交。</wa-callout>
+          </form>
+        </wa-card>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 组件底座 Web Awesome Core (MIT) · 主题由 --cathi-* 令牌驱动
+        </footer>
+      </main>
+    </div>
+
+    <!-- Drawer -->
+    <wa-drawer id="compDrawer" label="筛选条件" placement="end" light-dismiss>
+      <div class="pg-stack-sm">
+        <p class="cathi-body cathi-muted">抽屉适合承载侧边表单或详情，焦点陷阱与关闭后的焦点恢复由 WA 内置。</p>
+        <wa-select label="状态" value="all">
+          <wa-option value="all">全部状态</wa-option>
+          <wa-option value="active">进行中</wa-option>
+          <wa-option value="done">已完成</wa-option>
+        </wa-select>
+        <wa-switch checked>只看我负责的</wa-switch>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="drawerApply">应用筛选</wa-button>
+        <wa-button appearance="plain" id="drawerCancel">取消</wa-button>
+      </div>
+    </wa-drawer>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        var toastBtn = document.getElementById('toastBtn');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3200 });
+        }
+        if (toastBtn) toastBtn.addEventListener('click', function () { notify('已保存主题偏好', 'success'); });
+
+        // Drawer
+        var drawer = document.getElementById('compDrawer');
+        var drawerTrigger = document.getElementById('drawerTrigger');
+        var drawerCancel = document.getElementById('drawerCancel');
+        var drawerApply = document.getElementById('drawerApply');
+        if (drawerTrigger && drawer) drawerTrigger.addEventListener('click', function () { drawer.open = true; });
+        if (drawerCancel && drawer) drawerCancel.addEventListener('click', function () { drawer.open = false; });
+        if (drawerApply && drawer) drawerApply.addEventListener('click', function () { drawer.open = false; notify('筛选条件已应用', 'success'); });
+
+        // Popover
+        var popover = document.querySelector('wa-popover');
+        var popoverClose = document.getElementById('popoverClose');
+        if (popover && popoverClose) popoverClose.addEventListener('click', function () { popover.open = false; });
+
+        // 表单校验
+        var form = document.getElementById('validatedForm');
+        var nameInput = document.getElementById('vName');
+        var emailInput = document.getElementById('vEmail');
+        var callout = document.getElementById('validatedCallout');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var okName = nameInput.reportValidity();
+            var okEmail = emailInput.reportValidity();
+            if (okName && okEmail) {
+              callout.hidden = false;
+              callout.setAttribute('variant', 'success');
+              callout.textContent = '表单校验通过，可以提交。';
+              notify('表单已提交', 'success');
+            } else {
+              callout.hidden = false;
+              callout.setAttribute('variant', 'danger');
+              callout.textContent = '请修正标红的字段后再提交。';
+            }
+          });
+          form.addEventListener('reset', function () {
+            callout.hidden = true;
+            nameInput.setCustomValidity('');
+            emailInput.setCustomValidity('');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

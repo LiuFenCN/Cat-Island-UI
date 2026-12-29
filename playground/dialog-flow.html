@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>弹窗流程 · Cat Island UI</title>
+    <meta name="description" content="Cat Island UI 真实页面验收：弹窗与抽屉流程（校验、加载态、错误态、焦点恢复）。" />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">playground · 真实页面</div>
+            <h1 class="cathi-heading">弹窗与浮层流程</h1>
+            <p class="cathi-body cathi-muted">
+              验证 Dialog 与 Drawer 的完整流程：表单校验、异步加载、错误恢复、焦点陷阱与关闭后焦点归还。
+              按 <span class="pg-kbd">Esc</span> 关闭（开启 <code>light-dismiss</code> 时也可点遮罩），
+              <span class="pg-kbd">Tab</span> 在弹层内循环。
+            </p>
+          </div>
+          <div class="cathi-cluster">
+            <wa-badge variant="brand">wa-dialog</wa-badge>
+            <wa-badge variant="brand">wa-drawer</wa-badge>
+            <wa-badge variant="success">WA 内置焦点管理</wa-badge>
+          </div>
+        </div>
+
+        <div class="pg-flow-grid">
+          <!-- 编辑资料 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <h2 class="cathi-title-sm">编辑资料弹窗</h2>
+              <wa-badge>校验 + 保存</wa-badge>
+            </div>
+            <div class="pg-flow-card-body">
+              <p class="cathi-body cathi-muted">带表单校验的编辑弹窗；保存时主按钮进入 loading，随后关闭并提示成功。</p>
+              <div>
+                <wa-button variant="brand" id="openEdit">打开编辑弹窗</wa-button>
+              </div>
+            </div>
+          </wa-card>
+
+          <!-- 危险确认 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <h2 class="cathi-title-sm">危险删除确认</h2>
+              <wa-badge variant="danger">不可撤销</wa-badge>
+            </div>
+            <div class="pg-flow-card-body">
+              <p class="cathi-body cathi-muted">破坏性操作使用 danger 主按钮，不把初始焦点放在删除按钮上；确认后进入 loading。</p>
+              <div>
+                <wa-button variant="danger" appearance="outlined" id="openDelete">打开删除确认</wa-button>
+              </div>
+            </div>
+          </wa-card>
+
+          <!-- 侧边抽屉 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <h2 class="cathi-title-sm">侧边抽屉</h2>
+              <wa-badge>Drawer</wa-badge>
+            </div>
+            <div class="pg-flow-card-body">
+              <p class="cathi-body cathi-muted">从右侧滑出的详情抽屉，适合不打断主流程的补充信息或轻量表单。</p>
+              <div>
+                <wa-button variant="brand" id="openPreview">打开预览抽屉</wa-button>
+              </div>
+            </div>
+          </wa-card>
+
+          <!-- 异步发布 -->
+          <wa-card>
+            <div slot="header" class="pg-card-head">
+              <h2 class="cathi-title-sm">异步发布流程</h2>
+              <wa-badge variant="warning">加载 / 错误 / 成功</wa-badge>
+            </div>
+            <div class="pg-flow-card-body">
+              <p class="cathi-body cathi-muted">发布按钮 loading + 进度条；可勾选“模拟失败”验证错误态与恢复路径。</p>
+              <div class="cathi-cluster">
+                <wa-button variant="brand" id="openPublish">打开发布弹窗</wa-button>
+                <wa-switch id="simulateFail">模拟网络失败</wa-switch>
+              </div>
+            </div>
+          </wa-card>
+        </div>
+
+        <wa-card>
+          <div slot="header" class="pg-card-head">
+            <h2 class="cathi-title-sm">焦点与键盘验收点</h2>
+            <span class="cathi-caption cathi-muted">人工与自动化脚本都会检查</span>
+          </div>
+          <ul class="pg-review-list cathi-body">
+            <li><span>打开弹窗：焦点进入弹层，Tab 不会跑到背景内容</span><wa-badge variant="brand">焦点陷阱</wa-badge></li>
+            <li><span>关闭弹窗：焦点回到触发按钮</span><wa-badge variant="brand">焦点恢复</wa-badge></li>
+            <li><span>Esc 或点击遮罩关闭（light-dismiss）</span><wa-badge>退出</wa-badge></li>
+            <li><span>保存失败：弹窗保持打开，错误信息显示在顶部 Callout</span><wa-badge variant="danger">错误恢复</wa-badge></li>
+          </ul>
+        </wa-card>
+
+        <footer class="pg-footer cathi-caption">
+          Cat Island UI v4 · 弹窗流程页 · 组件底座 Web Awesome Core (MIT)
+        </footer>
+      </main>
+    </div>
+
+    <!-- 编辑资料弹窗 -->
+    <wa-dialog id="editDialog" label="编辑资料" light-dismiss>
+      <form id="editForm" class="pg-form" novalidate>
+        <wa-input id="editName" label="显示名称" value="林晚" required minlength="2" hint="显示在主页与评论区"></wa-input>
+        <wa-select id="editRole" label="角色" value="admin">
+          <wa-option value="admin">管理员</wa-option>
+          <wa-option value="designer">设计师</wa-option>
+          <wa-option value="developer">开发者</wa-option>
+        </wa-select>
+        <wa-textarea id="editBio" label="个人简介" rows="3" value="喜欢把界面做得安静一点。"></wa-textarea>
+      </form>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="editSave">保存更改</wa-button>
+        <wa-button appearance="plain" id="editCancel">取消</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- 删除确认 -->
+    <wa-dialog id="deleteDialog" label="删除项目" light-dismiss>
+      <div class="pg-dialog-body">
+        <wa-callout variant="danger">删除后，项目内的页面、令牌与主题配置将无法恢复。</wa-callout>
+        <ul class="pg-review-list cathi-body">
+          <li><span>页面</span><strong class="cathi-tabular">6 个</strong></li>
+          <li><span>主题包</span><strong class="cathi-tabular">5 套</strong></li>
+          <li><span>成员</span><strong class="cathi-tabular">12 位</strong></li>
+        </ul>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="danger" id="deleteGo">删除项目</wa-button>
+        <wa-button appearance="plain" id="deleteCancel">保留项目</wa-button>
+      </div>
+    </wa-dialog>
+
+    <!-- 预览抽屉 -->
+    <wa-drawer id="previewDrawer" label="主题预览" placement="end" light-dismiss>
+      <div class="pg-stack-sm">
+        <p class="cathi-body cathi-muted">以下是即将应用的主题配置摘要。</p>
+        <ul class="pg-review-list cathi-body">
+          <li><span>主题</span><strong id="drawerThemeName">奶油手账</strong></li>
+          <li><span>模式</span><strong id="drawerModeName">亮色</strong></li>
+          <li><span>令牌</span><strong class="cathi-tabular">54 色 + 4 阴影</strong></li>
+          <li><span>组件底座</span><strong>Web Awesome 3</strong></li>
+        </ul>
+        <wa-callout variant="brand">切换主题不会重挂载组件，抽屉状态也会保持。</wa-callout>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="previewApply">应用主题</wa-button>
+        <wa-button appearance="plain" id="previewClose">关闭</wa-button>
+      </div>
+    </wa-drawer>
+
+    <!-- 发布弹窗 -->
+    <wa-dialog id="publishDialog" label="发布主题包" light-dismiss>
+      <div class="pg-dialog-body">
+        <wa-callout id="publishCallout" variant="brand">发布前会运行 500 项对比度断言与令牌 lint。</wa-callout>
+        <div class="pg-stack-sm">
+          <div class="pg-progress-row">
+            <span class="cathi-label" id="publishStep">等待开始</span>
+            <span class="cathi-caption cathi-muted cathi-tabular" id="publishPercent">0%</span>
+          </div>
+          <wa-progress-bar id="publishProgress" value="0"></wa-progress-bar>
+        </div>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="publishStart">开始发布</wa-button>
+        <wa-button appearance="plain" id="publishClose">关闭</wa-button>
+      </div>
+    </wa-dialog>
+
+    <wa-toast id="pageToast" placement="bottom-end"></wa-toast>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var toast = document.getElementById('pageToast');
+        function notify(message, variant) {
+          if (toast && typeof toast.create === 'function') toast.create(message, { variant: variant || 'neutral', duration: 3000 });
+        }
+
+        function bindOpenClose(openId, dialogId, closeIds) {
+          var dialog = document.getElementById(dialogId);
+          var openBtn = document.getElementById(openId);
+          if (openBtn && dialog) openBtn.addEventListener('click', function () { dialog.open = true; });
+          (closeIds || []).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && dialog) el.addEventListener('click', function () { dialog.open = false; });
+          });
+          return dialog;
+        }
+
+        // 1) 编辑资料
+        var editDialog = bindOpenClose('openEdit', 'editDialog', ['editCancel']);
+        var editName = document.getElementById('editName');
+        var editSave = document.getElementById('editSave');
+        if (editSave && editDialog) editSave.addEventListener('click', function () {
+          if (!editName.reportValidity()) return;
+          editSave.loading = true;
+          editSave.disabled = true;
+          setTimeout(function () {
+            editSave.loading = false;
+            editSave.disabled = false;
+            editDialog.open = false;
+            notify('资料已更新', 'success');
+          }, 700);
+        });
+
+        // 2) 删除确认
+        var deleteDialog = bindOpenClose('openDelete', 'deleteDialog', ['deleteCancel']);
+        var deleteGo = document.getElementById('deleteGo');
+        if (deleteGo && deleteDialog) deleteGo.addEventListener('click', function () {
+          deleteGo.loading = true;
+          deleteGo.disabled = true;
+          setTimeout(function () {
+            deleteGo.loading = false;
+            deleteGo.disabled = false;
+            deleteDialog.open = false;
+            notify('演示：项目已删除', 'warning');
+          }, 700);
+        });
+
+        // 3) 预览抽屉：同步当前主题名
+        var previewDrawer = bindOpenClose('openPreview', 'previewDrawer', ['previewClose']);
+        var previewApply = document.getElementById('previewApply');
+        var drawerTheme = document.getElementById('drawerThemeName');
+        var drawerMode = document.getElementById('drawerModeName');
+        function syncDrawer(ui) {
+          if (!ui) return;
+          var names = { cozy: '奶油手账', aqua: '清透', lumen: '明快', crisp: '利落', rhine: '莱茵' };
+          if (drawerTheme) drawerTheme.textContent = names[ui.theme] || ui.theme;
+          if (drawerMode) drawerMode.textContent = ui.resolvedMode === 'dark' ? '暗色' : '亮色';
+        }
+        document.addEventListener('cathi:themechange', function (e) { syncDrawer(e.detail); });
+        if (window.CathiTheme) window.CathiTheme.init().then(syncDrawer);
+        if (previewApply && previewDrawer) previewApply.addEventListener('click', function () {
+          previewDrawer.open = false;
+          notify('主题配置已应用', 'success');
+        });
+
+        // 4) 异步发布
+        var publishDialog = bindOpenClose('openPublish', 'publishDialog', ['publishClose']);
+        var publishStart = document.getElementById('publishStart');
+        var publishProgress = document.getElementById('publishProgress');
+        var publishPercent = document.getElementById('publishPercent');
+        var publishStep = document.getElementById('publishStep');
+        var publishCallout = document.getElementById('publishCallout');
+        var simulateFail = document.getElementById('simulateFail');
+        function resetPublish() {
+          if (publishProgress) publishProgress.value = 0;
+          if (publishPercent) publishPercent.textContent = '0%';
+          if (publishStep) publishStep.textContent = '等待开始';
+          if (publishCallout) {
+            publishCallout.hidden = false;
+            publishCallout.setAttribute('variant', 'brand');
+            publishCallout.textContent = '发布前会运行 500 项对比度断言与令牌 lint。';
+          }
+          if (publishStart) {
+            publishStart.loading = false;
+            publishStart.disabled = false;
+            publishStart.textContent = '开始发布';
+          }
+        }
+        if (document.getElementById('openPublish') && publishDialog) {
+          document.getElementById('openPublish').addEventListener('click', resetPublish);
+        }
+        if (publishStart && publishDialog) publishStart.addEventListener('click', function () {
+          if (publishStart.disabled) return;
+          var fail = simulateFail && simulateFail.checked;
+          publishStart.loading = true;
+          publishStart.disabled = true;
+          if (publishCallout) publishCallout.hidden = true;
+          var steps = [
+            { p: 24, text: '校验主题包…' },
+            { p: 52, text: '运行对比度断言…' },
+            { p: 78, text: '检查令牌 lint…' },
+            { p: 100, text: fail ? '上传失败' : '发布完成' }
+          ];
+          var i = 0;
+          function tick() {
+            if (i >= steps.length) return;
+            var s = steps[i++];
+            if (publishProgress) publishProgress.value = s.p;
+            if (publishPercent) publishPercent.textContent = s.p + '%';
+            if (publishStep) publishStep.textContent = s.text;
+            if (s.p === 100) {
+              publishStart.loading = false;
+              if (fail) {
+                publishStart.disabled = false;
+                publishStart.textContent = '重新发布';
+                if (publishCallout) {
+                  publishCallout.hidden = false;
+                  publishCallout.setAttribute('variant', 'danger');
+                  publishCallout.textContent = '发布失败：网络中断，主题包未上传。可以重试或关闭弹窗。';
+                }
+                notify('发布失败，请重试', 'danger');
+              } else {
+                publishStart.textContent = '已发布';
+                publishStart.disabled = true;
+                if (publishCallout) {
+                  publishCallout.hidden = false;
+                  publishCallout.setAttribute('variant', 'success');
+                  publishCallout.textContent = '发布成功：5 套主题已上传，可切换到任意设备查看。';
+                }
+                notify('主题包发布成功', 'success');
+              }
+              return;
+            }
+            setTimeout(tick, 420);
+          }
+          tick();
+        });
+      })();
+    </script>
+  </body>
+</html>
