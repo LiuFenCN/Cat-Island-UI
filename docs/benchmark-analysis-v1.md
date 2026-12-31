@@ -20,7 +20,7 @@
 - **落地方式**：`themes/<id>/tokens.json` 的真源令牌 → `build/build-tokens.mjs` 生成每套主题 CSS（亮/暗色板 + 把 `--cathi-*` 映射到 `--wa-color-*`、`--wa-form-control-*`、`--wa-font-*`、`--wa-space-*`、`--wa-border-radius-*`、`--wa-shadow-*`、`--wa-focus-ring-*`、`--wa-transition-*` 等）；`dist/cathi.js`（`CathiTheme`）负责根属性切换与主题 CSS 按需注入；`dist/vendor/webawesome.{js,css}` 用 esbuild 打包 41 个常用组件子集（零构建可用），有构建工具的业务项目按需 `import '@awesome.me/webawesome/dist/components/<tag>/<tag>.js'`。
 - **已交付并验证**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}`（各亮/暗，54 色角色 + 4 阴影 + surface 覆盖）、`build/`（build-tokens / build-vendor / build-assets / check-contrast / lint-tokens / serve / verify-pages / axe-scan）、`dist/`（含 41 组件 WA 子集、自托管字体与 Lucide 图标精灵）、`css/cathi.css`（基础排版、8 文字角色、布局工具、WA 精修、`.cathi-table`、`.cathi-empty`、`.cathi-icon`）、`css/cathi-fonts.css`、`js/theme.js`、`playground/`（11 个预览与真实页面，含海报与游戏 UI 扩展样板）、`tests/visual-baseline/`（28 张基线）、`docs/COMPONENTS.md`、`AGENTS.md`、`README.md` 与本文件。`npm run build`、`npm run check`（500 项对比度断言 + lint）通过；`npm run verify` 通过 81 项 Edge/Chromium CDP 真实页面回归（主题切换、390px/320px 布局、表单/弹窗/表格/仪表盘/长表单/发布流程、海报扩展样板、游戏 UI 扩展样板、字体与图标资源、莱茵主题亮/暗、五主题组件人格签名、28 张截图视觉基线比对）；`npm run axe` 完成 110 次扫描且 serious/critical 为 0。
 - **已完成**：图标 Lucide（ISC，65 枚合并为 `dist/cathi-icons.svg`）与字体 Nunito / Inter 拉丁子集自托管（OFL）；仪表盘、长表单与发布流程三个业务场景页面及回归；axe 扫描与视觉基线固化（`tests/visual-baseline/`）。
-- **仍待办**：文档门禁与 CI 化正式发布流程。许可已拍板为 AGPL-3.0-only。
+- **仍待办**：文档门禁与 CI 化正式发布流程。许可已拍板为 LiuFenCN NonCommercial Attribution License 1.0。
 
 ---
 
@@ -173,7 +173,7 @@
 | S1 | 《标准》正文 v1 | ✅ 已完成 | `docs/DESIGN-STANDARD-v1.md`（含七轴主题模型、八态、DoD） |
 | S2 | 图标集选型与图标规范落地 | ✅ 已完成 | **Lucide**（ISC，线性、主题中立，不搬 SF Symbols / Material Symbols / Fluent Icons）；65 枚 SVG 合并为 `dist/cathi-icons.svg` 精灵，`.cathi-icon` 尺寸 xs/sm/md/lg（16/20/24），规范见《标准》4.6 |
 | S3 | 变更记录 + 版本号约定 | ⬜ 待补 | 标准文档末尾加“变更记录”，minor 版本记录新增的令牌/轴/规范条目 |
-| S4 | 许可统一 | ✅ 已拍板 | 全仓统一为 AGPL-3.0-only：`LICENSE` 为 AGPL-3.0 全文，`NOTICE` 记录版权与第三方声明，`package.json` 同步；Web Awesome 与 `dist/vendor/` 第三方依赖保留原许可声明 |
+| S4 | 许可统一 | ✅ 已拍板 | 全仓统一为 LiuFenCN NonCommercial Attribution License 1.0：`LICENSE` / `LICENSE.zh-CN.md` / `COMMERCIAL.md` / `LICENSE-CHANGE.md`、`NOTICE` 记录版权与第三方声明，`package.json` 同步；Web Awesome 与 `dist/vendor/` 第三方依赖保留原许可声明 |
 
 ### 4.2 令牌与主题层（Phase 1，6 项）
 
@@ -292,7 +292,7 @@
 |---|------|-----------------|
 | 1 | 主题阵容与命名 | ✅ 已定：默认 `cozy`（奶油手账）；参考主题 `aqua`（HIG 气质）、`lumen`（Material 3 气质）、`crisp`（Fluent 2 气质）、`rhine`（莱茵工业档案气质）；均亮/暗两态；已全部落地 |
 | 2 | 组件底座 | ✅ 已定（B′）：**Web Awesome Core**（`@awesome.me/webawesome`，MIT）+ `--cathi-*` 主题层，跨框架共享 `<wa-*>` |
-| 3 | 许可 | ✅ **已拍板为 AGPL-3.0-only**：`LICENSE`（AGPL-3.0 全文）、`NOTICE`（版权与第三方声明）、`package.json` 已统一；Web Awesome（MIT）与 `dist/vendor/` 内第三方依赖保留原许可声明 |
+| 3 | 许可 | ✅ **已拍板为 LiuFenCN NonCommercial Attribution License 1.0**：`LICENSE` / `LICENSE.zh-CN.md` / `COMMERCIAL.md` / `LICENSE-CHANGE.md`、`NOTICE`、`package.json` 已统一；Web Awesome（MIT）与 `dist/vendor/` 内第三方依赖保留原许可声明 |
 | 4 | 图标集 | ✅ 已定为 **Lucide**（ISC），65 枚 SVG 合并为 `dist/cathi-icons.svg` 精灵，`.cathi-icon` 尺寸 16/20/24；不引入三家受限制的图标资产，也不用收费字体/图标 |
 
 后续按 `docs/DESIGN-STANDARD-v1.md` 第 7 章路线图推进：Phase 2 真实页面与组件扩展 → Phase 3 真实产品试点 → Phase 4 非 Web 架构。

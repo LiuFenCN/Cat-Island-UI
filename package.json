@@ -4,7 +4,7 @@
   "private": true,
   "description": "Cat Island UI 设计系统 v4：设计标准 + 语义令牌 + 可切换设计语言主题 + Web Awesome 组件底座",
   "type": "module",
-  "license": "AGPL-3.0-only",
+  "license": "LicenseRef-LiuFenCN-NonCommercial-1.0",
   "scripts": {
     "build": "node build/build-tokens.mjs && node build/build-vendor.mjs && node build/build-assets.mjs",
     "vendor": "node build/build-vendor.mjs",

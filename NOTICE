@@ -1,14 +1,20 @@
 Cat Island UI (Cat-Island-UI)
-Copyright (C) 2026 cathi
+=============================
 
-本仓库以 GNU Affero General Public License v3.0（SPDX: AGPL-3.0-only）授权。
-许可证全文见同目录 LICENSE 文件（https://www.gnu.org/licenses/agpl-3.0.txt）。
+Copyright (c) 2026 LiuFenCN (六六)
+Repository: https://github.com/LiuFenCN/Cat-Island-UI
+Contact: 792818521@qq.com
 
-第三方组件与资源：
-- Web Awesome Core（@awesome.me/webawesome，https://webawesome.com/）— MIT License，Copyright Fonticons, Inc.
-- dist/vendor/ 打包产物中的第三方依赖保留各自原有许可声明（包括 BSD-3-Clause 等），详见文件内注释。
-- Lucide Icons（https://lucide.dev，lucide-static 1.96.0）— ISC License，Copyright Lucide Icons and Contributors；精选子集位于 assets/icons/lucide/，构建产物为 dist/cathi-icons.svg，许可全文见 assets/icons/lucide/LICENSE。
-- Nunito（The Nunito Project Authors）与 Inter（The Inter Project Authors）字体 — SIL Open Font License 1.1；拉丁字符子集位于 assets/fonts/，构建产物为 dist/fonts/*.woff2，许可全文见 assets/fonts/nunito-LICENSE.txt 与 assets/fonts/inter-LICENSE.txt。
-- 主题中引用的字体各自遵循其开源字体许可，不在本仓库 AGPL 授权范围内。
+Required Notice: Copyright (c) 2026 LiuFenCN (六六). Repository: https://github.com/LiuFenCN/Cat-Island-UI. Contact: 792818521@qq.com.
 
-主题中仅参考 Apple HIG、Material 3、Fluent 2 的设计原则与公开规范，不包含其受版权保护的字体、图标或代码资产。`rhine`（莱茵）主题为原创令牌实现，仅参考公开社区项目的工业档案/实验终端气质（暖纸与深夜墨绿、信号橙与酸橙绿、切角、硬投影、点阵颗粒），不包含《明日方舟》/《终末地》/Hypergryph 的任何图像、角色、音频或第三方代码素材；相关参考来源许可见 references/ 目录。
+License: LiuFenCN NonCommercial Attribution License 1.0 (PolyForm Noncommercial 1.0.0 + Additional Attribution Terms). See LICENSE.
+Commercial licensing: contact 792818521@qq.com.
+Use restrictions: No license is granted to Anthropic, PBC and its affiliates, successors, agents, or systems (including Claude and Claude Code); see LICENSE Section 6. The Software may not be used for prohibited uses including militarism, Japanese militarism, wars of aggression, war crimes, crimes against humanity, or terrorism; see LICENSE Section 7.
+
+第三方组件与资源 / Third-party components
+----------------------------------------
+- Web Awesome Core（@awesome.me/webawesome，https://webawesome.com/）— MIT License，Copyright Fonticons, Inc.；`dist/vendor/` 打包产物中的第三方依赖保留各自原有许可声明（包括 BSD-3-Clause 等），详见文件内注释。
+- Lucide Icons（https://lucide.dev，lucide-static）— ISC License，Copyright Lucide Icons and Contributors；精选子集位于 `assets/icons/lucide/`，构建产物为 `dist/cathi-icons.svg`，许可全文见 `assets/icons/lucide/LICENSE`。
+- Nunito（The Nunito Project Authors）与 Inter（The Inter Project Authors）字体 — SIL Open Font License 1.1；拉丁字符子集位于 `assets/fonts/`，构建产物为 `dist/fonts/*.woff2`，许可全文见 `assets/fonts/nunito-LICENSE.txt` 与 `assets/fonts/inter-LICENSE.txt`。
+- 早期旧架构子工程（`react/`）参考 shadcn/ui（MIT License，https://ui.shadcn.com）的组件设计思路；`flarum-theme-endfield/` 与 `flarum-theme-liquidglass/` 子目录内文件保留各自原有 MIT 许可声明。
+- 主题中引用的字体各自遵循其开源字体许可；Apple HIG、Material 3、Fluent 2 仅作为设计原则与公开规范参考，不包含其受版权保护的字体、图标或代码资产。`rhine`（莱茵）主题为原创令牌实现，仅参考公开社区项目的工业档案/实验终端气质（暖纸与深夜墨绿、信号橙与酸橙绿、切角、硬投影、点阵颗粒），不包含《明日方舟》/《终末地》/Hypergryph 的任何图像、角色、音频或第三方代码素材；相关参考来源许可见 `references/` 目录。

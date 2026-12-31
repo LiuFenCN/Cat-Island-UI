@@ -107,7 +107,7 @@
 - [ ] 320px 宽、长文本、空态、加载态、错误态检查通过。
 - [ ] 表格用 `.cathi-table`；没有引用旧 v3 类名（`.cathi-btn` / `.cathi-root` 等）。
 
-**当前状态（重要）：** 截至本版，**Phase 2 与 Phase 3 的图标/字体、业务页面、莱茵主题、axe 自动扫描、视觉基线固化和发布流程页面已落地**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}/{theme.json,tokens.json}`、`build/`（含 `build-assets.mjs` 生成字体与图标精灵、`verify-pages.mjs`、`axe-scan.mjs`）、`dist/`（令牌 CSS、五套主题 CSS、索引、`tokens.json`、`cathi.css`、`cathi.js`、`cathi-fonts.css`、`fonts/*.woff2`、`cathi-icons.svg`、`vendor/` 41 组件子集）、`js/theme.js`、`playground/`（主题预览 + 组件 + 仪表盘 + 长表单 + 设置 + 登录 + 表格 + 弹窗流程 + 发布流程 + 海报扩展样板 + 游戏 UI 扩展样板 11 个页面）、`tests/visual-baseline/`（28 张 PNG）与 `docs/COMPONENTS.md`。图标采用 Lucide（ISC）65 枚 SVG 合并为精灵，字体自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1，中文回退系统字体）；五套主题 × 亮/暗 500 项对比度断言与令牌 lint 均通过；`npm run verify` 通过 81 项真实页面自动化回归（含 28 张截图视觉基线比对、发布流程校验/失败重试/记录追加、海报扩展样板五类独立版式与五主题人格校验、游戏 UI 五主题版式人格与交互校验、五主题组件人格签名），`npm run axe` 完成 11 页 × 5 主题 × 亮/暗共 110 次扫描且 serious/critical 为 0。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可为 AGPL-3.0-only（`LICENSE` / `NOTICE` / `package.json`），Lucide 为 ISC，Nunito / Inter 为 OFL。v3 的 `cathi-ui.css` 与 `index.html` 已冻结，不得在新项目中使用。
+**当前状态（重要）：** 截至本版，**Phase 2 与 Phase 3 的图标/字体、业务页面、莱茵主题、axe 自动扫描、视觉基线固化和发布流程页面已落地**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}/{theme.json,tokens.json}`、`build/`（含 `build-assets.mjs` 生成字体与图标精灵、`verify-pages.mjs`、`axe-scan.mjs`）、`dist/`（令牌 CSS、五套主题 CSS、索引、`tokens.json`、`cathi.css`、`cathi.js`、`cathi-fonts.css`、`fonts/*.woff2`、`cathi-icons.svg`、`vendor/` 41 组件子集）、`js/theme.js`、`playground/`（主题预览 + 组件 + 仪表盘 + 长表单 + 设置 + 登录 + 表格 + 弹窗流程 + 发布流程 + 海报扩展样板 + 游戏 UI 扩展样板 11 个页面）、`tests/visual-baseline/`（28 张 PNG）与 `docs/COMPONENTS.md`。图标采用 Lucide（ISC）65 枚 SVG 合并为精灵，字体自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1，中文回退系统字体）；五套主题 × 亮/暗 500 项对比度断言与令牌 lint 均通过；`npm run verify` 通过 81 项真实页面自动化回归（含 28 张截图视觉基线比对、发布流程校验/失败重试/记录追加、海报扩展样板五类独立版式与五主题人格校验、游戏 UI 五主题版式人格与交互校验、五主题组件人格签名），`npm run axe` 完成 11 页 × 5 主题 × 亮/暗共 110 次扫描且 serious/critical 为 0。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可为 LiuFenCN NonCommercial Attribution License 1.0（`LICENSE` / `LICENSE.zh-CN.md` / `NOTICE` / `COMMERCIAL.md` / `LICENSE-CHANGE.md` / `package.json` 同步），Lucide 为 ISC，Nunito / Inter 为 OFL。v3 的 `cathi-ui.css` 与 `index.html` 已冻结，不得在新项目中使用。
 
 ---
 
@@ -659,7 +659,7 @@ v3 里的角色卡、雷达图、数字键盘、关系条、便签、Ribbon、�
 | Font 资源 | `dist/cathi-fonts.css` 自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1），中文回退系统字体 | Phase 3 已落地并纳入回归 |
 | 复杂表单 Field 包装 | WA 表单组件自带 `label` / `hint` / 校验消息；跨字段布局用 `app-*` 组合 `.cathi-stack` | 用 WA 内置即可 |
 
-**Phase 2/3 已完成**：真实页面 11 个（`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html`、`poster.html`、`game.html`）、41 个 WA 组件子集、表格与空态公版样式、图标/字体自托管、五套主题（含 `rhine`）、`npm run verify` 81 项自动化回归（含五主题组件人格签名与 28 张视觉基线）、`npm run axe` 110 次无障碍扫描。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可：AGPL-3.0-only。
+**Phase 2/3 已完成**：真实页面 11 个（`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html`、`poster.html`、`game.html`）、41 个 WA 组件子集、表格与空态公版样式、图标/字体自托管、五套主题（含 `rhine`）、`npm run verify` 81 项自动化回归（含五主题组件人格签名与 28 张视觉基线）、`npm run axe` 110 次无障碍扫描。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可：LiuFenCN NonCommercial Attribution License 1.0（PolyForm Noncommercial 1.0.0 + Additional Attribution Terms）。
 
 ### 5.3 交互组件八态标准
 
@@ -867,7 +867,7 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
 - **组件底座**：`@awesome.me/webawesome` 3.x（MIT），升级前先跑 `npm run build && npm run check` 并在 `playground/` 回归；主题桥接所用 `--wa-*` 变量名以该版本为准。
 - **组件成熟度**：WA 组件跟随上游；本仓库的 `app-*` 业务组件与公版补充类为 `experimental`（API 可变）→ 回仓登记进 `docs/COMPONENTS.md` 后为 `stable` → `deprecated` 至少保留一个小版本。
 - **v3 冻结**：`cathi-ui.css` 与旧 `index.html` 不再加功能，只修严重安全问题；新项目禁止引用。
-- **许可已统一为 AGPL-3.0-only**：`LICENSE` 为 AGPL-3.0 全文、`NOTICE` 记录版权与第三方声明、`package.json` 同步；Web Awesome 为 MIT，`dist/vendor/` 内第三方依赖保留原声明；字体各自遵循其开源许可。不复制不兼容来源的代码与素材。
+- **许可已统一为 LiuFenCN NonCommercial Attribution License 1.0**：`LICENSE` / `LICENSE.zh-CN.md` / `COMMERCIAL.md` / `LICENSE-CHANGE.md` 在仓库根、`NOTICE` 记录版权与第三方声明、`package.json` 同步；Web Awesome 为 MIT，`dist/vendor/` 内第三方依赖保留原声明；字体各自遵循其开源许可。不复制不兼容来源的代码与素材。
 
 ### 6.5 v3 → v4 迁移映射
 
@@ -946,7 +946,7 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
 | 4 | 无分层 | 基础组件与角色卡/雷达图/数字键盘/波浪装饰/商城组件平级堆叠；`formisle/` 直接依赖全局类名 |
 | 5 | 无令牌约束机制 | 单个 1114 行 CSS、无构建、无 lint、无测试；demo 为单页陈列，无真实页面 |
 | 6 | 消费与治理缺失 | 无 npm/CDN/版本/变更说明；demo 页内样式写死裸值（`index.html` 的 `.swatch` 用 `#fff`）；只有单页陈列，无真实页面与交互流程 |
-| 7 | 许可冲突 | 已解决：全仓统一为 AGPL-3.0-only（LICENSE / NOTICE / package.json），第三方组件保留原许可声明 |
+| 7 | 许可冲突 | 已解决：全仓统一为 LiuFenCN NonCommercial Attribution License 1.0（LICENSE / LICENSE.zh-CN.md / COMMERCIAL.md / NOTICE / package.json），第三方组件保留原许可声明 |
 
 ## 附录 D：术语表
 

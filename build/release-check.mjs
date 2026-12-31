@@ -81,12 +81,18 @@ ok('自托管字体产物齐全（≥2 个 woff2）', fonts.length >= 2, fonts.j
 // 3. 许可与声明
 const licenseText = fs.readFileSync(path.join(ROOT, 'LICENSE'), 'utf8');
 const notice = fs.readFileSync(path.join(ROOT, 'NOTICE'), 'utf8');
-ok('LICENSE 为 AGPL-3.0 全文且 package.json 协议一致', pkg.license === 'AGPL-3.0-only' && /GNU AFFERO GENERAL PUBLIC LICENSE/.test(licenseText) && /Version 3/.test(licenseText));
+ok(
+  'LICENSE 为 LiuFenCN NonCommercial Attribution 1.0 且 package.json 协议一致',
+  pkg.license === 'LicenseRef-LiuFenCN-NonCommercial-1.0' &&
+    /LiuFenCN NonCommercial Attribution License 1\.0/.test(licenseText) &&
+    /PolyForm Noncommercial License 1\.0\.0/.test(licenseText) &&
+    existsNonEmpty('LICENSE.zh-CN.md') && existsNonEmpty('COMMERCIAL.md') && existsNonEmpty('LICENSE-CHANGE.md')
+);
 const noticeProblems = [];
-for (const kw of ['AGPL-3.0-only', 'Web Awesome', 'Lucide', 'SIL Open Font License']) {
+for (const kw of ['LiuFenCN NonCommercial Attribution License 1.0', 'Web Awesome', 'Lucide', 'SIL Open Font License']) {
   if (!notice.includes(kw)) noticeProblems.push(kw);
 }
-ok('NOTICE 保留 AGPL 与第三方许可声明', noticeProblems.length === 0, noticeProblems.join(', '));
+ok('NOTICE 保留新许可与第三方许可声明', noticeProblems.length === 0, noticeProblems.join(', '));
 
 console.log(`\n发布预检：通过 ${passed} 项，失败 ${failures.length} 项（版本 ${version}${tag ? '，tag ' + tag : ''}）`);
 if (failures.length) {

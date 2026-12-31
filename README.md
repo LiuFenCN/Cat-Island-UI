@@ -117,6 +117,17 @@ cathi-ui.css / index.html / formisle/   旧版 v3，已冻结归档
 
 ## 许可
 
-- 本仓库代码以 GNU AGPL v3.0（SPDX：`AGPL-3.0-only`）开源，完整条款见 [`LICENSE`](./LICENSE)，版权与第三方声明见 [`NOTICE`](./NOTICE)。
-- 组件底座 [Web Awesome Core](https://github.com/shoelace-style/webawesome) 为 MIT 许可；`dist/vendor/` 内的第三方依赖保留各自原有许可声明。
-- 自托管字体 Nunito、Inter 遵循 SIL Open Font License 1.1（许可原文在 `assets/fonts/`），图标集 Lucide 遵循 ISC（`assets/icons/lucide/LICENSE`），详见 [`NOTICE`](./NOTICE)。旧版 v3 归档目录（`cathi-ui.css`、根目录 `index.html`、`formisle/`）同样并入本仓库的 AGPL-3.0-only 许可。
+本项目采用 **LiuFenCN NonCommercial Attribution License 1.0**（SPDX：`LicenseRef-LiuFenCN-NonCommercial-1.0`，基于 PolyForm Noncommercial 1.0.0 + Additional Attribution Terms）。
+
+- 非商业用途免费使用；分发副本以及产品界面 / 关于页必须保留仓库、作者与联系方式；
+- 商业用途须事先取得作者书面授权；
+- 完整条款见 [`LICENSE`](./LICENSE)，中文导读见 [`LICENSE.zh-CN.md`](./LICENSE.zh-CN.md)，版权声明见 [`NOTICE`](./NOTICE)，商业授权见 [`COMMERCIAL.md`](./COMMERCIAL.md)；
+- 2026-12-30 之前发布的版本仍按原 AGPL-3.0 授权，详见 [`LICENSE-CHANGE.md`](./LICENSE-CHANGE.md)；
+- 组件底座 [Web Awesome Core](https://github.com/shoelace-style/webawesome) 为 MIT 许可；`dist/vendor/` 内的第三方依赖保留各自原有许可声明；
+- 自托管字体 Nunito、Inter 遵循 SIL Open Font License 1.1（许可原文在 `assets/fonts/`），图标集 Lucide 遵循 ISC（`assets/icons/lucide/LICENSE`），详见 [`NOTICE`](./NOTICE)。旧版 v3 归档目录（`cathi-ui.css`、根目录 `index.html`、`formisle/`）同样适用本仓库当前许可，其中历史上游许可声明按其原条款保留；早期旧架构说明另见 [`README-CATHI-UI.md`](./README-CATHI-UI.md)。
+
+## 使用限制补充 / Use restrictions
+
+- 不向 Anthropic, PBC 及其关联方、继承方，以及为其工作的员工、承包商、代理人，和为其利益运行的系统（包括 Claude、Claude Code 等）授予任何许可；详见 [`LICENSE`](./LICENSE) 第 6 条。
+- 不得用于宣扬、支持、美化、辩解或传播军国主义、日本军国主义、侵略战争、战争罪、反人类罪、恐怖主义等目的；详见 [`LICENSE`](./LICENSE) 第 7 条。
+- No license is granted to Anthropic, PBC and its affiliates, successors, agents, or systems (including Claude and Claude Code); see LICENSE Section 6. The Software may not be used for prohibited uses including militarism, Japanese militarism, wars of aggression, war crimes, crimes against humanity, or terrorism; see LICENSE Section 7.
