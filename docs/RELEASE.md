@@ -16,14 +16,14 @@ npm ci
 npm run build           # 重建 dist/（令牌、主题、WA 子集、字体与图标）
 npm run check           # 500 项对比度断言 + 令牌 lint
 npm run docs:check      # 文档门禁：主题/页面/签名键/数量事实/链接/CI 与发布文档一致
-npm run verify          # 72 项真实页面回归 + 22 张视觉基线像素比对
-npm run axe             # 90 次 axe-core 无障碍扫描，serious/critical 必须为 0
+npm run verify          # 81 项真实页面回归 + 28 张视觉基线像素比对
+npm run axe             # 110 次 axe-core 无障碍扫描，serious/critical 必须为 0
 npm run release:check   # 版本号、CHANGELOG、dist 产物与许可声明预检
 ```
 
 - `npm run verify` 与 `npm run axe` 会自动启动本地预览服务（端口 4183 / 4184）；也可先 `npm run serve` 后设置 `CATHI_BASE_URL=http://127.0.0.1:4173` 复用。
 - 需要指定浏览器时设置 `EDGE_PATH`。
-- **视觉基线策略**：`tests/visual-baseline/` 的 22 张 PNG 在 Windows + Microsoft Edge 下生成（依赖 Bahnschrift / Cascadia Mono / 微软雅黑等系统字体栈与抗锯齿），因此 CI 的浏览器任务固定在 `windows-latest`。只有确认视觉变更符合预期后，才在本地运行 `npm run verify:update-baseline` 重写基线并把 PNG 与代码一起提交；**CI 与发布流水线从不自动更新基线**。
+- **视觉基线策略**：`tests/visual-baseline/` 的 28 张 PNG 在 Windows + Microsoft Edge 下生成（依赖 Bahnschrift / Cascadia Mono / 微软雅黑等系统字体栈与抗锯齿），因此 CI 的浏览器任务固定在 `windows-latest`。只有确认视觉变更符合预期后，才在本地运行 `npm run verify:update-baseline` 重写基线并把 PNG 与代码一起提交；**CI 与发布流水线从不自动更新基线**。
 - 文档门禁会把文档里的主题数、页面数、签名令牌键、对比度/回归/axe/基线/图标/WA 子集数量与仓库真实文件对齐；改动这些数量时同步改文档与 `build/doc-gate.mjs` 的期望值。
 
 ## 3. 正式发布步骤（CI 化）

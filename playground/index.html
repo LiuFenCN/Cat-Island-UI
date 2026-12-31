@@ -28,9 +28,17 @@
   <body>
     <div class="pg-shell">
       <!-- 顶栏（品牌 / 页面导航 / 主题切换 / 明暗模式）由 shell.js 注入 -->
-      <main class="pg-main">
+      <main class="pg-main pg-main--index">
+        <div class="pg-index">
         <!-- Hero -->
         <section class="pg-hero" aria-labelledby="hero-title">
+          <div class="pg-hero-decor" aria-hidden="true">
+            <span class="pg-hero-shape pg-hero-shape--a"></span>
+            <span class="pg-hero-shape pg-hero-shape--b"></span>
+            <span class="pg-hero-shape pg-hero-shape--c"></span>
+            <span class="pg-hero-orbit"></span>
+            <span class="pg-hero-stripe"></span>
+          </div>
           <div class="pg-hero-copy">
             <div class="cathi-caption cathi-subtle">设计系统预览 · playground</div>
             <h1 id="hero-title" class="cathi-display pg-hero-title">一套标准，五种气质。</h1>
@@ -38,7 +46,7 @@
               组件来自 <strong>Web Awesome Core</strong>，外观由 <code>--cathi-*</code> 语义令牌与主题包决定。
               切换主题只改根属性，不重挂载组件、不刷新页面。
             </p>
-            <div class="cathi-cluster">
+            <div class="cathi-cluster pg-hero-actions">
               <wa-button variant="brand">开始使用</wa-button>
               <wa-button appearance="outlined">查看标准</wa-button>
               <wa-button appearance="plain">API 文档</wa-button>
@@ -52,7 +60,7 @@
         </section>
 
         <!-- 主题切换 -->
-        <section aria-labelledby="theme-heading">
+        <section class="pg-section pg-section--themes" aria-labelledby="theme-heading">
           <div class="pg-section-head">
             <h2 id="theme-heading" class="cathi-title">主题</h2>
             <span class="cathi-caption cathi-muted" id="themeState">当前：奶油手账 · 亮色</span>
@@ -92,7 +100,7 @@
         </section>
 
         <!-- 数据卡片 -->
-        <section class="pg-grid-4" aria-label="概览数据">
+        <section class="pg-section pg-section--stats pg-grid-4" aria-label="概览数据">
           <wa-card class="pg-stat">
             <div class="pg-stat-label cathi-label cathi-muted">本月活跃</div>
             <div class="pg-stat-value cathi-tabular">12,480</div>
@@ -116,7 +124,7 @@
         </section>
 
         <!-- 表单 + 组件 -->
-        <section class="pg-grid-2">
+        <section class="pg-section pg-section--work pg-grid-2">
           <wa-card>
             <div slot="header" class="pg-card-head">
               <div>
@@ -226,7 +234,7 @@
         </section>
 
         <!-- 表格 -->
-        <wa-card>
+        <wa-card class="pg-block pg-block--table">
           <div slot="header" class="pg-card-head">
             <div>
               <h3 class="cathi-title-sm">团队成员</h3>
@@ -288,7 +296,7 @@
         </wa-card>
 
         <!-- 标签页 -->
-        <wa-card>
+        <wa-card class="pg-block pg-block--tabs">
           <div slot="header" class="pg-card-head">
             <h3 class="cathi-title-sm">通知偏好</h3>
             <span class="cathi-caption cathi-muted">Tabs 来自 &lt;wa-tab-group&gt;</span>
@@ -341,6 +349,7 @@
         <footer class="pg-footer cathi-caption">
           Cat Island UI v4 · 主题 = 完整设计语言 · 组件底座 Web Awesome Core (MIT)
         </footer>
+        </div>
       </main>
     </div>
 

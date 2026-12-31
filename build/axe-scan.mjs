@@ -1,5 +1,5 @@
 // Cat Island UI · axe 无障碍自动扫描（零依赖 CDP + axe-core）
-// 覆盖：9 个真实页面 × 5 套主题 × 亮/暗（90 次扫描）
+// 覆盖：11 个真实页面 × 5 套主题 × 亮/暗（110 次扫描）
 // 门槛：serious / critical 违规为 0；minor / moderate 只汇报不拦门禁
 // 用法：npm run axe（可用 EDGE_PATH、CATHI_AXE_PORT、CATHI_BASE_URL、
 //       CATHI_AXE_PAGES=index,release CATHI_AXE_THEMES=cozy,rhine 做局部扫描）
@@ -26,6 +26,8 @@ const PAGES = [
   { id: 'table', file: 'table.html' },
   { id: 'dialog-flow', file: 'dialog-flow.html' },
   { id: 'release', file: 'release.html' },
+  { id: 'poster', file: 'poster.html' },
+  { id: 'game', file: 'game.html' },
 ];
 const THEMES = ['cozy', 'aqua', 'lumen', 'crisp', 'rhine'];
 const MODES = ['light', 'dark'];
@@ -152,7 +154,30 @@ async function waitReady() {
     throw new Error('页面未就绪：' + JSON.stringify(st));
   }
   await evaluate(`(window.CathiTheme ? CathiTheme.init() : Promise.resolve()).then(() => true)`, true);
-  await sleep(300);
+  // 冻结过渡与动画（含 Web Awesome 组件 shadow DOM），避免在主题/明暗切换的中间帧上做颜色对比度采样（工具层稳定性，不影响业务样式）
+  await evaluate(`(() => {
+    if (document.getElementById('cathi-axe-freeze')) return true;
+    const css = '*,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important;animation-delay:0ms!important;}';
+    const s = document.createElement('style');
+    s.id = 'cathi-axe-freeze';
+    s.textContent = css;
+    document.head.appendChild(s);
+    const seen = new Set();
+    const walk = (root) => {
+      if (!root || seen.has(root)) return;
+      seen.add(root);
+      if (root !== document && root.nodeType === 11) {
+        const inner = document.createElement('style');
+        inner.textContent = css;
+        root.appendChild(inner);
+      }
+      const els = root.querySelectorAll ? root.querySelectorAll('*') : [];
+      els.forEach((el) => { if (el.shadowRoot) walk(el.shadowRoot); });
+    };
+    walk(document);
+    return true;
+  })()`);
+  await sleep(250);
 }
 
 const report = {
@@ -177,7 +202,7 @@ try {
     for (const theme of themeList) {
       for (const mode of MODES) {
         await evaluate(`CathiTheme.set({ theme: ${JSON.stringify(theme)}, mode: ${JSON.stringify(mode)} })`, true);
-        await sleep(180);
+        await sleep(260);
         const res = await evaluate(`axe.run(document, { resultTypes: ['violations'] }).then((r) => r.violations.map((v) => ({
           id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl,
           nodes: v.nodes.slice(0, 8).map((n) => ({ target: n.target, html: (n.html || '').slice(0, 180), failureSummary: n.failureSummary }))

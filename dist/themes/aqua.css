@@ -122,6 +122,7 @@
   --cathi-surface-blur: 16px;
   --cathi-surface-texture: none;
 
+  --cathi-signature-layout: airy;
   --cathi-signature-panel-fill: color-mix(in srgb, var(--cathi-color-bg-surface) 80%, transparent);
   --cathi-signature-panel-clip: none;
   --cathi-signature-panel-mark: linear-gradient(180deg, color-mix(in srgb, var(--cathi-color-text-primary) 4%, transparent) 0, transparent 72px) 0 0 / 100% 100% no-repeat;
@@ -415,6 +416,7 @@
   --cathi-surface-blur: 16px;
   --cathi-surface-texture: none;
 
+  --cathi-signature-layout: airy;
   --cathi-signature-panel-fill: color-mix(in srgb, var(--cathi-color-bg-surface) 80%, transparent);
   --cathi-signature-panel-clip: none;
   --cathi-signature-panel-mark: linear-gradient(180deg, color-mix(in srgb, var(--cathi-color-text-primary) 4%, transparent) 0, transparent 72px) 0 0 / 100% 100% no-repeat;
@@ -709,6 +711,7 @@
     --cathi-surface-blur: 16px;
     --cathi-surface-texture: none;
 
+    --cathi-signature-layout: airy;
     --cathi-signature-panel-fill: color-mix(in srgb, var(--cathi-color-bg-surface) 80%, transparent);
     --cathi-signature-panel-clip: none;
     --cathi-signature-panel-mark: linear-gradient(180deg, color-mix(in srgb, var(--cathi-color-text-primary) 4%, transparent) 0, transparent 72px) 0 0 / 100% 100% no-repeat;

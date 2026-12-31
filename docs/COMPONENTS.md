@@ -209,9 +209,9 @@ WA 外观：`appearance="accent"`（默认实心）`| "filled"`（柔色填充�
 npm run build     # 生成 dist/（令牌、主题 CSS、tokens.json、vendor 子集、字体、图标精灵、拷贝 cathi.css/cathi.js）
 npm run assets    # 只重建字体与图标资源
 npm run check     # 对比度 500 项断言 + 令牌 lint（css/ 与 dist/themes/）
-npm run verify    # 真实页面回归（Edge/Chromium CDP，9 个页面，72 项；含五主题组件人格签名与 22 张视觉基线比对；可用 EDGE_PATH、CATHI_BASE_URL 覆盖）
+npm run verify    # 真实页面回归（Edge/Chromium CDP，11 个页面，81 项；含五主题组件人格签名、海报与游戏 UI 扩展样板与 28 张视觉基线比对；可用 EDGE_PATH、CATHI_BASE_URL 覆盖）
 npm run verify:update-baseline  # 确认视觉变更后重写 tests/visual-baseline/ 基线
-npm run axe       # axe-core 自动扫描（9 页面 × 5 主题 × 亮/暗 = 90 次，serious/critical 为 0 才通过；报告在 .trash_tmp/axe/report.json）
+npm run axe       # axe-core 自动扫描（11 页面 × 5 主题 × 亮/暗 = 110 次，serious/critical 为 0 才通过；报告在 .trash_tmp/axe/report.json）
 npm run serve     # 打开 http://127.0.0.1:4173/playground/
 ```
 
@@ -230,5 +230,6 @@ npm run serve     # 打开 http://127.0.0.1:4173/playground/
 | `playground/table.html` | 搜索、状态筛选、空态、排序、全选/行选、批量栏、刷新骨架屏、分页、添加成员抽屉、行内操作 `wa-select` |
 | `playground/dialog-flow.html` | 编辑弹窗校验/loading/焦点恢复、危险确认、抽屉、异步发布（loading → 失败 → 重试成功） |
 | `playground/release.html` | 发布流程：版本/通道/主题范围/发布说明校验、6 项质量门禁、确认弹窗与焦点恢复、步骤进度、模拟上传失败与重试、成功追加发布记录、重置流程 |
+| `playground/poster.html` | 海报扩展样板：五类独立版式——明星 2:3 人物封面、电影 3:4 院线定档、宣传 16:9 活动主视觉、商品 1:1 电商主图、通知公告 4:5 正式通告；各自构图，只吃语义令牌与主题人格签名（圆角/切角/纹理/显示字体/信号条随主题变化），支持亮暗与浏览器打印导出 |
 
 `playground/shell.js` 负责注入共享顶栏与主题下拉/明暗 chips；主题切换仍只走 `CathiTheme.set`。`build/verify-pages.mjs` 的截图输出在 `.trash_tmp/verify/`（已 gitignore），并通过 pixelmatch 与 `tests/visual-baseline/` 逐张比对；`build/axe-scan.mjs` 的扫描报告输出在 `.trash_tmp/axe/`（已 gitignore）。

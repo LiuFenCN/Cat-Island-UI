@@ -1,6 +1,6 @@
 # Cat Island UI 设计标准 v1
 
-> 状态：v1.3（2026-12-29 增补**文档门禁 `npm run docs:check`、发布预检 `npm run release:check`、`CHANGELOG.md`、`docs/RELEASE.md` 与 GitHub Actions CI/Release 流水线**；v1.2 增补 20 个 **组件人格签名令牌 `base.signature`** 与 `rhine` 工业档案风重做；v1 基准按 **B′ 方案**：组件底座 = Web Awesome Core）  
+> 状态：v1.4（2026-12-31 增补第 21 个签名令牌 **版式人格 `layout`**，五套主题 `journal/airy/expressive/blueprint/dossier` 驱动海报等版式在切主题时改变构图结构；v1.3（2026-12-29 增补**文档门禁 `npm run docs:check`、发布预检 `npm run release:check`、`CHANGELOG.md`、`docs/RELEASE.md` 与 GitHub Actions CI/Release 流水线**；v1.2 增补 20 个 **组件人格签名令牌 `base.signature`** 与 `rhine` 工业档案风重做；v1 基准按 **B′ 方案**：组件底座 = Web Awesome Core）  
 > 适用范围：Cat Island UI v4 及之后，所有使用本标准的软件、网站、桌面端、内部工具  
 > 效力：本标准是设计与实现的唯一依据。代码、令牌、演示页与本标准冲突时，改代码，不改本标准；要改标准先升版本。
 
@@ -107,7 +107,7 @@
 - [ ] 320px 宽、长文本、空态、加载态、错误态检查通过。
 - [ ] 表格用 `.cathi-table`；没有引用旧 v3 类名（`.cathi-btn` / `.cathi-root` 等）。
 
-**当前状态（重要）：** 截至本版，**Phase 2 与 Phase 3 的图标/字体、业务页面、莱茵主题、axe 自动扫描、视觉基线固化和发布流程页面已落地**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}/{theme.json,tokens.json}`、`build/`（含 `build-assets.mjs` 生成字体与图标精灵、`verify-pages.mjs`、`axe-scan.mjs`）、`dist/`（令牌 CSS、五套主题 CSS、索引、`tokens.json`、`cathi.css`、`cathi.js`、`cathi-fonts.css`、`fonts/*.woff2`、`cathi-icons.svg`、`vendor/` 41 组件子集）、`js/theme.js`、`playground/`（主题预览 + 组件 + 仪表盘 + 长表单 + 设置 + 登录 + 表格 + 弹窗流程 + 发布流程 9 个页面）、`tests/visual-baseline/`（22 张 PNG）与 `docs/COMPONENTS.md`。图标采用 Lucide（ISC）65 枚 SVG 合并为精灵，字体自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1，中文回退系统字体）；五套主题 × 亮/暗 500 项对比度断言与令牌 lint 均通过；`npm run verify` 通过 72 项真实页面自动化回归（含 22 张截图视觉基线比对、发布流程校验/失败重试/记录追加、五主题组件人格签名），`npm run axe` 完成 9 页 × 5 主题 × 亮/暗共 90 次扫描且 serious/critical 为 0。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可为 AGPL-3.0-only（`LICENSE` / `NOTICE` / `package.json`），Lucide 为 ISC，Nunito / Inter 为 OFL。v3 的 `cathi-ui.css` 与 `index.html` 已冻结，不得在新项目中使用。
+**当前状态（重要）：** 截至本版，**Phase 2 与 Phase 3 的图标/字体、业务页面、莱茵主题、axe 自动扫描、视觉基线固化和发布流程页面已落地**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}/{theme.json,tokens.json}`、`build/`（含 `build-assets.mjs` 生成字体与图标精灵、`verify-pages.mjs`、`axe-scan.mjs`）、`dist/`（令牌 CSS、五套主题 CSS、索引、`tokens.json`、`cathi.css`、`cathi.js`、`cathi-fonts.css`、`fonts/*.woff2`、`cathi-icons.svg`、`vendor/` 41 组件子集）、`js/theme.js`、`playground/`（主题预览 + 组件 + 仪表盘 + 长表单 + 设置 + 登录 + 表格 + 弹窗流程 + 发布流程 + 海报扩展样板 + 游戏 UI 扩展样板 11 个页面）、`tests/visual-baseline/`（28 张 PNG）与 `docs/COMPONENTS.md`。图标采用 Lucide（ISC）65 枚 SVG 合并为精灵，字体自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1，中文回退系统字体）；五套主题 × 亮/暗 500 项对比度断言与令牌 lint 均通过；`npm run verify` 通过 81 项真实页面自动化回归（含 28 张截图视觉基线比对、发布流程校验/失败重试/记录追加、海报扩展样板五类独立版式与五主题人格校验、游戏 UI 五主题版式人格与交互校验、五主题组件人格签名），`npm run axe` 完成 11 页 × 5 主题 × 亮/暗共 110 次扫描且 serious/critical 为 0。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可为 AGPL-3.0-only（`LICENSE` / `NOTICE` / `package.json`），Lucide 为 ISC，Nunito / Inter 为 OFL。v3 的 `cathi-ui.css` 与 `index.html` 已冻结，不得在新项目中使用。
 
 ---
 
@@ -272,6 +272,7 @@ CSS 变量：`--cathi-{组}-{角色}[-{状态}|-{强调}]`，全小写连字符�
 
 | 令牌（`--cathi-signature-*`） | 缺省 | 作用 |
 |-------------------------------|------|------|
+| `layout` | `journal` | 版式人格：`journal` 手账拼贴 / `airy` 极简留白 / `expressive` 大色块叠压 / `blueprint` 工程图纸 / `dossier` 工业档案；由页面通过 `@container style(--cathi-signature-layout: ...)` 消费，切换主题即切换构图结构 |
 | `panel-fill` / `panel-clip` / `panel-mark` | `bg-surface` / `none` / `none` | `wa-card`（默认 `outlined`）与 `.cathi-table-wrap` 的面板底色、切角多边形、角标/纹理背景层 |
 | `panel-border-width` / `panel-shadow` | 发丝线 / `none` | 面板边框宽度、切角面板外投影（`filter: drop-shadow(...)` 跟随切角并保持硬边） |
 | `button-mark` / `button-shadow` | `none` / `none` | 非 `plain` 按钮 `::part(base)` 的纹理与内描边/硬投影（常态） |
@@ -434,7 +435,7 @@ document.addEventListener('cathi:themechange', (e) => console.log(e.detail));
 | **typography** | 字体族、字重档、字距、大小写 | `neutral` / `strong` / `round` / `editorial` | `font-*` + 文字角色 `weight/tracking/case` |
 | **motion** | 时长与缓动曲线 | `brisk` / `standard` / `playful` | `duration-*`、`ease-*` |
 | **surface** | 表面材质：纯色、纸纹、点阵、玻璃 | `solid` / `paper` / `dot` / `glass` | `surface-texture`、`surface-blur`、`surface-alpha` |
-| **signature（组件人格）** | 组件本体的装饰签名：面板纹理/切角/角标、按钮纹理与按压、表单强调条、徽章大小写、标题信号条 | 见 2.3 表；五套主题各自完整配置 | `base.signature.*`（可选，跨轴补充，不改变结构与行为） |
+| **signature（组件人格）** | 组件本体的装饰签名：版式人格（`journal/airy/expressive/blueprint/dossier`）、面板纹理/切角/角标、按钮纹理与按压、表单强调条、徽章大小写、标题信号条 | 见 2.3 表；五套主题各自完整配置 | `base.signature.*`（可选，跨轴补充，不改变结构与行为） |
 
 **参考档位速查：**
 
@@ -500,7 +501,7 @@ v1 规划槽位（**Phase 1 尚未启用**：现有五套主题 `theme.json` 的
 | typography | round：Nunito + 中文栈 | neutral：系统字体栈 | strong：Inter / Roboto 栈 | compact：Segoe UI 栈 | industrial：Bahnschrift/DIN 900 展示 + 中文黑体正文 + Cascadia Mono 等宽微字（caption/label 大写宽字距） |
 | motion | playful：140/220/360ms | soft：轻柔缓动 | standard：Material 式缓动 | brisk：100/150/220/320ms | brisk：90/150/230/340ms，无回弹硬切缓动 |
 | surface | paper：极淡点阵纸纹 | blur 16px 轻材质 | solid / 柔色容器 | solid + 清晰描边 | dot-grain：5~6px 点阵颗粒（亮色墨点 / 暗色酸橙微点） |
-| signature（组件人格） | 顶部手账胶带条 + 面板点阵；按钮顶部 2px 高光 + 底部内阴影 + 按压缩放 | 半透明毛玻璃卡片（blur 16px）+ 顶部 72px 柔光；按钮 1px 高光 + 轻位移 | 紫调 tonal 面板 + 右上角径向光晕；按钮无纹理、按压缩放 | 面板左上 30px 信号蓝细条；按钮底部 2px 强调线 + 1px 内描边 | 2px 墨线切角面板 + 12px 切角 + 橙色角标 + 4px 硬投影；按钮 2px 内描边 + 4px 硬投影（hover 位移 -2px 阴影增至 6px、active 压回 1px）+ 大写宽字距；表单 4px 橙/酸橙左强调条 + 2px 边框；徽章等宽大写；标题 6px 酸橙信号条 |
+| signature（组件人格） | 手账拼贴版式（胶带/贴纸/居中堆叠）+ 顶部手账胶带条 + 面板点阵；按钮顶部 2px 高光 + 底部内阴影 + 按压缩放 | 极简留白版式（细线/空心圆/左对齐）+ 半透明毛玻璃卡片（blur 16px）+ 顶部 72px 柔光；按钮 1px 高光 + 轻位移 | 大色块叠压版式（巨型圆盘/超大标题/通栏色条）+ 紫调 tonal 面板 + 右上角径向光晕；按钮无纹理、按压缩放 | 工程图纸版式（网格底纹/双栏规格/描边框）+ 面板左上 30px 信号蓝细条；按钮底部 2px 强调线 + 1px 内描边 | 工业档案版式（满版分栏/硬边色块/信息条/方章）+ 2px 墨线切角面板 + 12px 切角 + 橙色角标 + 4px 硬投影；按钮 2px 内描边 + 4px 硬投影（hover 位移 -2px 阴影增至 6px、active 压回 1px）+ 大写宽字距；表单 4px 橙/酸橙左强调条 + 2px 边框；徽章等宽大写；标题 6px 酸橙信号条 |
 | 典型感受 | 手账、贴纸、柔软 | 清透、系统原生感 | 明快、层次鲜明 | 终端、仪表、克制 | 技术档案、实验终端、工业协议感 |
 
 同一个 `<wa-button>` 在五套主题下：结构、状态、键盘、无障碍完全一致；高度随 density 变（40 / 40 / 40 / 36 / 40），圆角随 shape 变（12 / 10 / 18 / 6 / 0），配色/描边/阴影/字体/动效随各轴变，**装饰签名随 `base.signature` 变**（例如莱茵的 2px 墨线切角卡片、硬投影按钮、等宽元信息与酸橙信号条，cozy 的手账胶带条与按压反馈）。这就是"主题 = 完整设计语言"的落地方式。`aurora` 玻璃主题作为未来候选，尚未制作。
@@ -658,7 +659,7 @@ v3 里的角色卡、雷达图、数字键盘、关系条、便签、Ribbon、�
 | Font 资源 | `dist/cathi-fonts.css` 自托管 Nunito / Inter 拉丁子集（SIL OFL 1.1），中文回退系统字体 | Phase 3 已落地并纳入回归 |
 | 复杂表单 Field 包装 | WA 表单组件自带 `label` / `hint` / 校验消息；跨字段布局用 `app-*` 组合 `.cathi-stack` | 用 WA 内置即可 |
 
-**Phase 2/3 已完成**：真实页面 9 个（`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html`）、41 个 WA 组件子集、表格与空态公版样式、图标/字体自托管、五套主题（含 `rhine`）、`npm run verify` 72 项自动化回归（含五主题组件人格签名与 22 张视觉基线）、`npm run axe` 90 次无障碍扫描。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可：AGPL-3.0-only。
+**Phase 2/3 已完成**：真实页面 11 个（`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html`、`poster.html`、`game.html`）、41 个 WA 组件子集、表格与空态公版样式、图标/字体自托管、五套主题（含 `rhine`）、`npm run verify` 81 项自动化回归（含五主题组件人格签名与 28 张视觉基线）、`npm run axe` 110 次无障碍扫描。**Phase 3 仍待做**：文档门禁与正式发布流程（CI 化）。许可：AGPL-3.0-only。
 
 ### 5.3 交互组件八态标准
 
@@ -796,7 +797,7 @@ Cat-Island-UI/
   cathi-ui.css / index.html / formisle/   # 旧版 v3，已冻结归档
 ```
 
-Phase 2/3 已完成：`build/verify-pages.mjs`（Edge/Chromium CDP 真实页面回归 + 截图 + `tests/visual-baseline/` 基线比对）、`build/axe-scan.mjs`（axe-core 90 次扫描，serious/critical 为 0）与 `assets/`（Lucide 图标、Nunito/Inter 字体及许可）。仍**尚未建立**：`docs` 的组件单页示例、`gpui/` 适配层、`domains/formisle/` 迁移、v3 移入 `ARCHIVE-v3/`、CI 化文档门禁与正式发布流程。
+Phase 2/3 已完成：`build/verify-pages.mjs`（Edge/Chromium CDP 真实页面回归 + 截图 + `tests/visual-baseline/` 基线比对）、`build/axe-scan.mjs`（axe-core 110 次扫描，serious/critical 为 0）与 `assets/`（Lucide 图标、Nunito/Inter 字体及许可）。仍**尚未建立**：`docs` 的组件单页示例、`gpui/` 适配层、`domains/formisle/` 迁移、v3 移入 `ARCHIVE-v3/`、CI 化文档门禁与正式发布流程。
 
 ### 6.2 构建与接入
 
@@ -846,9 +847,9 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
 2. **对比度矩阵**：每套主题 × 亮/暗 50 项断言（5×2×50=500 项），全部通过才算过。
 3. **令牌 lint**（`build/lint-tokens.mjs`）：检查 `css/*.css` 与 `dist/themes/*.css`——禁止 `#hex`、`rgb()/hsl()`、颜色关键字、`!important`、按主题名覆盖（`[data-cathi-theme=...] wa-*` / `.theme-*` 覆盖）、裸 px（白名单：`0`、`1px`、`100%`、视口单位、媒体查询断点）、写死圆角/阴影/时长/z-index、未登记令牌；`dist/themes/*.css` 只允许输出 CSS 变量（与 `:root` 选择器）。
 4. **构建验证**：`npm run build` 重新生成 `dist/` 全部产物并通过 `build-vendor.mjs` 打包 WA 子集；CI 在 `dist/` 已跟踪时用 `git diff --exit-code -- dist` 确认产物与源码同步。
-5. **页面回归与组件签名断言**：`npm run verify`（Edge/Chromium CDP，72 项，含五主题组件人格签名检查：五套主题的面板背景/按钮纹理/元信息字体互不相同，莱茵启用切角、等宽字体与 6px 标题信号条；其余四主题标题信号条为 0px），并对 22 张截图与 `tests/visual-baseline/` 做像素比对（确认视觉变更后用 `npm run verify:update-baseline` 重写基线；基线在 Windows + Edge 下生成，CI 浏览器任务固定 `windows-latest`）。
-6. **a11y 自动扫描**：`npm run axe`（`build/axe-scan.mjs`，CDP + axe-core）：9 个真实页面 × 5 主题 × 亮/暗共 90 次，serious/critical 违规为 0 才通过，报告写入 `.trash_tmp/axe/report.json`。
-7. **文档门禁**：`npm run docs:check`（`build/doc-gate.mjs`）：必备文档与本地 Markdown 链接可达；主题清单（5 套 × 7 轴）、9 个页面（playground ↔ 回归 ↔ axe ↔ 文档）、20 个签名令牌键与标准一致；500/72/90/22/65/41 等数量事实与仓库真实文件一致；拦截旧莱茵配色与旧 4px 信号条描述；校验 CI/Release 工作流与发布文档关键词齐全。
+5. **页面回归与组件签名断言**：`npm run verify`（Edge/Chromium CDP，81 项，含五主题组件人格签名检查：五套主题的面板背景/按钮纹理/元信息字体互不相同，莱茵启用切角、等宽字体与 6px 标题信号条；其余四主题标题信号条为 0px；海报样板与游戏 UI 样板另断言五套主题的 `--cathi-signature-layout` 与版式结构（grid/columns/display/position/圆角/切角）互不相同），并对 28 张截图与 `tests/visual-baseline/` 做像素比对（确认视觉变更后用 `npm run verify:update-baseline` 重写基线；基线在 Windows + Edge 下生成，CI 浏览器任务固定 `windows-latest`）。
+6. **a11y 自动扫描**：`npm run axe`（`build/axe-scan.mjs`，CDP + axe-core）：11 个真实页面 × 5 主题 × 亮/暗共 110 次，serious/critical 违规为 0 才通过，报告写入 `.trash_tmp/axe/report.json`。
+7. **文档门禁**：`npm run docs:check`（`build/doc-gate.mjs`）：必备文档与本地 Markdown 链接可达；主题清单（5 套 × 7 轴）、11 个页面（playground ↔ 回归 ↔ axe ↔ 文档）、21 个签名令牌键与标准一致；500/81/110/28/65/41 等数量事实与仓库真实文件一致；拦截旧莱茵配色与旧 4px 信号条描述；校验 CI/Release 工作流与发布文档关键词齐全。
 8. **发布预检与 CI 化发布流程**：`npm run release:check`（`build/release-check.mjs`）校验 `package.json` 版本号、`CHANGELOG.md` 当前版本条目、`dist/` 产物与 AGPL/第三方许可声明，`--tag vX.Y.Z` 校验 tag 与版本一致、`--notes` 提取 Release Notes；`.github/workflows/ci.yml`（`quality`：`npm ci` → `build` → `check` → `docs:check`；`browser`（windows-latest）：`verify` → `axe`，失败上传 `.trash_tmp/` 诊断）；`.github/workflows/release.yml`（`v*` tag 触发，复用 `ci.yml` 门禁后预检、打包 `cat-island-ui-v<version>.tar.gz` 与 `sha256`、`gh release create --verify-tag`）。完整步骤见 `docs/RELEASE.md`；`playground/release.html` 仍只是业务演示页，不代表真实发布流水线。
 
 **仍需补齐（人工验收/后续阶段）**：
@@ -862,6 +863,7 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
   - **v1.1（2026-12-29）**：新增可选 `base.signature`（14 个组件人格签名令牌）与 `typography.font-meta`；登记 `wa-button` / `wa-input` / `wa-select` / `wa-textarea` 的公版 `::part()` 规则；`wa-card` 默认 `outlined` 与 `.cathi-table-wrap` 消费面板签名；页面回归增至 72 项并接入 22 张视觉基线；新增 `npm run axe`（90 次扫描）与发布流程页 `playground/release.html`。
 - **v1.2（2026-12-29）**：`base.signature` 扩至 20 个可选键（面板边框宽度与外投影 `panel-border-width`/`panel-shadow`、按钮悬停/按压投影 `button-shadow-hover`/`button-shadow-active`、表单边框宽度 `field-border-width`、标题信号条颜色 `heading-color`）；登记 `wa-button::part(base)` 的 `:hover`/`:active` 投影规则；`rhine` 主题按工业档案/实验终端方向重做（暖纸 `#f2efe6` / 深夜墨绿 `#0d120c`、信号橙 `#ec5810` / 酸橙绿 `#c7f266`、0 圆角+12px 切角、2px 墨线、4px 硬投影、点阵颗粒、Bahnschrift 900 展示 + Cascadia Mono 微字），五主题签名回归断言同步更新（莱茵标题信号条 6px），22 张视觉基线重生成。
 - **v1.3（2026-12-29）**：新增文档门禁 `npm run docs:check`（`build/doc-gate.mjs`）与发布预检 `npm run release:check`（`build/release-check.mjs`）；新增 `CHANGELOG.md`、`docs/RELEASE.md`、`.github/workflows/ci.yml`（quality + windows-latest 浏览器任务）与 `.github/workflows/release.yml`（`v*` tag 触发，复用 CI 门禁后校验版本、打包归档与 sha256 并创建 GitHub Release）；`package.json` 增加 `docs:check` / `release:check` 脚本；修复质量门禁中莱茵标题信号条旧 4px 描述为 6px。
+- **v1.4（2026-12-31）**：`base.signature` 增至 21 个可选键，新增 `layout` 版式人格（cozy=`journal`、aqua=`airy`、lumen=`expressive`、crisp=`blueprint`、rhine=`dossier`）；`playground/poster.html` 五类海报在五套主题下通过 `@container style(--cathi-signature-layout: ...)` 切换构图骨架（手账拼贴 / 极简留白 / 大色块叠压 / 工程图纸 / 工业档案），切换主题不再只换颜色与圆角；回归新增五主题版式结构差异断言，海报视觉基线与移动端排布同步更新。
 - **组件底座**：`@awesome.me/webawesome` 3.x（MIT），升级前先跑 `npm run build && npm run check` 并在 `playground/` 回归；主题桥接所用 `--wa-*` 变量名以该版本为准。
 - **组件成熟度**：WA 组件跟随上游；本仓库的 `app-*` 业务组件与公版补充类为 `experimental`（API 可变）→ 回仓登记进 `docs/COMPONENTS.md` 后为 `stable` → `deprecated` 至少保留一个小版本。
 - **v3 冻结**：`cathi-ui.css` 与旧 `index.html` 不再加功能，只修严重安全问题；新项目禁止引用。
@@ -893,7 +895,7 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
 |------|------|------|
 | **Phase 0 标准冻结** | 本文件评审、确定 B′ 方案（Web Awesome Core + 主题层）与主题方向 | ✅ 已认可（2026-12-29） |
 | **Phase 1 令牌与主题引擎** | `tokens/`、`themes/{cozy,aqua,lumen,crisp,rhine}`、构建脚本、500 项对比度断言与令牌 lint、`dist/`、`js/theme.js`、`css/cathi.css`、`playground/` 主题预览、`docs/COMPONENTS.md`、AGENTS/README/标准/对标文档更新 | ✅ 已落地（预览经真实浏览器验证五主题亮/暗、移动端、弹窗、主题持久化/系统模式/未知主题回退；`rhine` 为后续新增） |
-| **Phase 2 真实页面与组件扩展** | 设置页/登录页/列表表格页/弹窗流程四类页面验收；按需导入并验收更多 WA 组件；EmptyState 等缺失组件公版化；图标与字体自托管；仪表盘/长表单/发布流程页面；组件人格签名令牌；`npm run verify` 72 项自动化回归；axe 90 次扫描；22 张视觉基线固化；文档门禁与 CI 化正式发布流程 | ✅ 已落地（Phase 3 剩余项已全部补齐） |
+| **Phase 2 真实页面与组件扩展** | 设置页/登录页/列表表格页/弹窗流程四类页面验收；按需导入并验收更多 WA 组件；EmptyState 等缺失组件公版化；图标与字体自托管；仪表盘/长表单/发布流程页面；组件人格签名令牌；`npm run verify` 81 项自动化回归；axe 110 次扫描；28 张视觉基线固化；文档门禁与 CI 化正式发布流程 | ✅ 已落地（Phase 3 剩余项已全部补齐） |
 | **Phase 3 真实产品试点** | 接入一个真实项目（网站或软件），按问题修订标准到 v1.3 | ⏳ 待开始 |
 | **Phase 4 其他架构** | GPUI/cpui 读取 `dist/tokens.json` 的结构体生成 + 按真实需求移植组件 | ⏳ 有真实项目再做 |
 | **Phase 5 收尾** | 主题槽位（如需结构变体）、`formisle` 迁移、v3 移入 `ARCHIVE-v3/`、键盘 e2e 补全（发布门禁与变更说明已在 Phase 2 落地） | ⏳ 待开始 |
@@ -929,7 +931,7 @@ GPUI/cpui 接入（未来，有项目需求时再落地）：不新增生成器�
 - [ ] typography：8 个文字角色在亮/暗、卡片/页面底色上均可读；中文与数字混排正常；表格数字对齐（`.cathi-tabular`）。
 - [ ] motion：按快/常/慢检查进入/离开/悬停；开启"减少动态效果"后无位移无循环。
 - [ ] surface：纹理/玻璃不影响文字对比度；关闭模糊（不支持时）仍有可读降级。
-- [ ] playground 五主题各亮/暗截图；9 个真实页面（含仪表盘、长表单、发布流程）均纳入 `npm run verify` 截图与 `tests/visual-baseline/` 基线；字体加载与 Lucide 图标精灵可用；`npm run axe` 无 serious/critical。
+- [ ] playground 五主题各亮/暗截图；11 个真实页面（含仪表盘、长表单、发布流程、海报扩展样板、游戏 UI 扩展样板）均纳入 `npm run verify` 截图与 `tests/visual-baseline/` 基线；字体加载与 Lucide 图标精灵可用；`npm run axe` 无 serious/critical。
 - [ ] 长文本、320px 宽、200% 缩放、触屏 44px 点击区检查通过。
 - [ ] 至少一个 2 倍时长停留确认无闪烁、无 FOUC、无焦点丢失（含首屏防闪烁脚本回写主题 `<link>`）。
 - [ ] 与另外四套主题并排看：明显是"另一个 UI"，但组件行为、状态、无障碍完全一致。

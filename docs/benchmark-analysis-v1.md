@@ -18,7 +18,7 @@
 - **为什么是 Web Awesome Core**：MIT 许可、活跃维护（Shoelace 继任者）、原生 Web Components 跨框架零封装、主题通过 `--wa-*` CSS 变量与 `::part()` 暴露、组件覆盖广（70+，含 dialog/drawer/dropdown/popover/tooltip/tabs/toast/表单全套）；相比停更的 Fluent Web Components、维护弱的 Material Web、已进入 sunset 的 Shoelace，以及绑定 React/Tailwind 的 shadcn/Radix，最符合「一次开发、跨框架共享、可整套换肤」。
 - **不选的路**：自研全部组件（设计与维护风险大）、shadcn（绑定 React+Tailwind，换主题仅色板）、直接引入 Material Web / Fluent UI 组件（各自锁定风格且拖入第二套库）。
 - **落地方式**：`themes/<id>/tokens.json` 的真源令牌 → `build/build-tokens.mjs` 生成每套主题 CSS（亮/暗色板 + 把 `--cathi-*` 映射到 `--wa-color-*`、`--wa-form-control-*`、`--wa-font-*`、`--wa-space-*`、`--wa-border-radius-*`、`--wa-shadow-*`、`--wa-focus-ring-*`、`--wa-transition-*` 等）；`dist/cathi.js`（`CathiTheme`）负责根属性切换与主题 CSS 按需注入；`dist/vendor/webawesome.{js,css}` 用 esbuild 打包 41 个常用组件子集（零构建可用），有构建工具的业务项目按需 `import '@awesome.me/webawesome/dist/components/<tag>/<tag>.js'`。
-- **已交付并验证**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}`（各亮/暗，54 色角色 + 4 阴影 + surface 覆盖）、`build/`（build-tokens / build-vendor / build-assets / check-contrast / lint-tokens / serve / verify-pages / axe-scan）、`dist/`（含 41 组件 WA 子集、自托管字体与 Lucide 图标精灵）、`css/cathi.css`（基础排版、8 文字角色、布局工具、WA 精修、`.cathi-table`、`.cathi-empty`、`.cathi-icon`）、`css/cathi-fonts.css`、`js/theme.js`、`playground/`（9 个预览与真实页面）、`tests/visual-baseline/`（22 张基线）、`docs/COMPONENTS.md`、`AGENTS.md`、`README.md` 与本文件。`npm run build`、`npm run check`（500 项对比度断言 + lint）通过；`npm run verify` 通过 72 项 Edge/Chromium CDP 真实页面回归（主题切换、390px/320px 布局、表单/弹窗/表格/仪表盘/长表单/发布流程、字体与图标资源、莱茵主题亮/暗、五主题组件人格签名、22 张截图视觉基线比对）；`npm run axe` 完成 90 次扫描且 serious/critical 为 0。
+- **已交付并验证**：`tokens/`（schema + primitives）、`themes/{cozy,aqua,lumen,crisp,rhine}`（各亮/暗，54 色角色 + 4 阴影 + surface 覆盖）、`build/`（build-tokens / build-vendor / build-assets / check-contrast / lint-tokens / serve / verify-pages / axe-scan）、`dist/`（含 41 组件 WA 子集、自托管字体与 Lucide 图标精灵）、`css/cathi.css`（基础排版、8 文字角色、布局工具、WA 精修、`.cathi-table`、`.cathi-empty`、`.cathi-icon`）、`css/cathi-fonts.css`、`js/theme.js`、`playground/`（11 个预览与真实页面，含海报与游戏 UI 扩展样板）、`tests/visual-baseline/`（28 张基线）、`docs/COMPONENTS.md`、`AGENTS.md`、`README.md` 与本文件。`npm run build`、`npm run check`（500 项对比度断言 + lint）通过；`npm run verify` 通过 81 项 Edge/Chromium CDP 真实页面回归（主题切换、390px/320px 布局、表单/弹窗/表格/仪表盘/长表单/发布流程、海报扩展样板、游戏 UI 扩展样板、字体与图标资源、莱茵主题亮/暗、五主题组件人格签名、28 张截图视觉基线比对）；`npm run axe` 完成 110 次扫描且 serious/critical 为 0。
 - **已完成**：图标 Lucide（ISC，65 枚合并为 `dist/cathi-icons.svg`）与字体 Nunito / Inter 拉丁子集自托管（OFL）；仪表盘、长表单与发布流程三个业务场景页面及回归；axe 扫描与视觉基线固化（`tests/visual-baseline/`）。
 - **仍待办**：文档门禁与 CI 化正式发布流程。许可已拍板为 AGPL-3.0-only。
 
@@ -259,10 +259,10 @@
 |---|----|------|--------------------|
 | D1 | 组件手册 | `docs/COMPONENTS.md`：WA 组件导入方式、变体/外观/尺寸映射、表单与校验、导航浮层、WA 缺失项、`app-*` 约定与踩坑（裸 `<button>` 被 WA native 层固定高度/nowrap、`wa-textarea` 用 `value` 属性等） | ✅ 已完成（针对 WA，不是按旧 P0 类名手册） |
 | D2 | 组件陈列 / 主题预览 | `playground/index.html`：Hero、统计卡、表单卡、按钮矩阵、Callout/Badge/Tag、`.cathi-table`、Dropdown、Dialog、Tab 通知偏好、五主题切换卡片与亮/暗/跟随系统 chip | ✅ 主题预览页已完成；另有 `playground/components.html`（24 个扩展组件验收）、`playground/dashboard.html`、`playground/form-long.html` |
-| D3 | 真实页面 | 设置页、登录页、列表/表格页、弹窗流程、仪表盘、长表单、发布流程 | ✅ 已完成 9 页：`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html` |
+| D3 | 真实页面 | 设置页、登录页、列表/表格页、弹窗流程、仪表盘、长表单、发布流程 | ✅ 已完成 11 页：`index.html`、`components.html`、`dashboard.html`、`form-long.html`、`settings.html`、`login.html`、`table.html`、`dialog-flow.html`、`release.html`、`poster.html`、`game.html` |
 | D4 | 令牌 lint | `build/lint-tokens.mjs`：检查 `css/*.css` 与 `dist/themes/*.css` 的写死颜色/裸 px/`!important`/主题名覆盖/未登记令牌；`dist/themes` 只许输出变量 | ✅ 已完成并接入 `npm run check` |
-| D5 | 无障碍与键盘脚本 | axe（CDP）遍历真实页面；Dialog/Menu/Select/Tabs 键盘脚本 | ✅ `npm run axe`（`build/axe-scan.mjs`）覆盖 9 页 × 5 主题 × 亮/暗共 90 次，serious/critical 为 0；CDP 回归覆盖 Dialog/Drawer 焦点恢复、Esc 关闭、表单校验；更完整的键盘 e2e 脚本仍待补 |
-| D6 | 视觉基线 | 组件 × 状态 × 主题 × 模式截图 | ✅ `npm run verify` 输出 22 张页面/主题/移动端截图并与 `tests/visual-baseline/` 像素比对；`npm run verify:update-baseline` 更新基线 |
+| D5 | 无障碍与键盘脚本 | axe（CDP）遍历真实页面；Dialog/Menu/Select/Tabs 键盘脚本 | ✅ `npm run axe`（`build/axe-scan.mjs`）覆盖 11 页 × 5 主题 × 亮/暗共 110 次，serious/critical 为 0；CDP 回归覆盖 Dialog/Drawer 焦点恢复、Esc 关闭、表单校验；更完整的键盘 e2e 脚本仍待补 |
+| D6 | 视觉基线 | 组件 × 状态 × 主题 × 模式截图 | ✅ `npm run verify` 输出 28 张页面/主题/移动端截图并与 `tests/visual-baseline/` 像素比对；`npm run verify:update-baseline` 更新基线 |
 
 ### 4.5 首版不做（P1/后续，明确边界）
 

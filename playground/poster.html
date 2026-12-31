@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>海报模板 · Cat Island UI</title>
+    <meta
+      name="description"
+      content="Cat Island UI 海报扩展样板：明星、电影、商品、宣传、通知公告五类独立版式，共用一套语义令牌，切换五套主题与亮暗模式即呈现五种设计语言。"
+    />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main">
+        <div class="pg-page-head">
+          <div class="pg-page-head-copy">
+            <div class="cathi-caption cathi-subtle">扩展样板 · poster</div>
+            <h1 class="cathi-heading">海报模板：五类版式，一套令牌</h1>
+            <p class="cathi-body cathi-muted">
+              明星、电影、商品、宣传、通知公告各自独立构图，画幅从 2:3 到 16:9 不等；
+              全部只引用语义令牌与主题人格签名，切换主题只换设计语言，不改任何版式骨架。
+            </p>
+          </div>
+          <div class="cathi-cluster pg-poster-print-hide">
+            <wa-badge variant="brand">5 类版式</wa-badge>
+            <wa-badge>5 套主题</wa-badge>
+            <wa-badge>当前主题：<span id="posterThemeName">奶油手账</span></wa-badge>
+            <wa-button id="posterPrint" variant="brand">
+              <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#download"></use></svg>
+              打印 / 导出 PDF
+            </wa-button>
+          </div>
+        </div>
+
+        <section aria-labelledby="posterGalleryHeading" class="pg-poster-gallery-section">
+          <div class="pg-section-head">
+            <h2 id="posterGalleryHeading" class="cathi-title">五类海报版式</h2>
+            <span class="cathi-caption cathi-muted">每种版式单独构图：人物封面、院线定档、电商主图、活动主视觉、正式通告</span>
+          </div>
+
+          <div class="pg-poster-gallery">
+            <!-- 1. 明星海报 · 2:3 人物封面 -->
+            <article class="pg-poster-card" aria-labelledby="posterIdolCaption">
+              <div class="pg-poster-frame">
+                <div class="pg-poster pg-poster--idol" id="posterIdol" data-poster-type="idol">
+                  <span class="pg-idol-glow" aria-hidden="true"></span>
+                  <span class="pg-idol-beam pg-idol-beam--a" aria-hidden="true"></span>
+                  <span class="pg-idol-beam pg-idol-beam--b" aria-hidden="true"></span>
+                  <span class="pg-idol-vertical" aria-hidden="true">ISLAND OBSERVATORY · NO.12</span>
+
+                  <div class="pg-poster-body pg-idol-body">
+                    <div class="pg-idol-top">
+                      <span class="pg-idol-mag">CAT ISLAND WEEKLY</span>
+                      <span class="pg-idol-issue">NO.12 / 2026</span>
+                    </div>
+
+                    <div class="pg-idol-figure" aria-hidden="true">
+                      <span class="pg-idol-halo"></span>
+                      <span class="pg-idol-head"></span>
+                      <span class="pg-idol-neck"></span>
+                      <span class="pg-idol-shoulder"></span>
+                    </div>
+
+                    <div class="pg-idol-copy">
+                      <p class="pg-idol-kicker">封面人物 · WINTER SPECIAL</p>
+                      <h3 class="pg-idol-name">林晚<span>LIN WAN</span></h3>
+                      <blockquote class="pg-idol-quote">“把每一次出场，<br />都活成自己的主场。”</blockquote>
+                    </div>
+
+                    <div class="pg-idol-foot">
+                      <span>独家专访 · 2026 冬季刊</span>
+                      <span>巡演 · 新专辑 · 幕后手记</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pg-poster-caption" id="posterIdolCaption">
+                <strong>明星海报 · 2:3 人物封面</strong>
+                <span>暗场聚光、人物剪影与超大姓名压在画面下缘，时尚刊物封面式构图</span>
+              </div>
+            </article>
+
+            <!-- 2. 电影海报 · 3:4 院线定档 -->
+            <article class="pg-poster-card" aria-labelledby="posterMovieCaption">
+              <div class="pg-poster-frame">
+                <div class="pg-poster pg-poster--movie" id="posterMovie" data-poster-type="movie">
+                  <span class="pg-movie-sun" aria-hidden="true"></span>
+                  <span class="pg-movie-haze" aria-hidden="true"></span>
+                  <span class="pg-movie-water" aria-hidden="true"></span>
+                  <span class="pg-movie-reflection" aria-hidden="true"></span>
+
+                  <div class="pg-poster-body pg-movie-body">
+                    <div class="pg-movie-top">
+                      <span>ISLAND PICTURES PRESENTS</span>
+                      <span>2027 · 118 MIN</span>
+                    </div>
+
+                    <div class="pg-movie-title">
+                      <span class="pg-movie-en">AFTER THE TIDE</span>
+                      <h3 class="pg-movie-title-cn">潮汐之后</h3>
+                      <p class="pg-movie-tagline">潮水会带走一切，除了回家的方向。</p>
+                    </div>
+
+                    <div class="pg-movie-foot">
+                      <p class="pg-movie-credits">
+                        DIRECTED BY 陈屿 · STARRING 林晚 / 周既白<br />
+                        SCREENPLAY 许知远 · CINEMATOGRAPHY 沈岸
+                      </p>
+                      <div class="pg-movie-release">
+                        <strong>02.14</strong>
+                        <span>全国上映</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pg-poster-caption" id="posterMovieCaption">
+                <strong>电影海报 · 3:4 院线定档</strong>
+                <span>满版海面落日、居中巨大片名与底部演职员表、定档日期</span>
+              </div>
+            </article>
+
+            <!-- 3. 宣传海报 · 16:9 活动主视觉 -->
+            <article class="pg-poster-card pg-poster-card--promo" aria-labelledby="posterPromoCaption">
+              <div class="pg-poster-frame">
+                <div class="pg-poster pg-poster--promo" id="posterPromo" data-poster-type="promo">
+                  <span class="pg-promo-block pg-promo-block--a" aria-hidden="true"></span>
+                  <span class="pg-promo-block pg-promo-block--b" aria-hidden="true"></span>
+                  <span class="pg-promo-num" aria-hidden="true"></span>
+
+                  <div class="pg-poster-body pg-promo-body">
+                    <div class="pg-promo-main">
+                      <p class="pg-promo-eyebrow">ISLAND DESIGN WEEK · 2027 / 惠州</p>
+                      <h3 class="pg-promo-title">岛屿设计周</h3>
+                      <p class="pg-promo-sub">展览 · 对谈 · 工作坊 · 放映 · 市集</p>
+                    </div>
+
+                    <div class="pg-promo-side">
+                      <span class="pg-promo-date-label">DATE</span>
+                      <strong class="pg-promo-date">04.18<br />—04.26</strong>
+                      <span class="pg-promo-place">海边仓库<br />10:00—22:00</span>
+                    </div>
+
+                    <div class="pg-promo-ticker" aria-hidden="true">
+                      OPEN CALL · 早鸟票发售中 · OPEN CALL · 早鸟票发售中 · OPEN CALL · 早鸟票发售中 ·
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pg-poster-caption" id="posterPromoCaption">
+                <strong>宣传海报 · 16:9 活动主视觉</strong>
+                <span>左侧大字标题、右侧主色日期栏与底部通栏跑马灯，横版主视觉构图</span>
+              </div>
+            </article>
+
+            <!-- 4. 商品海报 · 1:1 电商主图 -->
+            <article class="pg-poster-card" aria-labelledby="posterProductCaption">
+              <div class="pg-poster-frame">
+                <div class="pg-poster pg-poster--product" id="posterProduct" data-poster-type="product">
+                  <span class="pg-product-blob" aria-hidden="true"></span>
+
+                  <div class="pg-poster-body pg-product-body">
+                    <div class="pg-product-top">
+                      <span>CAT ISLAND GOODS</span>
+                      <span>NO.01 / 2026 WINTER</span>
+                    </div>
+
+                    <div class="pg-product-copy">
+                      <span class="pg-product-tag">冬季限定</span>
+                      <h3 class="pg-product-name">岛屿<br />香氛蜡烛</h3>
+                      <p class="pg-product-desc">雪松 · 海盐 · 白茶<br />天然大豆蜡 / 180g</p>
+                      <div class="pg-product-price">
+                        <span class="pg-product-currency">¥</span>
+                        <strong>168</strong>
+                        <s>¥228</s>
+                      </div>
+                    </div>
+
+                    <div class="pg-product-stage" aria-hidden="true">
+                      <span class="pg-product-podium"></span>
+                      <span class="pg-product-jar">
+                        <span class="pg-product-lid"></span>
+                        <span class="pg-product-label">CI<br />NO.07</span>
+                      </span>
+                    </div>
+
+                    <div class="pg-product-foot">
+                      <span class="pg-product-cta">立即选购 →</span>
+                      <span class="pg-product-limit">限量 500 件 · 全国包邮</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pg-poster-caption" id="posterProductCaption">
+                <strong>商品海报 · 1:1 电商主图</strong>
+                <span>左文右物、价格锚点与台座产品陈列，方图适合商品主图与信息流</span>
+              </div>
+            </article>
+
+            <!-- 5. 通知公告 · 4:5 正式通告 -->
+            <article class="pg-poster-card" aria-labelledby="posterNoticeCaption">
+              <div class="pg-poster-frame">
+                <div class="pg-poster pg-poster--notice" id="posterNotice" data-poster-type="notice">
+                  <div class="pg-poster-body pg-notice-body-wrap">
+                    <div class="pg-notice-head">
+                      <span class="pg-notice-org">CAT ISLAND<br />OBSERVATORY</span>
+                      <span class="pg-notice-doc">CI 告字〔2026〕第 018 号</span>
+                    </div>
+
+                    <div class="pg-notice-title-wrap">
+                      <span class="pg-notice-kicker">NOTICE / 通知公告</span>
+                      <h3 class="pg-notice-title">关于 2027 年春节<br />放假安排的通知</h3>
+                    </div>
+
+                    <div class="pg-notice-body">
+                      <p>各部门、各项目组：</p>
+                      <p>根据节假日安排，结合公司实际情况，现将 2027 年春节放假安排通知如下：</p>
+                      <ol>
+                        <li><strong>放假时间：</strong>2027 年 2 月 15 日至 2 月 21 日，共 7 天。</li>
+                        <li><strong>调休上班：</strong>2 月 13 日（周六）正常上班。</li>
+                        <li><strong>值班安排：</strong>各部门于 2 月 10 日前提交值班表。</li>
+                      </ol>
+                      <p>请提前做好工作交接与安全检查，祝大家新春愉快。</p>
+                    </div>
+
+                    <div class="pg-notice-foot">
+                      <div class="pg-notice-sign">行政与人事部<br /><span>2026 年 12 月 30 日</span></div>
+                      <span class="pg-notice-stamp" aria-hidden="true">CI<br />行政</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pg-poster-caption" id="posterNoticeCaption">
+                <strong>通知公告 · 4:5 正式通告</strong>
+                <span>红头式版心、编号条款、落款与印章，纯文字通告构图</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+        var printBtn = document.getElementById('posterPrint');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+        var nameEl = document.getElementById('posterThemeName');
+        function themeName(id) {
+          var list = (window.CathiTheme && window.CathiTheme.themes) || [];
+          for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+          return id;
+        }
+        document.addEventListener('cathi:themechange', function (e) {
+          if (e && e.detail && nameEl) nameEl.textContent = themeName(e.detail.theme);
+        });
+      })();
+    </script>
+  </body>
+</html>

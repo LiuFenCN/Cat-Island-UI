@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN" data-cathi-theme="cozy" data-cathi-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>游戏界面 · Cat Island UI</title>
+    <meta
+      name="description"
+      content="Cat Island UI 游戏界面扩展样板：战斗 HUD、技能栏、角色、背包与任务面板共用一套语义令牌，切换五套主题时同时切换游戏美术与版式人格。"
+    />
+    <link rel="stylesheet" href="/dist/vendor/webawesome.css" />
+    <link rel="stylesheet" href="/dist/cathi-tokens.css" />
+    <link rel="stylesheet" href="/dist/themes/cozy.css" />
+    <link rel="stylesheet" href="/dist/cathi-fonts.css" />
+    <link rel="stylesheet" href="/dist/cathi.css" />
+    <link rel="stylesheet" href="./preview.css" />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/dist/vendor/webawesome.js"></script>
+  </head>
+  <body>
+    <div class="pg-shell">
+      <main class="pg-main pg-main--game">
+        <div class="pg-game" id="gameRoot">
+          <div class="pg-page-head">
+            <div class="pg-page-head-copy">
+              <div class="cathi-caption cathi-subtle">扩展样板 · game ui</div>
+              <h1 class="cathi-heading">游戏界面：五套主题，五种游戏美术</h1>
+              <p class="cathi-body cathi-muted">
+                HUD、技能栏、背包与任务面板共用一套 <code>--cathi-*</code> 语义令牌与 Web Awesome 组件；
+                切换主题时，界面骨架、卡片形状、场景造型与操作反馈一起重排，而不是只换配色。
+              </p>
+            </div>
+            <div class="cathi-cluster">
+              <wa-badge variant="brand">战斗 HUD</wa-badge>
+              <wa-badge>技能栏</wa-badge>
+              <wa-badge>背包 / 任务</wa-badge>
+              <wa-badge>当前主题：<span id="gameThemeName">奶油手账</span></wa-badge>
+            </div>
+          </div>
+
+          <!-- 战斗 HUD -->
+          <section class="pg-game-section" aria-labelledby="gameHudHeading">
+            <div class="pg-section-head">
+              <h2 id="gameHudHeading" class="cathi-title">战斗 HUD</h2>
+              <span class="cathi-caption cathi-muted">纯 CSS 场景 + 可交互 HUD：点击技能、背包物品或打开战利品结算</span>
+            </div>
+
+            <div class="pg-game-stage" role="group" aria-label="潮汐回廊战斗 HUD 演示">
+              <div class="pg-game-scene" aria-hidden="true">
+                <span class="pg-scene-glow"></span>
+                <span class="pg-scene-sun"></span>
+                <span class="pg-scene-ridge pg-scene-ridge--far"></span>
+                <span class="pg-scene-ridge pg-scene-ridge--near"></span>
+                <span class="pg-scene-water"></span>
+                <span class="pg-scene-grid"></span>
+                <span class="pg-scene-spark pg-scene-spark--a"></span>
+                <span class="pg-scene-spark pg-scene-spark--b"></span>
+                <span class="pg-scene-spark pg-scene-spark--c"></span>
+                <span class="pg-scene-marker"></span>
+              </div>
+
+              <div class="pg-hud-top">
+                <div class="pg-hud-player">
+                  <div class="pg-hud-avatar" aria-hidden="true">
+                    <svg class="cathi-icon"><use href="/dist/cathi-icons.svg#star"></use></svg>
+                    <span class="pg-hud-level cathi-tabular">27</span>
+                  </div>
+                  <div class="pg-hud-vitals">
+                    <div class="pg-hud-name-row">
+                      <strong class="cathi-label">林晚</strong>
+                      <span class="cathi-caption">星汐游侠</span>
+                    </div>
+                    <div class="pg-game-meter">
+                      <div class="pg-game-meter-label"><span>生命</span><span class="cathi-tabular">78 / 100</span></div>
+                      <wa-progress-bar value="78"></wa-progress-bar>
+                    </div>
+                    <div class="pg-game-meter">
+                      <div class="pg-game-meter-label"><span>能量</span><span class="cathi-tabular">46 / 60</span></div>
+                      <wa-progress-bar value="77"></wa-progress-bar>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pg-hud-objective">
+                  <span class="pg-hud-objective-tag">第三章 · 主线</span>
+                  <strong class="cathi-label">潮汐回廊</strong>
+                  <span class="cathi-caption">抵达观星台 · 剩余 420m</span>
+                </div>
+
+                <div class="pg-hud-map-wrap">
+                  <div class="pg-hud-map" role="img" aria-label="小地图：潮汐回廊，三名队友与一个任务目标">
+                    <span class="pg-hud-map-n" aria-hidden="true">N</span>
+                    <span class="pg-hud-map-grid" aria-hidden="true"></span>
+                    <span class="pg-hud-map-route" aria-hidden="true"></span>
+                    <span class="pg-hud-map-dot pg-hud-map-dot--self" aria-hidden="true"></span>
+                    <span class="pg-hud-map-dot pg-hud-map-dot--ally" aria-hidden="true"></span>
+                    <span class="pg-hud-map-dot pg-hud-map-dot--goal" aria-hidden="true"></span>
+                  </div>
+                  <div class="pg-hud-coins">
+                    <span class="cathi-caption">星砂 <strong class="cathi-tabular">12,480</strong></span>
+                    <div class="pg-hud-tools">
+                      <wa-button appearance="plain" size="s">
+                        <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#settings"></use></svg>
+                        <span class="cathi-visually-hidden">打开设置</span>
+                      </wa-button>
+                      <wa-button appearance="plain" size="s">
+                        <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#bell"></use></svg>
+                        <span class="cathi-visually-hidden">查看通知</span>
+                      </wa-button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="pg-hud-quest" aria-label="当前任务">
+                <div class="pg-hud-quest-head">
+                  <span class="cathi-caption">当前任务</span>
+                  <wa-badge variant="brand">主线</wa-badge>
+                </div>
+                <strong class="cathi-title-sm">回声之井</strong>
+                <ul class="pg-hud-quest-list">
+                  <li class="is-done">
+                    <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>与守塔人对话
+                  </li>
+                  <li class="is-done">
+                    <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#circle-check"></use></svg>点亮三座潮汐灯塔
+                  </li>
+                  <li>
+                    <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#circle-alert"></use></svg>调查井底的低语
+                  </li>
+                </ul>
+                <div class="pg-hud-quest-reward">
+                  <span class="cathi-caption">奖励</span>
+                  <wa-tag>星砂 ×800</wa-tag>
+                  <wa-tag>稀有装备</wa-tag>
+                </div>
+              </aside>
+
+              <div class="pg-hud-bottom">
+                <div class="pg-hud-skills" role="toolbar" aria-label="技能快捷栏">
+                  <button type="button" class="pg-skill" data-skill="星爆术（Q）" aria-pressed="true">
+                    <span class="pg-skill-key">Q</span>
+                    <span class="pg-skill-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#sparkles"></use></svg></span>
+                    <span class="pg-skill-name">星爆术</span>
+                    <span class="pg-skill-cd cathi-tabular">2</span>
+                  </button>
+                  <button type="button" class="pg-skill" data-skill="星辉护盾（W）" aria-pressed="false">
+                    <span class="pg-skill-key">W</span>
+                    <span class="pg-skill-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#shield-check"></use></svg></span>
+                    <span class="pg-skill-name">星辉护盾</span>
+                    <span class="pg-skill-cd cathi-tabular">5</span>
+                  </button>
+                  <button type="button" class="pg-skill" data-skill="流光突进（E）" aria-pressed="false">
+                    <span class="pg-skill-key">E</span>
+                    <span class="pg-skill-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#rocket"></use></svg></span>
+                    <span class="pg-skill-name">流光突进</span>
+                    <span class="pg-skill-cd cathi-tabular">8</span>
+                  </button>
+                  <button type="button" class="pg-skill" data-skill="回春术（R）" aria-pressed="false">
+                    <span class="pg-skill-key">R</span>
+                    <span class="pg-skill-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#heart"></use></svg></span>
+                    <span class="pg-skill-name">回春术</span>
+                    <span class="pg-skill-cd cathi-tabular">12</span>
+                  </button>
+                </div>
+
+                <div class="pg-hud-actions">
+                  <div class="pg-hud-combo">
+                    <span class="cathi-caption">连击</span>
+                    <strong class="cathi-tabular">12</strong>
+                  </div>
+                  <wa-button variant="brand" id="gameLootOpen">
+                    <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#sparkles"></use></svg>
+                    打开战利品
+                  </wa-button>
+                </div>
+              </div>
+
+              <div class="pg-hud-status" aria-live="polite">
+                <span class="cathi-caption" id="gameSkillStatus">当前技能：星爆术（Q）</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 角色 / 背包 / 任务 -->
+          <section class="pg-game-section" aria-labelledby="gamePanelsHeading">
+            <div class="pg-section-head">
+              <h2 id="gamePanelsHeading" class="cathi-title">角色 · 背包 · 任务</h2>
+              <span class="cathi-caption cathi-muted">WA 组件负责按钮、标签页、进度与弹层；游戏业务外观只引用语义令牌</span>
+            </div>
+
+            <div class="pg-game-lower">
+              <div class="pg-game-column">
+                <wa-card class="pg-game-character">
+                  <div slot="header" class="pg-card-head">
+                    <div>
+                      <h3 class="cathi-title-sm">角色面板</h3>
+                      <div class="cathi-caption cathi-muted">星汐游侠 · Lv.27</div>
+                    </div>
+                    <wa-badge variant="success">已装备</wa-badge>
+                  </div>
+
+                  <div class="pg-game-character-body">
+                    <div class="pg-game-avatars">
+                      <div class="pg-game-avatar-lg" aria-hidden="true">
+                        <svg class="cathi-icon"><use href="/dist/cathi-icons.svg#star"></use></svg>
+                      </div>
+                      <div class="pg-game-gear-slots" role="group" aria-label="装备栏">
+                        <button type="button" class="pg-game-slot is-equipped" aria-label="武器：星辉短弓" aria-pressed="true">
+                          <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#rocket"></use></svg>
+                          <span class="cathi-caption">武器</span>
+                        </button>
+                        <button type="button" class="pg-game-slot" aria-label="护甲：潮汐披风" aria-pressed="false">
+                          <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#shield-check"></use></svg>
+                          <span class="cathi-caption">护甲</span>
+                        </button>
+                        <button type="button" class="pg-game-slot" aria-label="饰品：观星镜" aria-pressed="false">
+                          <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#eye"></use></svg>
+                          <span class="cathi-caption">饰品</span>
+                        </button>
+                        <button type="button" class="pg-game-slot" aria-label="信物：猫岛徽记" aria-pressed="false">
+                          <svg class="cathi-icon cathi-icon--sm" aria-hidden="true"><use href="/dist/cathi-icons.svg#heart"></use></svg>
+                          <span class="cathi-caption">信物</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="pg-game-stats">
+                      <div class="pg-game-stat">
+                        <span class="cathi-caption">攻击</span>
+                        <strong class="cathi-tabular">248</strong>
+                        <span class="pg-game-stat-bar" aria-hidden="true"><i></i></span>
+                      </div>
+                      <div class="pg-game-stat">
+                        <span class="cathi-caption">防御</span>
+                        <strong class="cathi-tabular">136</strong>
+                        <span class="pg-game-stat-bar" aria-hidden="true"><i></i></span>
+                      </div>
+                      <div class="pg-game-stat">
+                        <span class="cathi-caption">敏捷</span>
+                        <strong class="cathi-tabular">192</strong>
+                        <span class="pg-game-stat-bar" aria-hidden="true"><i></i></span>
+                      </div>
+                      <div class="pg-game-stat">
+                        <span class="cathi-caption">幸运</span>
+                        <strong class="cathi-tabular">84</strong>
+                        <span class="pg-game-stat-bar" aria-hidden="true"><i></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </wa-card>
+
+                <wa-card class="pg-game-inventory">
+                  <div slot="header" class="pg-card-head">
+                    <div>
+                      <h3 class="cathi-title-sm">背包</h3>
+                      <div class="cathi-caption cathi-muted">8 / 24 格 · 点击物品查看详情</div>
+                    </div>
+                    <wa-tag>星砂 12,480</wa-tag>
+                  </div>
+
+                  <div class="pg-game-bag" role="group" aria-label="背包物品">
+                    <button type="button" class="pg-game-item" data-item="星辉结晶" data-desc="稀有 · 可在工坊强化装备" aria-pressed="true">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#sparkles"></use></svg></span>
+                      <span class="pg-game-item-name">星辉结晶</span>
+                      <span class="pg-game-rarity">稀有</span>
+                      <span class="pg-game-item-count cathi-tabular">×3</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="潮汐药水" data-desc="普通 · 回复 40 点生命" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#heart"></use></svg></span>
+                      <span class="pg-game-item-name">潮汐药水</span>
+                      <span class="pg-game-rarity">普通</span>
+                      <span class="pg-game-item-count cathi-tabular">×5</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="旧灯塔钥匙" data-desc="任务 · 可开启回廊尽头的石门" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#lock"></use></svg></span>
+                      <span class="pg-game-item-name">旧灯塔钥匙</span>
+                      <span class="pg-game-rarity">任务</span>
+                      <span class="pg-game-item-count cathi-tabular">×1</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="观星镜片" data-desc="精良 · 装备后提升夜视范围" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#eye"></use></svg></span>
+                      <span class="pg-game-item-name">观星镜片</span>
+                      <span class="pg-game-rarity">精良</span>
+                      <span class="pg-game-item-count cathi-tabular">×1</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="猫岛徽记" data-desc="传说 · 信物，集齐三枚可唤醒岛灵" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#star"></use></svg></span>
+                      <span class="pg-game-item-name">猫岛徽记</span>
+                      <span class="pg-game-rarity">传说</span>
+                      <span class="pg-game-item-count cathi-tabular">×1</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="远征口粮" data-desc="普通 · 恢复体力，可在营地烹饪" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#book-open"></use></svg></span>
+                      <span class="pg-game-item-name">远征口粮</span>
+                      <span class="pg-game-rarity">普通</span>
+                      <span class="pg-game-item-count cathi-tabular">×9</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="强化石" data-desc="精良 · 武器强化基础材料" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#rocket"></use></svg></span>
+                      <span class="pg-game-item-name">强化石</span>
+                      <span class="pg-game-rarity">精良</span>
+                      <span class="pg-game-item-count cathi-tabular">×6</span>
+                    </button>
+                    <button type="button" class="pg-game-item" data-item="任务手记" data-desc="任务 · 记录着观星台的星位图" aria-pressed="false">
+                      <span class="pg-game-item-icon" aria-hidden="true"><svg class="cathi-icon"><use href="/dist/cathi-icons.svg#book-open"></use></svg></span>
+                      <span class="pg-game-item-name">任务手记</span>
+                      <span class="pg-game-rarity">任务</span>
+                      <span class="pg-game-item-count cathi-tabular">×1</span>
+                    </button>
+                  </div>
+
+                  <div class="pg-game-bag-foot">
+                    <span class="cathi-caption" id="gameItemDetail" aria-live="polite">已选中：星辉结晶 · 稀有 · 可在工坊强化装备</span>
+                    <wa-button appearance="outlined" size="s">使用</wa-button>
+                  </div>
+                </wa-card>
+              </div>
+
+              <div class="pg-game-column">
+                <wa-card class="pg-game-quests-card">
+                  <div slot="header" class="pg-card-head">
+                    <div>
+                      <h3 class="cathi-title-sm">任务日志</h3>
+                      <div class="cathi-caption cathi-muted">主线、支线与每日委托</div>
+                    </div>
+                    <wa-badge variant="warning">3 项进行中</wa-badge>
+                  </div>
+
+                  <wa-tab-group>
+                    <wa-tab slot="nav" panel="main">主线</wa-tab>
+                    <wa-tab slot="nav" panel="side">支线</wa-tab>
+                    <wa-tab slot="nav" panel="daily">每日</wa-tab>
+                    <wa-tab-panel name="main">
+                      <div class="pg-game-quests">
+                        <article class="pg-game-quest">
+                          <div class="pg-game-quest-head">
+                            <strong class="cathi-label">回声之井</strong>
+                            <span class="cathi-caption cathi-tabular">2 / 3</span>
+                          </div>
+                          <p class="cathi-caption cathi-muted">调查井底的低语，并带回一枚星辉结晶。</p>
+                          <wa-progress-bar value="66"></wa-progress-bar>
+                          <div class="pg-game-quest-reward">
+                            <wa-tag>星砂 ×800</wa-tag>
+                            <wa-tag>稀有装备</wa-tag>
+                          </div>
+                        </article>
+                        <article class="pg-game-quest">
+                          <div class="pg-game-quest-head">
+                            <strong class="cathi-label">观星台的回信</strong>
+                            <span class="cathi-caption cathi-tabular">0 / 1</span>
+                          </div>
+                          <p class="cathi-caption cathi-muted">把修好的观星镜片交给守塔人。</p>
+                          <wa-progress-bar value="8"></wa-progress-bar>
+                          <div class="pg-game-quest-reward">
+                            <wa-tag>声望 +120</wa-tag>
+                            <wa-tag>新配方</wa-tag>
+                          </div>
+                        </article>
+                      </div>
+                    </wa-tab-panel>
+                    <wa-tab-panel name="side">
+                      <div class="pg-game-quests">
+                        <article class="pg-game-quest">
+                          <div class="pg-game-quest-head">
+                            <strong class="cathi-label">猫岛邮差</strong>
+                            <span class="cathi-caption cathi-tabular">1 / 4</span>
+                          </div>
+                          <p class="cathi-caption cathi-muted">替老邮差把四封信送到港口的不同收件人手里。</p>
+                          <wa-progress-bar value="25"></wa-progress-bar>
+                          <div class="pg-game-quest-reward"><wa-tag>星砂 ×320</wa-tag><wa-tag>称号：纸飞机</wa-tag></div>
+                        </article>
+                      </div>
+                    </wa-tab-panel>
+                    <wa-tab-panel name="daily">
+                      <div class="pg-game-quests">
+                        <article class="pg-game-quest">
+                          <div class="pg-game-quest-head">
+                            <strong class="cathi-label">清理回廊</strong>
+                            <span class="cathi-caption cathi-tabular">7 / 10</span>
+                          </div>
+                          <p class="cathi-caption cathi-muted">击败回廊中的 10 只潮汐生物。</p>
+                          <wa-progress-bar value="70"></wa-progress-bar>
+                          <div class="pg-game-quest-reward"><wa-tag>活跃度 ×20</wa-tag></div>
+                        </article>
+                      </div>
+                    </wa-tab-panel>
+                  </wa-tab-group>
+                </wa-card>
+
+                <wa-card class="pg-game-party">
+                  <div slot="header" class="pg-card-head">
+                    <div>
+                      <h3 class="cathi-title-sm">小队</h3>
+                      <div class="cathi-caption cathi-muted">3 / 4 在线</div>
+                    </div>
+                    <wa-badge variant="success">语音已连接</wa-badge>
+                  </div>
+
+                  <div class="pg-game-party-list">
+                    <div class="pg-game-party-row">
+                      <div class="pg-game-party-avatar" aria-hidden="true">晚</div>
+                      <div class="pg-game-party-copy">
+                        <div class="pg-game-party-name"><strong class="cathi-label">林晚</strong><span class="cathi-caption cathi-muted">星汐游侠</span></div>
+                        <wa-progress-bar value="78"></wa-progress-bar>
+                      </div>
+                      <wa-badge variant="brand">队长</wa-badge>
+                    </div>
+                    <div class="pg-game-party-row">
+                      <div class="pg-game-party-avatar" aria-hidden="true">行</div>
+                      <div class="pg-game-party-copy">
+                        <div class="pg-game-party-name"><strong class="cathi-label">周行</strong><span class="cathi-caption cathi-muted">潮汐术士</span></div>
+                        <wa-progress-bar value="92"></wa-progress-bar>
+                      </div>
+                      <wa-badge variant="success">在线</wa-badge>
+                    </div>
+                    <div class="pg-game-party-row">
+                      <div class="pg-game-party-avatar" aria-hidden="true">墨</div>
+                      <div class="pg-game-party-copy">
+                        <div class="pg-game-party-name"><strong class="cathi-label">陈墨</strong><span class="cathi-caption cathi-muted">机械匠师</span></div>
+                        <wa-progress-bar value="64"></wa-progress-bar>
+                      </div>
+                      <wa-badge variant="warning">战斗中</wa-badge>
+                    </div>
+                  </div>
+                </wa-card>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- 战利品结算弹窗 -->
+    <wa-dialog id="gameLootDialog" label="战利品结算" light-dismiss>
+      <div class="pg-dialog-body pg-game-loot">
+        <div>
+          <div class="cathi-caption cathi-subtle">潮汐回廊 · 战斗结算</div>
+          <h2 class="cathi-title">拾取战利品</h2>
+          <p class="cathi-body cathi-muted">守塔人掉落了稀有材料。收下后放入背包，或稍后再回来处理。</p>
+        </div>
+        <div class="pg-game-loot-list">
+          <div class="pg-game-loot-row">
+            <span class="pg-game-loot-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#sparkles"></use></svg></span>
+            <div class="pg-game-loot-copy">
+              <strong class="cathi-label">星辉结晶</strong>
+              <span class="cathi-caption cathi-muted">稀有 · 工坊强化材料</span>
+            </div>
+            <wa-badge variant="brand">×2</wa-badge>
+          </div>
+          <div class="pg-game-loot-row">
+            <span class="pg-game-loot-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#shield-check"></use></svg></span>
+            <div class="pg-game-loot-copy">
+              <strong class="cathi-label">潮汐核心</strong>
+              <span class="cathi-caption cathi-muted">精良 · 护甲锻造材料</span>
+            </div>
+            <wa-badge variant="success">×1</wa-badge>
+          </div>
+          <div class="pg-game-loot-row">
+            <span class="pg-game-loot-icon" aria-hidden="true"><svg class="cathi-icon cathi-icon--sm"><use href="/dist/cathi-icons.svg#eye"></use></svg></span>
+            <div class="pg-game-loot-copy">
+              <strong class="cathi-label">观星镜片</strong>
+              <span class="cathi-caption cathi-muted">精良 · 任务道具</span>
+            </div>
+            <wa-badge variant="warning">×1</wa-badge>
+          </div>
+        </div>
+      </div>
+      <div slot="footer" class="pg-btn-row">
+        <wa-button variant="brand" id="gameLootConfirm">收下全部</wa-button>
+        <wa-button appearance="plain" id="gameLootCancel">稍后再看</wa-button>
+      </div>
+    </wa-dialog>
+
+    <script src="/dist/cathi.js"></script>
+    <script src="./shell.js"></script>
+    <script src="./preview.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        var nameEl = document.getElementById('gameThemeName');
+        function themeName(id) {
+          var list = (window.CathiTheme && window.CathiTheme.themes) || [];
+          for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].name;
+          return id;
+        }
+        document.addEventListener('cathi:themechange', function (e) {
+          if (e && e.detail && nameEl) nameEl.textContent = themeName(e.detail.theme);
+        });
+        if (window.CathiTheme) {
+          window.CathiTheme.init().then(function (ui) {
+            if (nameEl) nameEl.textContent = themeName(ui.theme);
+          });
+        }
+
+        // 技能快捷栏选择
+        var skills = Array.prototype.slice.call(document.querySelectorAll('.pg-skill'));
+        var skillStatus = document.getElementById('gameSkillStatus');
+        skills.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            skills.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
+            if (skillStatus) skillStatus.textContent = '当前技能：' + btn.getAttribute('data-skill');
+          });
+        });
+
+        // 装备栏选择
+        var slots = Array.prototype.slice.call(document.querySelectorAll('.pg-game-slot'));
+        slots.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            slots.forEach(function (b) {
+              var active = b === btn;
+              b.setAttribute('aria-pressed', String(active));
+              b.classList.toggle('is-equipped', active);
+            });
+          });
+        });
+
+        // 背包物品选择
+        var items = Array.prototype.slice.call(document.querySelectorAll('.pg-game-item'));
+        var itemDetail = document.getElementById('gameItemDetail');
+        items.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            items.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
+            if (itemDetail) {
+              itemDetail.textContent = '已选中：' + btn.getAttribute('data-item') + ' · ' + btn.getAttribute('data-desc');
+            }
+          });
+        });
+
+        // 战利品弹窗
+        var dialog = document.getElementById('gameLootDialog');
+        var lootOpen = document.getElementById('gameLootOpen');
+        var lootCancel = document.getElementById('gameLootCancel');
+        var lootConfirm = document.getElementById('gameLootConfirm');
+        if (dialog && lootOpen) {
+          lootOpen.addEventListener('click', function () {
+            dialog.open = true;
+          });
+        }
+        if (dialog && lootCancel) {
+          lootCancel.addEventListener('click', function () {
+            dialog.open = false;
+          });
+        }
+        if (dialog && lootConfirm) {
+          lootConfirm.addEventListener('click', function () {
+            dialog.open = false;
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

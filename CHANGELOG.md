@@ -4,7 +4,10 @@
 
 ## [Unreleased]
 
-- 暂无待发布变更；新改动先记录在本段，发布时移动到对应版本标题下。
+- **游戏 UI 扩展样板**：新增 `playground/game.html`（战斗 HUD / 小地图 / 技能栏 / 角色装备 / 背包 / 任务日志 / 小队 / 战利品结算弹窗），只引用 `--cathi-*` 语义令牌与 Web Awesome 组件，五套主题按 `--cathi-signature-layout` 分别呈现手账冒险、轻科幻极简、大色块派对、战术终端与工业机甲五种游戏美术和版式结构；共享导航新增「游戏 UI」，`npm run verify` 增至 81 项、28 张视觉基线，`npm run axe` 增至 110 次扫描。
+- **海报扩展样板**：新增 `playground/poster.html`（五类独立版式：明星 2:3 人物封面、电影 3:4 院线定档、宣传 16:9 活动主视觉、商品 1:1 电商主图、通知公告 4:5 正式通告），只引用 `--cathi-*` 语义令牌与主题人格签名展示五主题/亮暗海报效果，支持浏览器打印导出；共享导航新增「海报」，`npm run verify` 增至 76 项、25 张视觉基线，`npm run axe` 增至 100 次扫描。
+- **主题版式人格**：`base.signature` 新增第 21 个可选键 `layout`（`--cathi-signature-layout`），五套主题分别取 `journal` / `airy` / `expressive` / `blueprint` / `dossier`；海报样板通过 `@container style(...)` 按版式人格重排构图（手账拼贴 / 极简留白 / 大色块叠压 / 工程图纸 / 工业档案），切换主题同时改变布局结构，回归新增五主题版式差异断言。
+- **主题预览页版式人格**：`playground/index.html` 增加 `.pg-index` 版式容器，同样按 `--cathi-signature-layout` 重排 Hero、主题卡、统计卡与两栏工作区：cozy 手账拼贴与胶带贴纸、aqua 去框留白与细线圆环、lumen 大色块叠压与错位卡片、crisp 工程网格图纸与卡尺分隔、rhine 切角档案分栏与工业色块；Hero 不再是统一长方形卡片。回归断言扩展为组件 + 页面版式人格校验，更新 4 张 index 视觉基线。
 
 ## [4.0.0-alpha.0] - 2026-12-29
 

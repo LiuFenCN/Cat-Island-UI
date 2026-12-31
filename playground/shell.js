@@ -19,6 +19,8 @@
     { file: 'table.html', href: './table.html', label: '表格' },
     { file: 'dialog-flow.html', href: './dialog-flow.html', label: '弹窗流程' },
     { file: 'release.html', href: './release.html', label: '发布流程' },
+    { file: 'poster.html', href: './poster.html', label: '海报' },
+    { file: 'game.html', href: './game.html', label: '游戏 UI' },
   ];
 
   function currentFile() {

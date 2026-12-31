@@ -1,6 +1,8 @@
 // Cat Island UI · Phase 3 页面回归（零依赖，Edge/Chromium CDP）
-// 覆盖：9 个预览/真实页面 × 主题切换 × 390px/320px 布局 × 表单校验 × 弹窗焦点恢复 × 表格筛选/排序/分页/空态/加载态
+// 覆盖：11 个预览/真实页面 × 主题切换 × 390px/320px 布局 × 表单校验 × 弹窗焦点恢复 × 表格筛选/排序/分页/空态/加载态
 //       + 仪表盘时间段切换/刷新加载态 + 长表单实时完成度/校验/提交/清空 + 发布流程校验/失败重试/记录追加 + 自托管字体与 Lucide 图标精灵
+//       + 海报扩展样板（明星 2:3 / 电影 3:4 / 宣传 16:9 / 商品 1:1 / 通知 4:5 五类版式 × 五主题人格）
+//       + 游戏 UI 扩展样板（HUD / 技能栏 / 角色 / 背包 / 任务 / 战利品弹窗 × 五主题游戏美术与版式人格）
 //       + 视觉基线像素比对（默认 tests/visual-baseline/；用 npm run verify:update-baseline 重写基线）
 // 用法：npm run verify（可用环境变量 EDGE_PATH 指定浏览器、CATHI_BASE_URL 指定已启动的服务）
 import { spawn } from 'node:child_process';
@@ -330,7 +332,7 @@ try {
     const nav = [...document.querySelectorAll('.pg-nav a')].map((a) => a.textContent.trim());
     return { nav, brand: !!document.querySelector('.pg-brand-link'), picker: !!document.querySelector('.pg-theme-picker'), current: (document.querySelector('.pg-nav a[aria-current="page"]') || {}).textContent };
   })()`);
-  check('index 共享顶栏含 9 个页面导航', info.nav.length === 9 && info.brand && info.picker, `${info.nav.join(' / ')}`);
+  check('index 共享顶栏含 11 个页面导航', info.nav.length === 11 && info.brand && info.picker, `${info.nav.join(' / ')}`);
   check('index 当前导航高亮「主题预览」', (info.current || '').trim() === '主题预览', info.current);
 
   const assetInfo = await evaluate(
@@ -382,21 +384,46 @@ try {
       const base = btn && btn.shadowRoot && btn.shadowRoot.querySelector('[part~="base"]');
       const cap = document.querySelector('.cathi-caption');
       const display = document.querySelector('.cathi-display');
+      const hero = document.querySelector('.pg-hero');
+      const heroCs = cs(hero);
+      const heroMeta = cs(document.querySelector('.pg-hero-meta'));
+      const themeGrid = cs(document.querySelector('.pg-theme-grid'));
+      const statsGrid = cs(document.querySelector('.pg-section--stats'));
+      const workGrid = cs(document.querySelector('.pg-section--work'));
+      const indexEl = document.querySelector('.pg-index');
       return {
         panel: card ? cs(card).backgroundImage + '|' + cs(card).backgroundColor + '|' + cs(card).clipPath : '',
         button: base ? cs(base).backgroundImage + '|' + cs(base).boxShadow : '',
         meta: cap ? cs(cap).fontFamily : '',
         rule: display ? cs(display).borderInlineStartWidth : '',
+        layout: indexEl ? cs(indexEl).getPropertyValue('--cathi-signature-layout').trim() : '',
+        structure: indexEl ? [
+          heroCs.display,
+          heroCs.gridTemplateColumns,
+          heroCs.borderLeftStyle,
+          heroCs.backgroundColor,
+          heroCs.clipPath,
+          heroMeta.flexDirection,
+          heroMeta.transform,
+          themeGrid.gridTemplateColumns,
+          statsGrid.gridTemplateColumns,
+          workGrid.gridTemplateColumns,
+        ].join('|') : '',
+        bare: heroCs.backgroundColor === 'rgba(0, 0, 0, 0)' && heroCs.borderLeftWidth === '0px' && heroCs.boxShadow === 'none',
+        clip: heroCs.clipPath,
       };
     })()`);
   }
   await setTheme('rhine', 'light');
   const rhineSig = signatures.rhine;
   check(
-    '组件人格签名：五主题面板/按钮/元信息样式均不同，莱茵启用切角、等宽字体与标题信号条',
+    '组件与页面版式人格签名：五主题面板/按钮/元信息/页面构图均不同，莱茵启用切角、等宽字体与标题信号条，清透 Hero 去框留白',
     new Set(Object.values(signatures).map((s) => s.panel)).size === 5 &&
       new Set(Object.values(signatures).map((s) => s.button)).size === 5 &&
       new Set(Object.values(signatures).map((s) => s.meta)).size === 5 &&
+      new Set(Object.values(signatures).map((s) => s.structure)).size === 5 &&
+      Object.values(signatures).map((s) => s.layout).join(',') === 'journal,airy,expressive,blueprint,dossier' &&
+      signatures.aqua.bare && signatures.rhine.clip !== 'none' &&
       /polygon/.test(rhineSig.panel) && /Cascadia Mono/.test(rhineSig.meta) && rhineSig.rule === '6px' &&
       ['cozy', 'aqua', 'lumen', 'crisp'].every((t) => signatures[t].rule === '0px'),
     signatures
@@ -1322,6 +1349,203 @@ try {
   await checkNoOverflow('release');
   await checkNoErrors('release');
 
+  // =====================================================================
+  // 8. poster.html（海报扩展样板）
+  // =====================================================================
+  await goto('poster.html');
+  await setTheme('cozy', 'light');
+  await shoot('poster-cozy-light.png', 1440);
+  await setTheme('rhine', 'dark');
+  await shoot('poster-rhine-dark.png', 1440);
+  await setTheme('cozy', 'light');
+
+  const posterInfo = await evaluate(`(async () => {
+    const main = document.getElementById('posterIdol');
+    const label = document.getElementById('posterThemeName');
+    const nav = document.querySelector('.pg-nav a[aria-current="page"]');
+    const printBtn = document.getElementById('posterPrint');
+    const posters = [...document.querySelectorAll('.pg-poster')];
+    const types = posters.map((p) => p.dataset.posterType || '').join(',');
+    const ratios = posters.map((p) => {
+      const r = p.getBoundingClientRect();
+      return r.width && r.height ? +(r.width / r.height).toFixed(2) : 0;
+    });
+    const out = {};
+    for (const t of ['cozy', 'aqua', 'lumen', 'crisp', 'rhine']) {
+      await CathiTheme.set({ theme: t, mode: 'light' });
+      await new Promise((r) => setTimeout(r, 160));
+      const cs = getComputedStyle(main);
+      const body = main.querySelector('.pg-poster-body');
+      const figure = main.querySelector('.pg-idol-figure');
+      const promo = document.querySelector('#posterPromo .pg-promo-body');
+      const product = document.querySelector('#posterProduct .pg-product-body');
+      const movie = document.querySelector('#posterMovie .pg-movie-body');
+      out[t] = {
+        label: label ? label.textContent.trim() : '',
+        radius: cs.borderTopLeftRadius,
+        clip: cs.clipPath,
+        bg: cs.backgroundColor,
+        font: getComputedStyle(document.querySelector('.pg-idol-name')).fontFamily,
+        border: cs.borderTopWidth,
+        layout: getComputedStyle(main).getPropertyValue('--cathi-signature-layout').trim(),
+        structure: [
+          getComputedStyle(body).display,
+          getComputedStyle(body).gridTemplateColumns,
+          getComputedStyle(promo).display,
+          getComputedStyle(product).display,
+          getComputedStyle(movie).display,
+          figure ? Math.round(figure.getBoundingClientRect().left) : 0,
+        ].join('|'),
+      };
+    }
+    await CathiTheme.set({ theme: 'cozy', mode: 'light' });
+    return {
+      theme: main ? 'ok' : 'missing',
+      count: posters.length,
+      types,
+      ratios,
+      nav: nav ? nav.textContent.trim() : '',
+      print: !!printBtn,
+      out,
+    };
+  })()`, true);
+  check(
+    'poster 五类独立版式齐备（明星/电影/宣传/商品/通知）、高度互不相同、导航高亮「海报」、切换五主题时外观与版式人格随之变化',
+    posterInfo.theme === 'ok' && posterInfo.count === 5 && posterInfo.types === 'idol,movie,promo,product,notice' &&
+      new Set(posterInfo.ratios).size === 5 && posterInfo.nav === '海报' && posterInfo.print &&
+      posterInfo.out.cozy.label === '奶油手账' && posterInfo.out.rhine.label === '莱茵' &&
+      new Set(Object.values(posterInfo.out).map((v) => v.bg)).size === 5 &&
+      new Set(Object.values(posterInfo.out).map((v) => v.font)).size >= 4 &&
+      posterInfo.out.cozy.radius !== posterInfo.out.crisp.radius &&
+      posterInfo.out.rhine.clip !== 'none' && posterInfo.out.rhine.border === '2px' &&
+      new Set(Object.values(posterInfo.out).map((v) => v.layout)).size === 5 &&
+      new Set(Object.values(posterInfo.out).map((v) => v.structure)).size === 5 &&
+      posterInfo.out.cozy.layout === 'journal' && posterInfo.out.aqua.layout === 'airy' &&
+      posterInfo.out.lumen.layout === 'expressive' && posterInfo.out.crisp.layout === 'blueprint' &&
+      posterInfo.out.rhine.layout === 'dossier',
+    posterInfo
+  );
+
+  await checkThemeRoundTrip('poster');
+  await checkNoOverflow('poster');
+  await checkNoErrors('poster');
+
+  // =====================================================================
+  // 9. game.html（游戏界面扩展样板）
+  // =====================================================================
+  await goto('game.html');
+  await setTheme('cozy', 'light');
+  await shoot('game-cozy-light.png', 1440);
+  await setTheme('rhine', 'dark');
+  await shoot('game-rhine-dark.png', 1440);
+  await setTheme('cozy', 'light');
+
+  const gameInfo = await evaluate(`(async () => {
+    const stage = document.querySelector('.pg-game-stage');
+    const nav = document.querySelector('.pg-nav a[aria-current="page"]');
+    const label = document.getElementById('gameThemeName');
+    const out = {};
+    for (const t of ['cozy', 'aqua', 'lumen', 'crisp', 'rhine']) {
+      await CathiTheme.set({ theme: t, mode: 'light' });
+      await new Promise((r) => setTimeout(r, 160));
+      const cs = getComputedStyle(stage);
+      const skills = getComputedStyle(document.querySelector('.pg-skill'));
+      const lower = getComputedStyle(document.querySelector('.pg-game-lower'));
+      const quest = getComputedStyle(document.querySelector('.pg-hud-quest'));
+      const item = getComputedStyle(document.querySelector('.pg-game-item'));
+      out[t] = {
+        label: label ? label.textContent.trim() : '',
+        radius: cs.borderTopLeftRadius,
+        clip: cs.clipPath,
+        filter: cs.filter,
+        border: cs.borderTopWidth,
+        bg: cs.backgroundColor,
+        skillRadius: skills.borderTopLeftRadius,
+        itemRadius: item.borderTopLeftRadius,
+        questRadius: quest.borderTopLeftRadius,
+        layout: cs.getPropertyValue('--cathi-signature-layout').trim(),
+        structure: [
+          cs.gridTemplateColumns,
+          lower.gridTemplateColumns,
+          quest.position,
+          getComputedStyle(document.querySelector('.pg-hud-skills')).flexWrap,
+          skills.borderTopLeftRadius,
+        ].join('|'),
+      };
+    }
+    await CathiTheme.set({ theme: 'cozy', mode: 'light' });
+    return {
+      theme: stage ? 'ok' : 'missing',
+      nav: nav ? nav.textContent.trim() : '',
+      out,
+    };
+  })()`, true);
+  check(
+    'game 五主题各有独立游戏版式人格（HUD 边框/切角/技能形状/场景色/面板栅格随之变化）',
+    gameInfo.theme === 'ok' && gameInfo.nav === '游戏 UI' &&
+      gameInfo.out.cozy.label === '奶油手账' && gameInfo.out.rhine.label === '莱茵' &&
+      new Set(Object.values(gameInfo.out).map((v) => v.layout)).size === 5 &&
+      new Set(Object.values(gameInfo.out).map((v) => v.structure)).size === 5 &&
+      new Set(Object.values(gameInfo.out).map((v) => v.radius)).size >= 4 &&
+      new Set(Object.values(gameInfo.out).map((v) => v.skillRadius)).size >= 3 &&
+      new Set(Object.values(gameInfo.out).map((v) => v.itemRadius)).size >= 4 &&
+      new Set(Object.values(gameInfo.out).map((v) => v.bg)).size >= 4 &&
+      gameInfo.out.cozy.layout === 'journal' && gameInfo.out.aqua.layout === 'airy' &&
+      gameInfo.out.lumen.layout === 'expressive' && gameInfo.out.crisp.layout === 'blueprint' &&
+      gameInfo.out.rhine.layout === 'dossier' &&
+      gameInfo.out.rhine.clip !== 'none' && gameInfo.out.rhine.filter !== 'none' &&
+      gameInfo.out.rhine.border === '2px' && gameInfo.out.cozy.clip === 'none' &&
+      gameInfo.out.aqua.questRadius !== gameInfo.out.crisp.questRadius,
+    gameInfo
+  );
+
+  const gameUi = await evaluate(
+    `(async () => {
+      const skills = [...document.querySelectorAll('.pg-skill')];
+      skills[1].click();
+      const skill = {
+        status: document.getElementById('gameSkillStatus').textContent,
+        pressed: skills.map((b) => b.getAttribute('aria-pressed')).join(','),
+      };
+      const slots = [...document.querySelectorAll('.pg-game-slot')];
+      slots[1].click();
+      const slot = {
+        pressed: slots.map((b) => b.getAttribute('aria-pressed')).join(','),
+        equipped: slots.map((b) => b.classList.contains('is-equipped')).join(','),
+      };
+      const items = [...document.querySelectorAll('.pg-game-item')];
+      items[2].click();
+      const item = {
+        detail: document.getElementById('gameItemDetail').textContent,
+        pressed: items.filter((b) => b.getAttribute('aria-pressed') === 'true').length,
+      };
+      const open = document.getElementById('gameLootOpen');
+      open.focus();
+      open.click();
+      await new Promise((r) => setTimeout(r, 450));
+      const d = document.getElementById('gameLootDialog');
+      const activeInDialog = (() => { let a = document.activeElement; while (a) { if (a === d) return true; a = a.shadowRoot && a.shadowRoot.activeElement ? a.shadowRoot.activeElement : null; } return false; })();
+      return { skill, slot, item, dialogOpen: d.open, activeInDialog };
+    })()`,
+    true
+  );
+  await pressKey('Escape', 'Escape', 27);
+  await sleep(650);
+  const gameClosed = await evaluate(`({ open: document.getElementById('gameLootDialog').open, active: document.activeElement && document.activeElement.id })`);
+  check(
+    'game 技能/装备/背包与战利品弹窗可交互，Esc 关闭后焦点回到触发按钮',
+    /星辉护盾/.test(gameUi.skill.status) && gameUi.skill.pressed === 'false,true,false,false' &&
+      gameUi.slot.pressed === 'false,true,false,false' && gameUi.slot.equipped === 'false,true,false,false' &&
+      /旧灯塔钥匙/.test(gameUi.item.detail) && gameUi.item.pressed === 1 &&
+      gameUi.dialogOpen === true && gameUi.activeInDialog === true &&
+      gameClosed.open === false && gameClosed.active === 'gameLootOpen',
+    { ...gameUi, gameClosed }
+  );
+
+  await checkThemeRoundTrip('game');
+  await checkNoOverflow('game');
+  await checkNoErrors('game');
+
   // 手机竖版截图（真实页面抽查）
   await goto('table.html');
   await setTheme('cozy', 'light');
@@ -1336,6 +1560,12 @@ try {
   await goto('release.html');
   await setTheme('cozy', 'light');
   await shoot('release-390.png', 390, 2400);
+  await goto('poster.html');
+  await setTheme('cozy', 'light');
+  await shoot('poster-390.png', 390, 4200);
+  await goto('game.html');
+  await setTheme('cozy', 'light');
+  await shoot('game-390.png', 390);
 
   // 视觉基线汇总：普通模式要求全部一致；--update-baseline 会先重写基线再通过
   const visualBad = visualResults.filter((v) => !v.ok);

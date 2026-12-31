@@ -92,6 +92,7 @@
     },
     "signature": {
       "optional": [
+        "layout",
         "panel-fill",
         "panel-clip",
         "panel-mark",

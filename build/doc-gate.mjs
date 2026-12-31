@@ -93,11 +93,11 @@ for (const [docName, text] of [['README.md', docs.readme], ['AGENTS.md', docs.ag
 }
 for (const key of sigKeys) {
   if (!docs.standard.includes(`\`${key}\``)) sigProblems.push(`DESIGN-STANDARD 缺少签名键 ${key}`);
-  if (!docs.components.includes(key) && key !== 'panel-fill' && key !== 'panel-clip' && key !== 'panel-mark' && key !== 'button-mark' && key !== 'button-hover' && key !== 'button-active' && key !== 'button-case' && key !== 'button-tracking' && key !== 'badge-case' && key !== 'badge-tracking') {
+  if (!docs.components.includes(key) && key !== 'panel-fill' && key !== 'panel-clip' && key !== 'panel-mark' && key !== 'button-mark' && key !== 'button-hover' && key !== 'button-active' && key !== 'button-case' && key !== 'button-tracking' && key !== 'badge-case' && key !== 'badge-tracking' && key !== 'layout') {
     sigProblems.push(`docs/COMPONENTS.md 未登记签名键 ${key}`);
   }
 }
-ok(`签名令牌清单与标准一致（${sigKeys.length} 个可选键）`, sigKeys.length === 20 && sigProblems.length === 0, sigProblems.join('; '));
+ok(`签名令牌清单与标准一致（${sigKeys.length} 个可选键）`, sigKeys.length === 21 && sigProblems.length === 0, sigProblems.join('; '));
 
 // ---------- 4. 页面清单（playground ↔ 回归 ↔ axe ↔ 文档） ----------
 const pages = fs.readdirSync(path.join(ROOT, 'playground')).filter((f) => f.endsWith('.html')).sort();
@@ -117,7 +117,7 @@ const axeModes = (axeSrc.match(/const MODES = \[([^\]]+)\]/) || [])[1] || '';
 const axeModeCount = (axeModes.match(/'[^']+'/g) || []).length;
 const axeScans = axePageCount * axeThemeCount * axeModeCount;
 if (axePageCount !== pages.length) pageProblems.push(`axe 页面数 ${axePageCount} ≠ playground ${pages.length}`);
-ok(`页面清单一致（${pages.length} 个页面均已纳入回归与 axe）`, pages.length === 9 && pageProblems.length === 0, pageProblems.join('; '));
+ok(`页面清单一致（${pages.length} 个页面均已纳入回归与 axe）`, pages.length === 11 && pageProblems.length === 0, pageProblems.join('; '));
 
 // ---------- 5. 数量事实：对比度 / 回归 / axe / 基线 / 图标 / WA 子集 ----------
 const contrastChecks = themeDirs.length * 2 * 50;
@@ -128,14 +128,14 @@ const vendorBlock = (vendorSrc.match(/const COMPONENTS = \[([\s\S]*?)\];/) || []
 const vendorCount = (vendorBlock.match(/'[a-z0-9-]+'/g) || []).length;
 const facts = [];
 if (!docs.readme.includes(`${contrastChecks} 项`) || !docs.agents.includes(`${contrastChecks} 项`) || !docs.standard.includes(`${contrastChecks} 项`)) facts.push(`对比度应为 ${contrastChecks} 项`);
-if (!docs.readme.includes('72 项') || !docs.agents.includes('72 项') || !docs.standard.includes('72 项')) facts.push('回归应为 72 项');
+if (!docs.readme.includes('81 项') || !docs.agents.includes('81 项') || !docs.standard.includes('81 项')) facts.push('回归应为 81 项');
 if (!docs.readme.includes(`${axeScans} 次`) || !docs.agents.includes(`${axeScans} 次`) || !docs.standard.includes(`${axeScans} 次`)) facts.push(`axe 应为 ${axeScans} 次`);
 if (!docs.readme.includes(`${baselineCount} 张`) || !docs.agents.includes(`${baselineCount} 张`) || !docs.standard.includes(`${baselineCount} 张`)) facts.push(`视觉基线应为 ${baselineCount} 张`);
 if (!docs.readme.includes(`${iconCount} 个`) || !docs.agents.includes(`${iconCount} 枚`)) facts.push(`图标应为 ${iconCount} 个/枚`);
 if (!docs.readme.includes(`${vendorCount} 个组件`) || !docs.agents.includes(`${vendorCount} 个组件`)) facts.push(`WA 子集应为 ${vendorCount} 个组件`);
-if (baselineCount !== 22) facts.push(`基线文件实际 ${baselineCount} 张（期望 22）`);
-if (axeScans !== 90) facts.push(`axe 扫描实际 ${axeScans} 次（期望 90）`);
-ok(`文档数量事实与脚本一致（${contrastChecks} 对比度 / 72 回归 / ${axeScans} axe / ${baselineCount} 基线 / ${iconCount} 图标 / ${vendorCount} WA 组件）`, facts.length === 0, facts.join('; '));
+if (baselineCount !== 28) facts.push(`基线文件实际 ${baselineCount} 张（期望 28）`);
+if (axeScans !== 110) facts.push(`axe 扫描实际 ${axeScans} 次（期望 110）`);
+ok(`文档数量事实与脚本一致（${contrastChecks} 对比度 / 81 回归 / ${axeScans} axe / ${baselineCount} 基线 / ${iconCount} 图标 / ${vendorCount} WA 组件）`, facts.length === 0, facts.join('; '));
 
 // ---------- 6. 过期描述拦截 ----------
 const stale = [

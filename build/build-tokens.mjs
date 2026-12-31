@@ -128,6 +128,7 @@ function cathiVars(theme, mode) {
   // 组件人格签名（装饰/构件层，驱动组件在同一个结构下呈现不同风格）
   const sig = base.signature || {};
   const sigDefaults = {
+    'layout': 'journal',
     'panel-fill': 'var(--cathi-color-bg-surface)',
     'panel-clip': 'none',
     'panel-mark': 'none',
